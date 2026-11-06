@@ -4874,6 +4874,10 @@ function buildCharCard(char, filledTeam) {
       if(o.breddyRecomOnly && effectiveBreddyMode !== 'recom') return;
       if(o.breddyHideNone && effectiveBreddyMode === 'none') return;
     }
+    // レッドフード BS（B3レッドウルフ）の武器スペックのモード制御
+    if(char.id === 'redhood') {
+      if(o.redHoodB3Only && effectiveRedHoodMode !== 'b3') return;
+    }
     // シンデレラ：クリスタルウェーブ アクティブスキル/武器スペックのモード制御
     if(char.id === 'cinderella_cw') {
       if(o.cinderellaCwSnipeOnly && effectiveCinderellaCwMode !== 'snipe') return;
