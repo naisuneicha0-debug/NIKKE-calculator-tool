@@ -2415,6 +2415,7 @@ const BUFF_LABELS = {
   lifesteal:    '攻撃ダメ回復',
   healHelm:     'HP回復（最大HP%）',
   chargeSpdDown:'チャージ速度',
+  atkDown:      '攻撃力▼',
   hitRateDown:  '命中率',
   silenceStack: '消音スタック',
   envCtrC:      '環境コントロール周期短縮',
@@ -2424,7 +2425,7 @@ const BUFF_LABELS = {
 };
 
 // デバフ型バフ（赤文字表示）
-const DEBUFF_KEYS = new Set(['hpDown', 'taken', 'selfStun', 'reloadRateDown', 'magazineDown', 'chargeSpdDown', 'burstTimeDown']);
+const DEBUFF_KEYS = new Set(['hpDown', 'taken', 'selfStun', 'reloadRateDown', 'magazineDown', 'chargeSpdDown', 'burstTimeDown', 'atkDown']);
 
 // ▲▼ペア合算マップ: ▲キー → 対応する▼キー
 const BUFF_DEBUFF_PAIRS = {
@@ -2438,7 +2439,7 @@ Object.entries(BUFF_DEBUFF_PAIRS).forEach(([up, down]) => { DEBUFF_BUFF_PAIRS[do
 
 // バフカテゴリ分類
 const BUFF_CATEGORIES = {
-  'ATTACK': ['atk','atkRate','dmg','normalDmg','trueDmg','distDmg','partDmg','blockDmg','barrierDmg','critRate','normalCritRate','critDmg','chargeDmg','seqDmg','dotDmg','aftertasteUp','unstableEnergyUp','attachDmg','enemyProjectileDmg','pierceDmg','coreDmg','elem','elemAdv','explodeDmg','explodeRange','piercingAtk','normalDmgIgnoreDef','taken'],
+  'ATTACK': ['atk','atkRate','dmg','normalDmg','trueDmg','distDmg','partDmg','blockDmg','barrierDmg','critRate','normalCritRate','critDmg','chargeDmg','seqDmg','dotDmg','aftertasteUp','unstableEnergyUp','attachDmg','enemyProjectileDmg','pierceDmg','coreDmg','elem','elemAdv','explodeDmg','explodeRange','piercingAtk','normalDmgIgnoreDef','taken','atkDown'],
   'CONTROL': ['maxMagazine','maxMagazineK','magazineInfinite','magazineDown','reload','reloadRateDown','reloadFixed','chargeSpd','chargeSpdDown','chargeFixed','chargeSpdFixed','chargeSpdImmuneUp','chargeSpdImmuneDown','atkSpd','mgStartup','hitRate','burstCT','skillCT','burstTimeUp','burstTimeDown','burstReEntryTia','burstReEntryAnisst','burstReEntryChime','burstReEntryAbista','burstReEntryAliceWb','burstReEntryViper','burstReEntryRupeeX','burstGauge','burstGaugeInstant','bulletCharge','pouch','pellet','pelletFixed','pierceRange','normalAtkRange','pierce','focusFire','taunt','stun','immobilize','forcedMove','selfStun','decoy','singleTargetExclude','camouflage','missileGuide','apShell','stackImmuneUD','debuffStackDown','buffStackUp','shyImmune','silenceStack','grenadeCD','envCtrl','battleCtrl','envCtrC','rangeUp','rangeUpMax','zansMode'],
   'SURVIVAL': ['heal','healHelm','healPower','lifesteal','healRcvUp','healOverTime','decoyHeal','decoyHealOverTime','barrierHealOverTime','healShare','dmgShare','dmgShareDiff','dmgShareDiffShelter','barrier','barrierShared','barrierInvincible','nextBarrierHp','shelterHpUp','shelterRevive','medkit','medkitMaxUp','shelter','dmgReduce','defUp','hpUp','hpUpOnly','hpReserve','invincible','immortal','cleanse','debuffImmune','stunImmune','revive','hpDown'],
   'ENEMY': ['defDown','enemyAtkDown','enemyDmgTaken','enemyMagazineDown','enemyHealRcvDown','enemyBuffRemove'],

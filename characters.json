@@ -14593,5 +14593,77 @@
         }
       ]
     }
+  },
+  {
+    "id": "sky",
+    "name": "スカイ",
+    "burst": 1,
+    "role": "sup",
+    "weapon": "sr",
+    "element": "iron",
+    "company": "elysion",
+    "squad": "オーバー・ザ・ホライズン",
+    "buffs": {
+      "party": {
+        "debuffImmune": {
+          "val": 1,
+          "unit": "個",
+          "condLabel": "S1・フルチャージ状態1秒以上維持時・自分が【反骨精神】状態でない時・デバフ効果免疫1個・5秒間維持・戦闘中3回発動",
+          "showCond": true
+        },
+        "atk": {
+          "val": 20,
+          "condLabel": "S2・FB発動時・10秒間維持",
+          "caster": true
+        },
+        "pierceDmg": {
+          "val": 15,
+          "condLabel": "BS・【ハイテンション】・35秒間維持",
+          "stack": {
+            "max": 3,
+            "default": 1
+          },
+          "exclusiveGroup": "skyTension",
+          "showCond": true
+        },
+        "atkDown": {
+          "val": 10,
+          "condLabel": "S2・【ローテンション】・ハイテンション解除時・20秒間維持",
+          "caster": true,
+          "exclusiveGroup": "skyTension",
+          "syncGroup": "skyLow",
+          "defaultOff": true,
+          "showCond": true
+        }
+      },
+      "self": {
+        "pierce": {
+          "val": 40,
+          "unit": "秒",
+          "condLabel": "S1・フルチャージ状態1秒以上維持時・40秒間維持"
+        },
+        "pierceDmg": {
+          "val": 60,
+          "condLabel": "S1・フルチャージ状態1秒以上維持時・40秒間維持"
+        },
+        "selfStun": {
+          "val": 20,
+          "unit": "秒",
+          "condLabel": "S2・【気力低下】・【ローテンション】状態の時に限る・20秒間維持",
+          "syncGroup": "skyLow",
+          "defaultOff": true,
+          "showCond": true
+        },
+        "atk": {
+          "val": 50,
+          "condLabel": "BS・35秒間維持"
+        }
+      },
+      "targeted": {},
+      "condParty": [],
+      "other": []
+    },
+    "note": "B1・支援型・SR・鉄甲・エリシオン・オーバー・ザ・ホライズン部隊。S1（パッシブ）：フルチャージ状態を1秒以上維持した時、自分が【反骨精神】状態でなければ味方全体にデバフ効果免疫1個（5秒・戦闘中3回発動）＝party.debuffImmune（状態判定不可のため常時表示・showCond）。同時に自分に貫通特化（self.pierce・40秒間維持）＋貫通ダメージ60%（self.pierceDmg・40秒間維持）。S2（パッシブ）：FB発動時、味方全体に発動者基準攻撃力20%（10秒・party.atk・caster）。【ハイテンション】解除時、味方全体に【ローテンション】発動者基準攻撃力10%ダウン（20秒・party.atkDown・caster）。ローテンション状態の時に限り、自分に【気力低下】気絶（20秒・self.selfStun）。BS（アクティブ）：味方全体に【ハイテンション】貫通ダメージ15%（3スタック・35秒・party.pierceDmg・stack max3/default1）＋自分に攻撃力50%（35秒・self.atk）。実装メモ：ハイテンション（party.pierceDmg）とローテンション（party.atkDown）は排他（exclusiveGroup:skyTension・ハイテンション初期ON/ローテンション初期OFF）。気力低下（self.selfStun）はローテンション（party.atkDown）と連動（両方にsyncGroup:skyLow・初期OFF）。スキル文の記号の「4」「A」はアップ（▲）、「7」はダウン（▼）の文字化け（ゆりまん確認済み）。新規キーatkDown（味方の攻撃力▼・DEBUFF_KEYS・BUFF_DEBUFF_PAIRSでatkとペア）を追加。",
+    "reading": "すかい"
   }
 ]
