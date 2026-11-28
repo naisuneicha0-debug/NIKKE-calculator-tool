@@ -1230,11 +1230,11 @@
   .stack-label { font-family: 'Courier New', monospace; font-size: 12px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
   /* スキルレベル（SKILL LEVEL）：カード上部のボタン→モーダルでスキル1・スキル2・バーストスキルのレベルを個別に設定（buffs内の`lv`配列＋`lvSkill`を持つキャラだけ）。見た目は「ゲージ型」（Lv10は金色） */
   /* 「SKILL LEVEL」ラベルは、枠の上辺の真ん中に乗せ、文字の部分だけ枠線を自然に切る（枠線と背景は::beforeに描いて、マスクで上辺の中央を抜く。ラベル幅＝132px固定） */
-  .lv-open { position: relative; isolation: isolate; display: grid; gap: 8px; width: 100%; padding: 18px 10px 10px; margin: 8px 0 10px; text-align: left; border: 0; border-radius: 6px; background: linear-gradient(180deg, transparent 0%, rgba(255,212,0,0.07) 100%); color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .lv-open { position: relative; isolation: isolate; display: grid; gap: 8px; width: 100%; padding: 18px 10px 10px; margin: 8px 0 10px; text-align: left; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; touch-action: manipulation; }
   .lv-open::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 1px solid rgba(255,212,0,0.55); border-radius: 6px;
     -webkit-mask: linear-gradient(#000, #000) 0 10px / 100% calc(100% - 10px) no-repeat, linear-gradient(90deg, #000 calc(50% - 66px), transparent calc(50% - 66px), transparent calc(50% + 66px), #000 calc(50% + 66px)) 0 0 / 100% 10px no-repeat;
             mask: linear-gradient(#000, #000) 0 10px / 100% calc(100% - 10px) no-repeat, linear-gradient(90deg, #000 calc(50% - 66px), transparent calc(50% - 66px), transparent calc(50% + 66px), #000 calc(50% + 66px)) 0 0 / 100% 10px no-repeat; }
-  .lv-open:active { background: linear-gradient(180deg, rgba(255,212,0,0.06) 0%, rgba(255,212,0,0.18) 100%); }
+  .lv-open:active { background: rgba(255,255,255,0.04); }
   .lv-lab { position: absolute; top: -8px; left: 50%; width: 132px; margin-left: -66px; height: 16px; line-height: 16px; text-align: center; white-space: nowrap; font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 12px; letter-spacing: 3px; color: var(--accent3); text-shadow: 0 0 8px rgba(255,212,0,0.45); pointer-events: none; }
   .lv-col { min-width: 0; }
   .lv-col-h { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1px; color: var(--text-mid); }
