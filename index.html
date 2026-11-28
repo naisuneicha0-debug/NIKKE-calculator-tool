@@ -4173,6 +4173,7 @@ function buildCharCard(char, filledTeam) {
     if(!graveChar) return null;
     return graveMode !== null ? graveMode : 'normal';
   })();
+  const graveHeatOnlyParty = new Set(['burstGauge','pierceDmg']); // 【放熱】中のparty（S1。BSのpierceDmgBとは別キー）
 
   // ===== ブレッディ モード判定（2026-07-29〜：編成の分配ダメ/持続ダメ保有状況で自動判定） =====
   const breddyChar = filledTeam.find(c => c.id === 'breddy');
@@ -4260,6 +4261,8 @@ function buildCharCard(char, filledTeam) {
       if(src.id === 'rapi_rh' && rapiPartySupport.has(k) && effectiveRapiMode !== 'support') return;
       // レッドフードのpartyバフはB1時のみ
       if(src.id === 'redhood' && effectiveRedHoodMode !== 'b1') return;
+      // グレイブ partyバフ：【放熱】中の効果は、【完全計算】中（FULL CALC）とは同時に成り立たないため、FULL CALCでは出さない（排他）
+      if(src.id === 'grave' && effectiveGraveMode === 'fullcalc' && graveHeatOnlyParty.has(k)) return;
       // ブレッディ partyバフのhabit/recom/none制御
       if(src.id === 'breddy' && typeof v === 'object' && v !== null) {
         if(v.breddyHabitOnly && effectiveBreddyMode !== 'habit') return;
@@ -4366,6 +4369,7 @@ function buildCharCard(char, filledTeam) {
   const mollyNoResistOnlySelf = new Set(['hpUpB']); // 必死の抵抗状態でない時のみ
   // グレイブ モード制御（完全計算中のみ有効なself）
   const graveFullcalcOnlySelf = new Set(['atkGrave2','dmgGrave','hpDown','magazineInfinite','pierce','pierceDmg','critRate']);
+  const graveHeatOnlySelf = new Set(['healOverTime','magazineDown','reloadRateDown']); // 【放熱】中のself（FULL CALCでは出さない）
   // レッドフード モード制御
   const redHoodB1OnlySelf = new Set(['burstCTRH1']); // B1時のみ（self）
   const redHoodB2OnlySelf = new Set(['lifesteal','taunt','healRcvUp','burstCTRH2']); // B2時のみ（self）
@@ -4409,6 +4413,7 @@ function buildCharCard(char, filledTeam) {
     // グレイブ selfバフのモード制御（完全計算中のみ有効）
     if(char.id === 'grave') {
       if(graveFullcalcOnlySelf.has(k) && effectiveGraveMode !== 'fullcalc') return;
+      if(graveHeatOnlySelf.has(k) && effectiveGraveMode === 'fullcalc') return;
     }
     // レッドフード selfバフのモード制御
     if(char.id === 'redhood') {
