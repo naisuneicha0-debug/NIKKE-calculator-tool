@@ -1230,8 +1230,8 @@
   .stack-label { font-family: 'Courier New', monospace; font-size: 12px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
   /* スキルレベル（SKILL LEVEL）：カード上部のボタン→モーダルでスキル1・スキル2・バーストスキルのレベルを個別に設定（buffs内の`lv`配列＋`lvSkill`を持つキャラだけ）。見た目は「ゲージ型」（Lv10は金色） */
   /* 「SKILL LEVEL」ラベルは、枠の上辺の真ん中に乗せ、文字の部分だけ枠線を自然に切る（枠線と背景は::beforeに描いて、マスクで上辺の中央を抜く。ラベル幅＝132px固定） */
-  .lv-open { position: relative; isolation: isolate; display: grid; gap: 8px; width: 100%; padding: 18px 10px 10px; margin: 8px 0 10px; text-align: left; border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; touch-action: manipulation; }
-  .lv-open::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 1.5px solid rgba(255,212,0,0.6); border-radius: 6px;
+  .lv-open { position: relative; isolation: isolate; display: grid; gap: 8px; width: 100%; padding: 18px 10px 10px; margin: 8px 0 10px; text-align: left; border: 0; border-radius: 0; background: none; color: var(--text); cursor: pointer; touch-action: manipulation; }
+  .lv-open::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border: 2px solid rgba(255,212,0,0.65); border-radius: 0;
     -webkit-mask: linear-gradient(#000, #000) 0 10px / 100% calc(100% - 10px) no-repeat, linear-gradient(90deg, #000 calc(50% - 66px), transparent calc(50% - 66px), transparent calc(50% + 66px), #000 calc(50% + 66px)) 0 0 / 100% 10px no-repeat;
             mask: linear-gradient(#000, #000) 0 10px / 100% calc(100% - 10px) no-repeat, linear-gradient(90deg, #000 calc(50% - 66px), transparent calc(50% - 66px), transparent calc(50% + 66px), #000 calc(50% + 66px)) 0 0 / 100% 10px no-repeat; }
   .lv-open:active { background: rgba(255,255,255,0.04); }
