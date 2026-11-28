@@ -1228,11 +1228,14 @@
     cursor: pointer; border: 3px solid var(--panel);
   }
   .stack-label { font-family: 'Courier New', monospace; font-size: 12px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
-  /* スキルレベル（SKILL LV）ボタン：buffs内の`lv`配列を持つキャラのカード上部に表示（試作・スカイ） */
-  .lv-wrap { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 10px; margin-bottom: 8px; border-bottom: 1px dashed var(--border2); min-width: 0; }
-  .lv-title { font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--accent3); white-space: nowrap; }
-  .lv-btns { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
-  .lv-btn { height: 30px; padding: 0; border: 1px solid var(--border2); border-radius: 4px; background: var(--panel2); color: var(--text-mid); font-family: 'Courier New', monospace; font-weight: 700; font-size: 12px; cursor: pointer; touch-action: manipulation; }
+  /* スキルレベル（SKILL LEVEL）：カード上部のボタン→モーダルでスキル1・スキル2・バーストスキルのレベルを個別に設定（buffs内の`lv`配列＋`lvSkill`を持つキャラだけ。試作・スカイ） */
+  .lv-open { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 34px; padding: 0 12px; margin: 2px 0 10px; border: 1px solid var(--accent3); border-radius: 4px; background: rgba(255,212,0,0.08); color: var(--accent3); font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; cursor: pointer; touch-action: manipulation; box-shadow: 0 0 6px rgba(255,212,0,0.25); }
+  .lv-open:active { background: rgba(255,212,0,0.18); }
+  .lv-open .lv-sum { font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0; color: var(--text-mid); white-space: nowrap; }
+  #skillLvBody { overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 4px 2px 2px; }
+  .lv-sk-name { font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--accent3); margin-bottom: 6px; }
+  .lv-btns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .lv-btn { height: 36px; padding: 0; border: 1px solid var(--border2); border-radius: 4px; background: var(--panel2); color: var(--text-mid); font-family: 'Courier New', monospace; font-weight: 700; font-size: 14px; cursor: pointer; touch-action: manipulation; }
   .lv-btn.on { border-color: var(--accent3); background: rgba(255,212,0,0.16); color: var(--accent3); box-shadow: 0 0 8px rgba(255,212,0,0.45); }
 
   .buff-source-tag {
@@ -2120,6 +2123,14 @@
     <div class="modal" style="width:100%; max-width:560px; height:84vh; max-height:84vh; padding:16px 8px;">
       <div class="modal-title"><span id="flowTitle">FLOW</span><button class="modal-close" onclick="closeFlowModal()">✕</button></div>
       <div class="fl-body" id="flowBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: SKILL LEVEL（スキル1・スキル2・バーストスキルのレベル設定） -->
+  <div class="modal-overlay" id="skillLvModal" onclick="if(event.target===this)closeSkillLvModal()">
+    <div class="modal" style="width:340px; max-width:90vw; height:auto; max-height:85vh; padding:16px 12px;">
+      <div class="modal-title"><span id="skillLvTitle">SKILL LEVEL</span><button class="modal-close" onclick="closeSkillLvModal()">✕</button></div>
+      <div id="skillLvBody"></div>
     </div>
   </div>
 
@@ -3024,10 +3035,13 @@ let dieselWsMode = null;
 let milkBbMode = null;
 let ravenMode = null;
 let graveMode = null;
-// ===== スキルレベル（SKILL LV）：buffs内のエントリ（party/self/targeted）に`lv:[Lv1〜Lv10の10要素]`があるキャラだけ、カード上部にレベルスライダーを表示（試作・スカイ） =====
-// `val`は常にLv10の値（初期表示）。スライダーを動かすと、`val`を`lv[Lv-1]`に書き換えて再描画する
+// ===== スキルレベル（SKILL LEVEL）：buffs内のエントリ（party/self/targeted）に`lv:[Lv1〜Lv10の10要素]`と`lvSkill:'s1'|'s2'|'bs'`があるキャラだけ、カード上部の「SKILL LEVEL」ボタンからモーダルを開き、スキル1・スキル2・バーストスキルのレベルを個別に設定（試作・スカイ） =====
+// `val`は常にLv10の値（初期表示）。レベルを選ぶと、該当スキルのエントリの`val`を`lv[Lv-1]`に書き換えて再描画する
 const SKILL_LV_MAX = 10;
-const skillLevels = {}; // キャラid → 現在のレベル（未設定＝10）
+const SKILL_LV_NAMES = { s1: 'スキル1', s2: 'スキル2', bs: 'バーストスキル' };
+const SKILL_LV_SHORT = { s1: 'S1', s2: 'S2', bs: 'BS' };
+const skillLevels = {}; // キャラid → { s1, s2, bs }（未設定＝10）
+let skillLvModalChar = null;
 function skillLvEntries(c) {
   const out = [];
   ['party', 'self', 'targeted'].forEach(sec => {
@@ -3035,20 +3049,43 @@ function skillLvEntries(c) {
   });
   return out;
 }
-function skillLvHtml(c) {
-  if(!skillLvEntries(c).length) return '';
-  const lv = skillLevels[c.id] || SKILL_LV_MAX;
-  let btns = '';
-  for(let i = 1; i <= SKILL_LV_MAX; i++) btns += `<button type="button" class="lv-btn${i === lv ? ' on' : ''}" data-char-id="${c.id}" data-lv="${i}" onclick="onSkillLvChange(event, this)">${i}</button>`;
-  return `<div class="lv-wrap" onclick="event.stopPropagation()"><span class="lv-title">SKILL LV</span><div class="lv-btns">${btns}</div></div>`;
+function skillLvOf(id, sk) { return (skillLevels[id] && skillLevels[id][sk]) || SKILL_LV_MAX; }
+function skillLvKinds(c) { // このキャラで、レベル別の数値を持つスキル（s1→s2→bsの順）
+  const have = new Set(skillLvEntries(c).map(v => v.lvSkill || 's1'));
+  return ['s1', 's2', 'bs'].filter(k => have.has(k));
 }
-function onSkillLvChange(e, btn) {
-  e.stopPropagation();
-  const id = btn.dataset.charId, lv = Math.max(1, Math.min(SKILL_LV_MAX, parseInt(btn.dataset.lv, 10) || SKILL_LV_MAX));
+function skillLvHtml(c) {
+  const kinds = skillLvKinds(c);
+  if(!kinds.length) return '';
+  const sum = kinds.map(k => SKILL_LV_SHORT[k] + ' ' + skillLvOf(c.id, k)).join('  ');
+  return `<button type="button" class="lv-open" onclick="event.stopPropagation();openSkillLvModal('${c.id}')"><span>SKILL LEVEL</span><span class="lv-sum">${sum}</span></button>`;
+}
+function renderSkillLvBody() {
+  const c = NIKKE_DB.find(x => x.id === skillLvModalChar);
+  if(!c) return;
+  el('skillLvTitle').innerHTML = 'SKILL LEVEL<span class="fl-who">' + flEsc(c.name.split('：')[0]) + '</span>';
+  el('skillLvBody').innerHTML = skillLvKinds(c).map(k => {
+    const cur = skillLvOf(c.id, k);
+    let btns = '';
+    for(let i = 1; i <= SKILL_LV_MAX; i++) btns += `<button type="button" class="lv-btn${i === cur ? ' on' : ''}" onclick="setSkillLv('${c.id}','${k}',${i})">${i}</button>`;
+    return `<div><div class="lv-sk-name">${SKILL_LV_NAMES[k]}</div><div class="lv-btns">${btns}</div></div>`;
+  }).join('');
+}
+function openSkillLvModal(id) {
+  skillLvModalChar = id;
+  renderSkillLvBody();
+  el('skillLvModal').classList.add('show');
+}
+function closeSkillLvModal() {
+  el('skillLvModal').classList.remove('show');
+}
+function setSkillLv(id, sk, lv) {
   const c = NIKKE_DB.find(x => x.id === id);
   if(!c) return;
-  skillLevels[id] = lv;
-  skillLvEntries(c).forEach(v => { if(typeof v.lv[lv - 1] === 'number') v.val = v.lv[lv - 1]; });
+  lv = Math.max(1, Math.min(SKILL_LV_MAX, lv));
+  (skillLevels[id] = skillLevels[id] || {})[sk] = lv;
+  skillLvEntries(c).forEach(v => { if((v.lvSkill || 's1') === sk && typeof v.lv[lv - 1] === 'number') v.val = v.lv[lv - 1]; });
+  renderSkillLvBody();
   // 再描画しても、カードの開閉状態は保つ（モード切替と同じ扱い）
   const bodyStates = {}, arrowStates = {};
   document.querySelectorAll('[id^="body-card-"]').forEach(el => { bodyStates[el.id] = el.style.display; });
