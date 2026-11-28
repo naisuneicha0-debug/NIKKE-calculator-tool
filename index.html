@@ -2168,7 +2168,7 @@
       </div>
       <div class="help-modal-pages" id="formationHelpPages">
         <div class="help-modal-page active" data-page="0">
-          ・すべてのバフはスキルLv10の数値です。<br><br>
+          ・基本のバフはスキルLv10の数値です。スキルレベルを選べるニケは、カード上部の「SKILL LEVEL」ボタンから、S1・S2・BSごとにLv1〜10を選べます。<br><br>
           ・宝物が実装しているニケは宝物3段階が前提です。<br><br>
           ・計算方法、適用ルール等はバフによって異なります。<br><br>
           ・ダメージスキルは計算対象外です。<br>カード下部の<button class="toggle-btn" style="display:inline-block;width:auto;vertical-align:middle;margin:0 3px;border-color:var(--accent4);color:var(--accent4);background:rgba(168,85,247,0.05);">ACTIVE SKILL ▼</button>から対象外スキルを確認できます。
@@ -2188,9 +2188,16 @@
         </div>
         <div class="help-modal-page" data-page="2">
           ・モード切り替えを搭載したニケが存在します。カード左側のボタンをタップする事で切り替えが可能です。一部のニケは特定の条件下で自動で切り替わります。<br><br>
+          ・同時に成り立たない効果は、片方をONにするともう片方が自動でOFFになります。連動する効果は同時に切り替わります。<br><br>
+          ・モードやスキルレベルを切り替えると、バフのON/OFFは初期の状態に戻ります。<br><br>
           ・一部のスキルは特定のニケ同士を編成した場合に表示されます。適切な編成を行うと自動で表示されます。
         </div>
         <div class="help-modal-page" data-page="3">
+          ・フロー表を持つニケは、編成スロットの下に<span class="slot-flow-btn" style="display:inline-flex;width:auto;height:18px;padding:0 8px;vertical-align:middle;margin:0 3px;">FLOW</span>ボタンが表示されます。タップすると、スキルの発動の流れを確認できます。<br><br>
+          ・フロー表には、状態によって効果が変わる所や、条件で分かれる所だけを載せています。単独で付く効果は、バフ一覧で確認できます。<br><br>
+          ・分かれ道が3列のフロー表は、画面に収めるため文字を小さく表示しています。
+        </div>
+        <div class="help-modal-page" data-page="4">
           ・表示サイズは390px(約16:9)で最適化されています。<br><br>
           ・スマートフォン以外の環境(768px、1280px)で表示した場合キャラクター画像の表示に差が生じますが数値計算に影響はありません。
         </div>
@@ -2199,6 +2206,7 @@
         <button class="help-nav-arrow" id="formationHelpPrevBtn" onclick="formationHelpPrevPage()">《</button>
         <div class="help-nav-dots" id="formationHelpDots">
           <span class="help-nav-dot active"></span>
+          <span class="help-nav-dot"></span>
           <span class="help-nav-dot"></span>
           <span class="help-nav-dot"></span>
           <span class="help-nav-dot"></span>
