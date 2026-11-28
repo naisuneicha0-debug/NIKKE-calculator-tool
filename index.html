@@ -1228,6 +1228,13 @@
     cursor: pointer; border: 3px solid var(--panel);
   }
   .stack-label { font-family: 'Courier New', monospace; font-size: 12px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+  /* スキルレベル（SKILL LV）スライダー：buffs内の`lv`配列を持つキャラのカード上部に表示（試作・スカイ） */
+  .lv-wrap { display: flex; align-items: center; gap: 10px; padding: 2px 0 10px; margin-bottom: 8px; border-bottom: 1px dashed var(--border2); min-width: 0; }
+  .lv-title { font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--accent3); white-space: nowrap; flex-shrink: 0; }
+  .lv-slider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; width: 100%; height: 6px; border-radius: 3px; background: var(--border2); outline: none; cursor: pointer; }
+  .lv-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 28px; border-radius: 4px; background: var(--accent3); box-shadow: 0 0 10px rgba(255,212,0,0.6); cursor: pointer; border: 3px solid var(--panel); }
+  .lv-slider::-moz-range-thumb { width: 8px; height: 22px; border-radius: 4px; background: var(--accent3); box-shadow: 0 0 10px rgba(255,212,0,0.6); cursor: pointer; border: 3px solid var(--panel); }
+  .lv-label { font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: var(--accent3); white-space: nowrap; flex-shrink: 0; min-width: 40px; text-align: right; }
 
   .buff-source-tag {
     font-size: 12px;
@@ -3018,6 +3025,40 @@ let dieselWsMode = null;
 let milkBbMode = null;
 let ravenMode = null;
 let graveMode = null;
+// ===== スキルレベル（SKILL LV）：buffs内のエントリ（party/self/targeted）に`lv:[Lv1〜Lv10の10要素]`があるキャラだけ、カード上部にレベルスライダーを表示（試作・スカイ） =====
+// `val`は常にLv10の値（初期表示）。スライダーを動かすと、`val`を`lv[Lv-1]`に書き換えて再描画する
+const SKILL_LV_MAX = 10;
+const skillLevels = {}; // キャラid → 現在のレベル（未設定＝10）
+function skillLvEntries(c) {
+  const out = [];
+  ['party', 'self', 'targeted'].forEach(sec => {
+    Object.values((c.buffs && c.buffs[sec]) || {}).forEach(v => { if(v && typeof v === 'object' && Array.isArray(v.lv)) out.push(v); });
+  });
+  return out;
+}
+function skillLvHtml(c) {
+  if(!skillLvEntries(c).length) return '';
+  const lv = skillLevels[c.id] || SKILL_LV_MAX;
+  return `<div class="lv-wrap" onclick="event.stopPropagation()"><span class="lv-title">SKILL LV</span><input type="range" class="lv-slider" min="1" max="${SKILL_LV_MAX}" step="1" value="${lv}" data-char-id="${c.id}" oninput="onSkillLvInput(this)" onchange="onSkillLvChange(this)" onclick="event.stopPropagation()"><span class="lv-label" id="lv-label-${c.id}">Lv${lv}</span></div>`;
+}
+function onSkillLvInput(inp) {
+  const lab = document.getElementById('lv-label-' + inp.dataset.charId);
+  if(lab) lab.textContent = 'Lv' + inp.value;
+}
+function onSkillLvChange(inp) {
+  const id = inp.dataset.charId, lv = Math.max(1, Math.min(SKILL_LV_MAX, parseInt(inp.value, 10) || SKILL_LV_MAX));
+  const c = NIKKE_DB.find(x => x.id === id);
+  if(!c) return;
+  skillLevels[id] = lv;
+  skillLvEntries(c).forEach(v => { if(typeof v.lv[lv - 1] === 'number') v.val = v.lv[lv - 1]; });
+  // 再描画しても、カードの開閉状態は保つ（モード切替と同じ扱い）
+  const bodyStates = {}, arrowStates = {};
+  document.querySelectorAll('[id^="body-card-"]').forEach(el => { bodyStates[el.id] = el.style.display; });
+  document.querySelectorAll('[id^="arrow-card-"]').forEach(el => { arrowStates[el.id] = el.style.transform; });
+  renderBuffCards();
+  Object.entries(bodyStates).forEach(([bid, display]) => { const el = document.getElementById(bid); if(el) el.style.display = display; });
+  Object.entries(arrowStates).forEach(([aid, transform]) => { const el = document.getElementById(aid); if(el) el.style.transform = transform; });
+}
 let redHoodMode = null;
 let breddyMode = null;
 let pyrikaMode = null;
@@ -5633,6 +5674,7 @@ function buildCharCard(char, filledTeam) {
       </div>
       <div class="char-card-body" id="body-${cardId}" style="display:none;">
         <div style="position:relative;">
+          ${skillLvHtml(char)}
           ${bodyHtml}
           ${otherHtml}
           ${cautionHtml}
