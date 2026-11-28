@@ -1239,7 +1239,12 @@
   .lv-seg span { height: 6px; border-radius: 1px; background: #1a2240; }
   .lv-seg span.on { background: var(--accent); box-shadow: 0 0 5px rgba(0,212,255,0.6); }
   .lv-col.max .lv-seg span.on { background: var(--accent3); box-shadow: 0 0 5px rgba(255,212,0,0.7); }
-  #skillLvBody { overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 4px 2px 2px; }
+  .lv-hero { position: relative; flex-shrink: 0; height: 112px; background-color: var(--panel2); background-size: cover; background-repeat: no-repeat; border-bottom: 1px solid var(--accent); display: flex; align-items: flex-end; padding: 0 16px 12px; }
+  .lv-hero-t { font-family: 'Orbitron', 'Courier New', monospace; font-weight: 700; font-size: 16px; letter-spacing: 2px; color: var(--accent); display: flex; flex-direction: column; gap: 2px; text-shadow: 0 0 8px rgba(0,0,0,0.9), 0 0 16px rgba(0,0,0,0.8); }
+  #skillLvTitle { display: flex; flex-direction: column; gap: 2px; }
+  .lv-hero-t .fl-who { margin-left: 0; font-size: 14px; letter-spacing: 0; color: var(--text); }
+  .lv-hero-x { position: absolute; top: 8px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(6,7,14,0.6); color: var(--text); }
+  #skillLvBody { overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 14px 12px 16px; }
   .lv-row-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--accent3); }
   .lv-row-h em { font-style: normal; font-size: 18px; letter-spacing: 0; color: var(--accent); }
   .lv-row-h em.max { color: var(--accent3); text-shadow: 0 0 10px rgba(255,212,0,0.6); }
@@ -2138,10 +2143,13 @@
     </div>
   </div>
 
-  <!-- Modal: SKILL LEVEL（スキル1・スキル2・バーストスキルのレベル設定） -->
+  <!-- Modal: SKILL LEVEL（スキル1・スキル2・バーストスキルのレベル設定。上にそのキャラのイラスト） -->
   <div class="modal-overlay" id="skillLvModal" onclick="if(event.target===this)closeSkillLvModal()">
-    <div class="modal" style="width:340px; max-width:90vw; height:auto; max-height:85vh; padding:16px 12px;">
-      <div class="modal-title"><span id="skillLvTitle">SKILL LEVEL</span><button class="modal-close" onclick="closeSkillLvModal()">✕</button></div>
+    <div class="modal" style="width:340px; max-width:90vw; height:auto; max-height:85vh; padding:0;">
+      <div class="lv-hero" id="skillLvHero">
+        <div class="lv-hero-t"><span id="skillLvTitle">SKILL LEVEL</span></div>
+        <button class="modal-close lv-hero-x" onclick="closeSkillLvModal()">✕</button>
+      </div>
       <div id="skillLvBody"></div>
     </div>
   </div>
@@ -3081,6 +3089,13 @@ function renderSkillLvBody() {
   const c = NIKKE_DB.find(x => x.id === skillLvModalChar);
   if(!c) return;
   el('skillLvTitle').innerHTML = 'SKILL LEVEL<span class="fl-who">' + flEsc(c.name.split('：')[0]) + '</span>';
+  // 上部のイラスト：キャラのカード画像（cardBg）を、左を暗くして文字を読みやすくして表示
+  const heroImg = c.cardBg || c.cardBgSlot || '';
+  const hero = el('skillLvHero');
+  hero.style.backgroundImage = heroImg
+    ? `linear-gradient(90deg, rgba(12,15,30,0.92) 0%, rgba(12,15,30,0.55) 48%, rgba(12,15,30,0) 100%), url("${heroImg}")`
+    : 'none';
+  hero.style.backgroundPosition = 'right 20%';
   el('skillLvBody').innerHTML = skillLvKinds(c).map(k => {
     const cur = skillLvOf(c.id, k);
     let btns = '';
