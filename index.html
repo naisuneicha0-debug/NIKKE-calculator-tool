@@ -1228,15 +1228,27 @@
     cursor: pointer; border: 3px solid var(--panel);
   }
   .stack-label { font-family: 'Courier New', monospace; font-size: 12px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
-  /* スキルレベル（SKILL LEVEL）：カード上部のボタン→モーダルでスキル1・スキル2・バーストスキルのレベルを個別に設定（buffs内の`lv`配列＋`lvSkill`を持つキャラだけ。試作・スカイ） */
-  .lv-open { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 34px; padding: 0 12px; margin: 2px 0 10px; border: 1px solid var(--accent3); border-radius: 4px; background: rgba(255,212,0,0.08); color: var(--accent3); font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; cursor: pointer; touch-action: manipulation; box-shadow: 0 0 6px rgba(255,212,0,0.25); }
-  .lv-open:active { background: rgba(255,212,0,0.18); }
-  .lv-open .lv-sum { font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0; color: var(--text-mid); white-space: nowrap; }
-  #skillLvBody { overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 4px 2px 2px; }
-  .lv-sk-name { font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--accent3); margin-bottom: 6px; }
-  .lv-btns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-  .lv-btn { height: 36px; padding: 0; border: 1px solid var(--border2); border-radius: 4px; background: var(--panel2); color: var(--text-mid); font-family: 'Courier New', monospace; font-weight: 700; font-size: 14px; cursor: pointer; touch-action: manipulation; }
-  .lv-btn.on { border-color: var(--accent3); background: rgba(255,212,0,0.16); color: var(--accent3); box-shadow: 0 0 8px rgba(255,212,0,0.45); }
+  /* スキルレベル（SKILL LEVEL）：カード上部のボタン→モーダルでスキル1・スキル2・バーストスキルのレベルを個別に設定（buffs内の`lv`配列＋`lvSkill`を持つキャラだけ）。見た目は「ゲージ型」（Lv10は金色） */
+  .lv-open { display: grid; gap: 8px; width: 100%; padding: 10px; margin: 2px 0 10px; text-align: left; border: 1px solid rgba(255,212,0,0.5); border-radius: 6px; background: linear-gradient(180deg, rgba(255,212,0,0.06), transparent); color: var(--text); cursor: pointer; touch-action: manipulation; box-shadow: 0 0 6px rgba(255,212,0,0.2); }
+  .lv-open:active { background: rgba(255,212,0,0.14); }
+  .lv-col { min-width: 0; }
+  .lv-col-h { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1px; color: var(--text-mid); }
+  .lv-col-h em { font-style: normal; font-size: 20px; line-height: 1; color: var(--accent); }
+  .lv-col.max .lv-col-h em { color: var(--accent3); text-shadow: 0 0 10px rgba(255,212,0,0.7); }
+  .lv-seg { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; margin-top: 6px; }
+  .lv-seg span { height: 6px; border-radius: 1px; background: #1a2240; }
+  .lv-seg span.on { background: var(--accent); box-shadow: 0 0 5px rgba(0,212,255,0.6); }
+  .lv-col.max .lv-seg span.on { background: var(--accent3); box-shadow: 0 0 5px rgba(255,212,0,0.7); }
+  #skillLvBody { overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 4px 2px 2px; }
+  .lv-row-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-family: 'Chakra Petch', 'Courier New', monospace; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--accent3); }
+  .lv-row-h em { font-style: normal; font-size: 18px; letter-spacing: 0; color: var(--accent); }
+  .lv-row-h em.max { color: var(--accent3); text-shadow: 0 0 10px rgba(255,212,0,0.6); }
+  .lv-btns { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+  .lv-btn { height: 38px; padding: 0; border: 1px solid var(--border2); border-radius: 3px; background: var(--panel2); color: var(--text-dim); font-family: 'Courier New', monospace; font-weight: 700; font-size: 12px; cursor: pointer; touch-action: manipulation; }
+  .lv-btn.fill { background: rgba(0,212,255,0.16); border-color: rgba(0,212,255,0.5); color: var(--accent); }
+  .lv-btn.cur { background: var(--accent); border-color: var(--accent); color: #04121c; box-shadow: 0 0 10px rgba(0,212,255,0.7); }
+  .lv-btns.g .lv-btn.fill { background: rgba(255,212,0,0.14); border-color: rgba(255,212,0,0.5); color: var(--accent3); }
+  .lv-btns.g .lv-btn.cur { background: var(--accent3); border-color: var(--accent3); color: #201a00; box-shadow: 0 0 10px rgba(255,212,0,0.7); }
 
   .buff-source-tag {
     font-size: 12px;
@@ -3057,8 +3069,13 @@ function skillLvKinds(c) { // このキャラで、レベル別の数値を持�
 function skillLvHtml(c) {
   const kinds = skillLvKinds(c);
   if(!kinds.length) return '';
-  const sum = kinds.map(k => SKILL_LV_SHORT[k] + ' ' + skillLvOf(c.id, k)).join('  ');
-  return `<button type="button" class="lv-open" onclick="event.stopPropagation();openSkillLvModal('${c.id}')"><span>SKILL LEVEL</span><span class="lv-sum">${sum}</span></button>`;
+  const cols = kinds.map(k => {
+    const lv = skillLvOf(c.id, k);
+    let seg = '';
+    for(let i = 1; i <= SKILL_LV_MAX; i++) seg += `<span${i <= lv ? ' class="on"' : ''}></span>`;
+    return `<div class="lv-col${lv === SKILL_LV_MAX ? ' max' : ''}"><div class="lv-col-h"><span>${SKILL_LV_SHORT[k]}</span><em>${lv}</em></div><div class="lv-seg">${seg}</div></div>`;
+  }).join('');
+  return `<button type="button" class="lv-open" style="grid-template-columns:repeat(${kinds.length},1fr)" onclick="event.stopPropagation();openSkillLvModal('${c.id}')">${cols}</button>`;
 }
 function renderSkillLvBody() {
   const c = NIKKE_DB.find(x => x.id === skillLvModalChar);
@@ -3067,8 +3084,8 @@ function renderSkillLvBody() {
   el('skillLvBody').innerHTML = skillLvKinds(c).map(k => {
     const cur = skillLvOf(c.id, k);
     let btns = '';
-    for(let i = 1; i <= SKILL_LV_MAX; i++) btns += `<button type="button" class="lv-btn${i === cur ? ' on' : ''}" onclick="setSkillLv('${c.id}','${k}',${i})">${i}</button>`;
-    return `<div><div class="lv-sk-name">${SKILL_LV_NAMES[k]}</div><div class="lv-btns">${btns}</div></div>`;
+    for(let i = 1; i <= SKILL_LV_MAX; i++) btns += `<button type="button" class="lv-btn${i < cur ? ' fill' : ''}${i === cur ? ' cur' : ''}" onclick="setSkillLv('${c.id}','${k}',${i})">${i}</button>`;
+    return `<div><div class="lv-row-h"><span>${SKILL_LV_NAMES[k]}</span><em class="${cur === SKILL_LV_MAX ? 'max' : ''}">Lv ${cur}</em></div><div class="lv-btns${cur === SKILL_LV_MAX ? ' g' : ''}">${btns}</div></div>`;
   }).join('');
 }
 function openSkillLvModal(id) {
