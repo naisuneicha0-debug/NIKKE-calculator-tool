@@ -3556,7 +3556,8 @@ function animTargetKey(el, root) {
     cur = par;
   }
   if(!cur || cur === root) { if(cur !== root) return null; }
-  return (cur.id || '#root') + '>' + path.reverse().join('.');
+  // 描き直しのたびに番号が増えるID（役割アイコンのマスク：rolemask1, rolemask2…）は、番号を外して照合する（同じ名前が複数あっても、出てくる順で対応）
+  return ((cur.id || '#root').replace(/^(rolemask)\d+$/, '$1')) + '>' + path.reverse().join('.');
 }
 function snapshotAnimations(root) {
   const map = new Map();
