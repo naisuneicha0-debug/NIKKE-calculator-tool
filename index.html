@@ -3543,7 +3543,62 @@ function buildSlotEl(char, i, uidPrefix) {
   }
   return slot;
 }
+// ===== アニメーションの引き継ぎ =====
+// カードやスロットを描き直す（renderBuffCards／renderSlots）と、部品が作り直されて、CSSアニメーション（走査線・点滅・光など）が最初から始まってしまう。
+// 描き直す直前に、動いているアニメーションの「進み具合」を記録し、描き直した直後に、同じ部品（IDからの位置＋アニメーション名で照合）へ戻して、途切れず再生し続けるようにする。
+function animTargetKey(el, root) {
+  const path = [];
+  let cur = el;
+  while(cur && cur !== root && !cur.id) {
+    const par = cur.parentElement;
+    if(!par) return null;
+    path.push(Array.prototype.indexOf.call(par.children, cur));
+    cur = par;
+  }
+  if(!cur || cur === root) { if(cur !== root) return null; }
+  return (cur.id || '#root') + '>' + path.reverse().join('.');
+}
+function snapshotAnimations(root) {
+  const map = new Map();
+  if(!root || !root.getAnimations) return { map, t: performance.now() };
+  root.getAnimations({ subtree: true }).forEach(a => {
+    if(!(a instanceof CSSAnimation) || !a.effect || !a.effect.target) return;
+    const base = animTargetKey(a.effect.target, root);
+    if(base === null) return;
+    const key0 = base + '|' + (a.effect.pseudoElement || '') + '|' + a.animationName;
+    let key = key0, n = 1;
+    while(map.has(key)) key = key0 + '#' + (n++);
+    map.set(key, a.currentTime);
+  });
+  return { map, t: performance.now() };
+}
+function restoreAnimations(root, snap) {
+  if(!root || !root.getAnimations || !snap || !snap.map.size) return;
+  const dt = performance.now() - snap.t, used = new Set();
+  root.getAnimations({ subtree: true }).forEach(a => {
+    if(!(a instanceof CSSAnimation) || !a.effect || !a.effect.target) return;
+    const base = animTargetKey(a.effect.target, root);
+    if(base === null) return;
+    const key0 = base + '|' + (a.effect.pseudoElement || '') + '|' + a.animationName;
+    let key = key0, n = 1;
+    while(used.has(key)) key = key0 + '#' + (n++);
+    used.add(key);
+    if(snap.map.has(key) && typeof snap.map.get(key) === 'number') { try { a.currentTime = snap.map.get(key) + dt; } catch(e) {} }
+  });
+}
+function renderBuffCards() {
+  const root = document.getElementById('buffCards');
+  const snap = snapshotAnimations(root);
+  renderBuffCardsRaw();
+  restoreAnimations(root, snap);
+}
 function renderSlots() {
+  const root = document.getElementById('teamSlots');
+  const snap = snapshotAnimations(root);
+  renderSlotsRaw();
+  restoreAnimations(root, snap);
+}
+function renderSlotsRaw() {
   renderPartyTabs();
   const cont = el('teamSlots');
   cont.innerHTML = '';
@@ -3598,7 +3653,7 @@ function renderSourceRow(o) {
 }
 
 // ===== BUFF CARDS =====
-function renderBuffCards() {
+function renderBuffCardsRaw() {
   const cont = el('buffCards');
   const filled = TEAM.filter(Boolean);
 
