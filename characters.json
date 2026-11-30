@@ -14415,38 +14415,50 @@
           "val": 3.9,
           "condLabel": "S1・フルチャージ攻撃時",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [2.3, 2.48, 2.66, 2.83, 3.01, 3.19, 3.37, 3.54, 3.72, 3.9],
+          "lvSkill": "s1"
         },
         "defUp": {
           "val": 42.24,
           "condLabel": "S2・フルチャージ1秒以上維持時・自分が【ゴッデスブレッシング】状態判定でない時・【ゴッデスブレッシング】・10秒間維持",
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [24.96, 26.88, 28.8, 30.72, 32.64, 34.56, 36.48, 38.4, 40.32, 42.24],
+          "lvSkill": "s2"
         },
         "atk": {
           "val": 34.84,
           "condLabel": "BS・戦闘不能状態の味方が2機以下か、自分が【ナノ粒子消耗】状態の時・10秒間維持",
           "caster": true,
           "exclusiveGroup": "rapunzelScBs",
-          "showCond": true
+          "showCond": true,
+          "lv": [20.59, 22.17, 23.76, 25.34, 26.92, 28.51, 30.09, 31.68, 33.26, 34.84],
+          "lvSkill": "bs"
         }
       },
       "self": {
         "dmg": {
           "val": 27.45,
-          "condLabel": "S1・FB発動時・10秒間維持"
+          "condLabel": "S1・FB発動時・10秒間維持",
+          "lv": [16.22, 17.47, 18.72, 19.96, 21.21, 22.46, 23.71, 24.96, 26.2, 27.45],
+          "lvSkill": "s1"
         },
         "atkB": {
           "val": 29.17,
           "condLabel": "S2・FB発動時・10秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [17.23, 18.56, 19.89, 21.21, 22.54, 23.86, 25.19, 26.52, 27.84, 29.17],
+          "lvSkill": "s2"
         },
         "barrierShared": {
           "val": 7.39,
           "condLabel": "S2・フルチャージ1秒以上維持時・自分が【ゴッデスブレッシング】状態判定でない時・チャージ終了時に解除",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [4.36, 4.7, 5.04, 5.37, 5.71, 6.04, 6.38, 6.72, 7.05, 7.39],
+          "lvSkill": "s2"
         },
         "chargeSpdImmuneUp": {
           "val": 1,
@@ -14474,7 +14486,9 @@
           "defaultOff": true,
           "syncGroup": "rapunzelScNano",
           "exclusiveGroup": "rapunzelScBs",
-          "showCond": true
+          "showCond": true,
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "s1"
         }
       },
       "targeted": {
@@ -14483,7 +14497,9 @@
           "target": "sen:true",
           "condLabel": "S1・FB発動時・臨戦状態の味方・10秒間維持",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [16.22, 17.47, 18.72, 19.96, 21.21, 22.46, 23.71, 24.96, 26.2, 27.45],
+          "lvSkill": "s1"
         },
         "atk": {
           "val": 29.17,
@@ -14491,15 +14507,19 @@
           "condLabel": "S2・FB発動時・臨戦状態の味方・10秒間維持",
           "caster": true,
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [17.23, 18.56, 19.89, 21.21, 22.54, 23.86, 25.19, 26.52, 27.84, 29.17],
+          "lvSkill": "s2"
         },
         "revive": {
           "val": 96,
           "target": null,
-          "condLabel": "BS・【ナノ粒子投与】・戦闘不能状態の味方が3機以上の時・戦闘不能状態の味方全体・HP96%で復活・戦闘中1回",
+          "condLabel": "BS・【ナノ粒子投与】・戦闘不能状態の味方が3機以上の時・戦闘不能状態の味方全体・復活時のHP・戦闘中1回",
           "defaultOff": true,
           "syncGroup": "rapunzelScNano",
-          "showCond": true
+          "showCond": true,
+          "lv": [56.72, 61.09, 65.45, 69.82, 74.18, 78.54, 82.91, 87.27, 91.63, 96],
+          "lvSkill": "bs"
         },
         "atkB": {
           "val": 101.37,
@@ -14508,7 +14528,9 @@
           "caster": true,
           "defaultOff": true,
           "syncGroup": "rapunzelScNano",
-          "showCond": true
+          "showCond": true,
+          "lv": [59.9, 64.51, 69.12, 73.72, 78.33, 82.94, 87.55, 92.16, 96.76, 101.37],
+          "lvSkill": "bs"
         },
         "defUp": {
           "val": 221.76,
@@ -14517,7 +14539,9 @@
           "caster": true,
           "defaultOff": true,
           "syncGroup": "rapunzelScNano",
-          "showCond": true
+          "showCond": true,
+          "lv": [131.04, 141.12, 151.2, 161.28, 171.36, 181.44, 191.52, 201.6, 211.68, 221.76],
+          "lvSkill": "bs"
         }
       },
       "other": [
@@ -14526,7 +14550,9 @@
           "val": 220.7,
           "unit": "%",
           "cond": "フルチャージして攻撃した時・照準線に最も近い敵1機・最終攻撃力基準",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [130.41, 140.44, 150.48, 160.51, 170.54, 180.57, 190.6, 200.64, 210.67, 220.7],
+          "lvSkill": "s2"
         }
       ]
     },
