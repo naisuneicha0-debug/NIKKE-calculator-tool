@@ -14118,7 +14118,9 @@
         "enemyDmgTaken": {
           "val": 10.56,
           "condLabel": "S2・フルチャージ攻撃命中時・【おばけの仮装】状態時・【おばけのイタズラ】・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [6.24, 6.72, 7.2, 7.68, 8.16, 8.64, 9.12, 9.6, 10.08, 10.56],
+          "lvSkill": "s2"
         }
       },
       "self": {
@@ -14131,7 +14133,9 @@
         "hpUp": {
           "val": 15.84,
           "condLabel": "S1・FB発動時・【イタズラ準備】・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [9.36, 10.08, 10.8, 11.52, 12.24, 12.96, 13.68, 14.4, 15.12, 15.84],
+          "lvSkill": "s1"
         }
       },
       "targeted": {
@@ -14141,14 +14145,18 @@
           "condLabel": "S1・右隣1機限定・FB発動時・10秒間維持",
           "suppressTargetLabel": true,
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [26.52, 28.56, 30.6, 32.64, 34.68, 36.72, 38.76, 40.8, 42.84, 44.88],
+          "lvSkill": "s1"
         },
         "dotDmg": {
           "val": 19.97,
           "target": "rightAdjacent",
           "condLabel": "S2・右隣1機限定・フルチャージ攻撃時・5秒間維持",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [11.8, 12.71, 13.62, 14.52, 15.43, 16.34, 17.25, 18.16, 19.06, 19.97],
+          "lvSkill": "s2"
         },
         "atkB": {
           "val": 47.52,
@@ -14156,14 +14164,18 @@
           "condLabel": "BS・右隣1機限定・10秒間維持",
           "suppressTargetLabel": true,
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [28.08, 30.24, 32.4, 34.56, 36.72, 38.88, 41.04, 43.2, 45.36, 47.52],
+          "lvSkill": "bs"
         },
         "dotDmgB": {
           "val": 27.23,
           "target": "rightAdjacent",
           "condLabel": "BS・右隣1機限定・10秒間維持",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [16.09, 17.32, 18.56, 19.8, 21.04, 22.28, 23.51, 24.75, 25.99, 27.23],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
