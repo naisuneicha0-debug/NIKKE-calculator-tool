@@ -14277,12 +14277,16 @@
       "party": {
         "enemyDmgTaken": {
           "val": 5.05,
-          "condLabel": "S1・【臨戦：意思の鋭槍】・ダークマターの槍命中時・【弱点露出】・持続・解除不可"
+          "condLabel": "S1・【臨戦：意思の鋭槍】・ダークマターの槍命中時・【弱点露出】・持続・解除不可",
+          "lv": [2.98, 3.21, 3.44, 3.67, 3.9, 4.13, 4.36, 4.59, 4.82, 5.05],
+          "lvSkill": "s1"
         },
         "enemyDmgTakenB": {
           "val": 5.05,
           "condLabel": "S1・BS使用時・敵全体・【弱点露出】・持続・解除不可",
-          "syncGroup": "marianQueenWish"
+          "syncGroup": "marianQueenWish",
+          "lv": [2.98, 3.21, 3.44, 3.67, 3.9, 4.13, 4.36, 4.59, 4.82, 5.05],
+          "lvSkill": "s1"
         }
       },
       "self": {
@@ -14291,19 +14295,25 @@
           "condLabel": "S2・FB発動時・【臨戦：胸を刺す願い】状態でない時・10秒間維持",
           "exclusiveGroup": "marianQueenFbt",
           "defaultOff": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [50.33, 54.2, 58.07, 61.94, 65.81, 69.68, 73.56, 77.43, 81.3, 85.17],
+          "lvSkill": "s2"
         },
         "coreDmg": {
           "val": 24.64,
           "condLabel": "S2・FB発動時・【臨戦：胸を刺す願い】状態の時・10秒間維持",
           "exclusiveGroup": "marianQueenFbt",
           "syncGroup": "marianQueenWish",
-          "showCond": true
+          "showCond": true,
+          "lv": [14.56, 15.68, 16.8, 17.92, 19.04, 20.16, 21.28, 22.4, 23.52, 24.64],
+          "lvSkill": "s2"
         },
         "bulletCharge": {
           "val": 100,
           "unit": "%",
-          "condLabel": "BS"
+          "condLabel": "BS",
+          "lv": [59.09, 63.64, 68.18, 72.73, 77.27, 81.82, 86.37, 90.91, 95.46, 100],
+          "lvSkill": "bs"
         },
         "mgStartup": {
           "val": 100,
@@ -14311,11 +14321,15 @@
         },
         "atk": {
           "val": 78.4,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [46.33, 49.89, 53.46, 57.02, 60.58, 64.15, 67.71, 71.28, 74.84, 78.4],
+          "lvSkill": "bs"
         },
         "dmg": {
           "val": 78.14,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [46.17, 49.72, 53.28, 56.83, 60.38, 63.93, 67.48, 71.04, 74.59, 78.14],
+          "lvSkill": "bs"
         }
       },
       "other": [
@@ -14324,14 +14338,18 @@
           "val": 125.51,
           "unit": "%",
           "cond": "戦闘開始時・【臨戦：意思の鋭槍】・ランダムな敵に7回順番に攻撃・再発動周期4秒・最終攻撃力基準",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [74.16, 79.87, 85.57, 91.28, 96.98, 102.69, 108.39, 114.1, 119.8, 125.51],
+          "lvSkill": "s1"
         },
         {
           "label": "S2・コア命中ダメージ",
           "val": 14.06,
           "unit": "%",
           "cond": "BS使用時・【臨戦：胸を刺す願い】・通常攻撃2回ごと・弱点露出状態の敵全体・最終攻撃力基準",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [8.31, 8.95, 9.59, 10.22, 10.86, 11.5, 12.14, 12.78, 13.42, 14.06],
+          "lvSkill": "s2"
         },
         {
           "label": "S2・槍の再発動周期短縮",
@@ -14345,7 +14363,9 @@
           "val": 1346.4,
           "unit": "%",
           "cond": "BS・最終攻撃力基準",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [795.6, 856.8, 918, 979.2, 1040.4, 1101.6, 1162.8, 1224, 1285.2, 1346.4],
+          "lvSkill": "bs"
         }
       ]
     },
