@@ -520,6 +520,11 @@
   .char-burst-wm.b3 { color: #ff3c6e; text-shadow: 0 0 10px #ff3c6e; }
   .char-burst-wm.rh.b1, .char-burst-wm.rh.b2, .char-burst-wm.rh.b3 { color: #ff3c6e; text-shadow: 0 0 10px #ff3c6e; }
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
+  /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
+  .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; width: 100%; }
+  .char-item-name .nm-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nmScroll var(--nm-dur, 8s) linear infinite; }
+  .char-item-name .nm-gap { display: inline-block; width: var(--nm-gap, 40px); }
+  @keyframes nmScroll { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--nm-unit, 100px))); } }
   .char-item-meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; margin-top: 2px; color: var(--text-dim); }
   .char-item-tag { display: none !important; }
   .char-item-tag-hidden {
@@ -6061,6 +6066,7 @@ function openPicker(idx) {
   const pickerTopBtnEl = el('pickerTopBtn');
   if(pickerTopBtnEl) pickerTopBtnEl.classList.remove('show');
   el('charPicker').classList.add('show');
+  requestAnimationFrame(updatePickerNameScroll); // 表示後に幅を測って、長い名前だけ流す
   // 内訳画面（バフカード）はピッカーの下に完全に隠れて見えなくなるため、
   // 表示中はアニメーションだけ止めて描画負荷を減らす（display:noneにすると名前スクロール判定や
   // バースト透かし数字の位置計算がoffsetWidth/getBoundingClientRectを0で取得してしまい、
@@ -6541,6 +6547,49 @@ function updateFilterChips() {
     lbl.style.textShadow = anyOn ? '0 0 8px rgba(0,212,255,0.6)' : '';
   });
 }
+// ニケ選択画面：名前が枠より長いニケだけ、名前を流す（カードの名前と同じ速さ・40px/秒）
+window.addEventListener('resize', () => {
+  clearTimeout(window._pickerNameResizeTimer);
+  window._pickerNameResizeTimer = setTimeout(() => {
+    const list = document.getElementById('charList');
+    if(!list) return;
+    list.querySelectorAll('.char-item-name[data-nm-done="1"]').forEach(nameEl => {
+      if(nameEl.dataset.nmText) nameEl.textContent = nameEl.dataset.nmText;
+      nameEl.classList.remove('name-marquee');
+      delete nameEl.dataset.nmDone;
+    });
+    updatePickerNameScroll();
+  }, 200);
+});
+
+function updatePickerNameScroll() {
+  const list = document.getElementById('charList');
+  if(!list || list.offsetWidth === 0) return; // 非表示中は幅が測れないので何もしない
+  list.querySelectorAll('.char-item-name').forEach(nameEl => {
+    if(nameEl.dataset.nmDone === '1') return;
+    const text = nameEl.dataset.nmText || nameEl.textContent;
+    nameEl.dataset.nmText = text;
+    // 枠の幅：親（flex列）の幅を基準にする
+    const parentW = nameEl.parentElement ? nameEl.parentElement.clientWidth : 0;
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;';
+    probe.textContent = text;
+    nameEl.appendChild(probe);
+    const textW = probe.getBoundingClientRect().width;
+    nameEl.removeChild(probe);
+    if(parentW > 0 && textW > parentW) {
+      const gap = 40;
+      nameEl.classList.add('name-marquee');
+      nameEl.innerHTML = '<span class="nm-track"><span>' + text + '</span><span class="nm-gap"></span><span>' + text + '</span></span>';
+      const track = nameEl.querySelector('.nm-track');
+      track.style.setProperty('--nm-gap', gap + 'px');
+      track.style.setProperty('--nm-unit', (textW + gap) + 'px');
+      track.style.setProperty('--nm-dur', ((textW + gap) / 40) + 's');
+    }
+    nameEl.dataset.nmDone = '1';
+  });
+}
+
 function renderCharList() {
   const search = normSearch(el('charSearch').value);
   const list = el('charList');
@@ -6742,6 +6791,7 @@ function renderCharList() {
     charItemObserver.observe(item);
     if(isLocked) startSortieFlicker(item); // 一覧再描画時、既にロック済みで生成されたカードもランダム点滅を開始
   });
+  requestAnimationFrame(updatePickerNameScroll); // 名前が長いニケだけ名前を流す
 }
 
 // ============================================================
