@@ -2724,6 +2724,11 @@ function getCautionMessages(char, filledTeam) {
         triggered = !filledTeam.some(m => m && m !== char && m.element === 'wind' && m.weapon === 'ar');
         break;
       }
+      case 'noB2Other': {
+        // 自分以外に基本バースト段階Ⅱのニケがいない場合に発動（ブレッディ：サンタシュトーレン用）
+        triggered = !filledTeam.some(m => m && m !== char && m.burst === 2);
+        break;
+      }
       case 'noB3Other': {
         // 自分以外に基本バースト段階Ⅲのニケがいない場合に発動（エイダ・ウォン・リバーレリオ用）
         triggered = !filledTeam.some(m => m && m !== char && m.burst === 3);
@@ -4404,7 +4409,7 @@ function buildCharCard(char, filledTeam) {
       if(src.id === 'crust' && typeof v === 'object' && v !== null && v.crustMeilardOnly && effectiveCrustMode !== 'meilard') return;
       if(src.id === 'crust' && typeof v === 'object' && v !== null && v.crustBranchingOnly && effectiveCrustMode !== 'branching') return;
       if(typeof v === 'object' && v !== null && 'val' in v) {
-        addBuff(k, v.val, src.name, 'party', v.condLabel || '', v.unit, v.stack || null, v.caster || false, (v.defaultOff || (v.defaultOffWithSrc && TEAM.some(m => m && m.id === v.defaultOffWithSrc)) || false), v.showCond || false, v.exclusiveGroup || null, v.syncGroup || null, v.fullStackOnly || false, v.fullStackRef || null, v.cautionCondition || null, src.id, null, null, null, v.hpBased || false, null, null, null, v.belowFullStackOnly || false, v.belowFullStackRef || null);
+        addBuff(k, v.val, src.name, 'party', v.condLabel || '', v.unit, v.stack || null, v.caster || false, (v.defaultOff || (v.defaultOffWithSrc && TEAM.some(m => m && m.id === v.defaultOffWithSrc)) || false), v.showCond || false, v.exclusiveGroup || null, v.syncGroup || null, v.fullStackOnly || false, v.fullStackRef || null, v.cautionCondition || null, src.id, null, null, null, v.hpBased || false, (v.exclusiveSet && v.setId ? { exclusiveSet: v.exclusiveSet, setId: v.setId } : null), null, null, v.belowFullStackOnly || false, v.belowFullStackRef || null);
       } else {
         addBuff(k, v, src.name, 'party', '');
       }
