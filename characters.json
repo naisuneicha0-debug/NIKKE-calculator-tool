@@ -14814,5 +14814,128 @@
     },
     "note": "B1・支援型・SR・鉄甲・エリシオン・オーバー・ザ・ホライズン部隊。S1（パッシブ）：フルチャージ状態を1秒以上維持した時、自分が【反骨精神】状態でなければ味方全体にデバフ効果免疫1個（5秒・戦闘中3回発動）＝party.debuffImmune（状態判定不可のため常時表示・showCond）。同時に自分に貫通特化（self.pierce・40秒間維持）＋貫通ダメージ60%（self.pierceDmg・40秒間維持）。S2（パッシブ）：FB発動時、味方全体に発動者基準攻撃力20%（10秒・party.atk・caster）。【ハイテンション】解除時、味方全体に【ローテンション】発動者基準攻撃力10%ダウン（20秒・party.atkDown・caster）。ローテンション状態の時に限り、自分に【気力低下】気絶（20秒・self.selfStun）。BS（アクティブ）：味方全体に【ハイテンション】貫通ダメージ15%（3スタック・35秒・party.pierceDmg・stack max3/default1）＋自分に攻撃力50%（35秒・self.atk）。実装メモ：ハイテンション（party.pierceDmg）とローテンション（party.atkDown）は排他（exclusiveGroup:skyTension・ハイテンション初期ON/ローテンション初期OFF）。気力低下（self.selfStun）はローテンション（party.atkDown）と連動（両方にsyncGroup:skyLow・初期OFF）。スキル文の記号の「4」「A」はアップ（▲）、「7」はダウン（▼）の文字化け（ゆりまん確認済み）。新規キーatkDown（味方の攻撃力▼・DEBUFF_KEYS・BUFF_DEBUFF_PAIRSでatkとペア）を追加。",
     "reading": "すかい"
+  },
+  {
+    "id": "breddy_santa",
+    "name": "ブレッディ：サンタシュトーレン",
+    "burst": 2,
+    "role": "atk",
+    "weapon": "sr",
+    "element": "wind",
+    "company": "tetra",
+    "squad": "クッキングオイル",
+    "cardBg": null,
+    "cardBgSlot": null,
+    "reading": "ぶれっでぃ さんたしゅとーれん",
+    "buffs": {
+      "party": {
+        "atk": {
+          "val": 4.88,
+          "condLabel": "S1・FB発動時・自分がギフト状態の時・【赤のフレーバー】・【ラブリープレゼント】1個あたり・10秒間維持",
+          "caster": true,
+          "stack": {
+            "max": 5,
+            "default": 1,
+            "key": "bredSantaLovelyF",
+            "stackSync": "bredSantaLovely"
+          },
+          "showCond": true
+        },
+        "heal": {
+          "val": 10.81,
+          "condLabel": "S1・FB発動時・自分がギフト状態の時・【緑のフレーバー】・【ヒーリングプレゼント】1個あたり",
+          "caster": true,
+          "hpBased": true,
+          "stack": {
+            "max": 5,
+            "default": 1,
+            "key": "bredSantaHealingF",
+            "stackSync": "bredSantaHealing"
+          },
+          "showCond": true
+        },
+        "immortal": {
+          "val": 2,
+          "unit": "秒",
+          "condLabel": "S2・フルチャージ0.5秒以上維持時・【ヒーリングプレゼント】状態の時・2秒間維持・戦闘中1回",
+          "defaultOff": true,
+          "showCond": true
+        },
+        "burstReEntryBredSanta": {
+          "val": 2,
+          "unit": "burst",
+          "condLabel": "S2・BS使用時・【ジンジャーブレッドクッキー】フルスタック時",
+          "fullStackOnly": true,
+          "fullStackRef": "bredSantaCookie",
+          "defaultOff": true,
+          "showCond": true
+        }
+      },
+      "self": {
+        "elem": {
+          "val": 10,
+          "condLabel": "S1・戦闘開始時/FB終了時・【ギフト（ラブリープレゼント）】1個あたり・持続・解除不可・FB発動時に消去",
+          "defaultOff": true,
+          "stack": {
+            "max": 5,
+            "default": 1,
+            "key": "bredSantaLovely",
+            "stackSync": "bredSantaLovely"
+          },
+          "showCond": true
+        },
+        "lifesteal": {
+          "val": 2.12,
+          "condLabel": "S1・戦闘開始時/FB終了時・【ギフト（ヒーリングプレゼント）】1個あたり・持続・解除不可・FB発動時に消去",
+          "defaultOff": true,
+          "stack": {
+            "max": 5,
+            "default": 1,
+            "key": "bredSantaHealing",
+            "stackSync": "bredSantaHealing"
+          },
+          "showCond": true
+        },
+        "dmg": {
+          "val": 10,
+          "condLabel": "S2・B2突入時・【ジンジャーブレッドクッキー】1個あたり・25秒間維持・解除不可・BS使用で消去",
+          "stack": {
+            "max": 10,
+            "default": 1,
+            "key": "bredSantaCookie"
+          },
+          "showCond": true
+        },
+        "atkB": {
+          "val": 60,
+          "condLabel": "BS・10秒間維持"
+        }
+      },
+      "targeted": {
+        "elem": {
+          "val": 10,
+          "target": "element:wind",
+          "suppressTargetLabel": true,
+          "condLabel": "S2・B2突入時・風圧コード限定・1スタックあたり・最大4スタック・25秒間維持",
+          "stack": {
+            "max": 4,
+            "default": 1,
+            "key": "bredSantaWind"
+          },
+          "showCond": true
+        }
+      },
+      "condParty": [],
+      "other": [
+        {
+          "label": "BS・追加ダメージ（クッキー1個あたり）",
+          "val": 1100,
+          "unit": "%",
+          "cond": "BS・敵全体・最終攻撃力基準・【ジンジャーブレッドクッキー】の個数ぶん（BS使用でクッキー消去）",
+          "selfOnly": true
+        }
+      ]
+    },
+    "note": "（2026-12-02実装）SR／風圧／B2／火力型／テトラ／クッキングオイル部隊。S1「テイスティングタイム」：戦闘開始時とFB終了時に、HP50%以上の味方数ぶんの【ギフト（ラブリープレゼント）】（有利コード攻撃ダメージ10%／1個・最大5・持続・解除不可）、50%未満の味方数ぶんの【ギフト（ヒーリングプレゼント）】（攻撃ダメ回復2.12%／1個・最大5・持続・解除不可）を自分に付与（self.elem／self.lifesteal・動的条件のため1〜5のスライダーで選択・2つは独立）。FB発動時、ギフト状態なら味方全体に【赤のフレーバー】（発動者基準攻撃力4.88%×ラブリー数・10秒・party.atk caster）と【緑のフレーバー】（発動者の最大HP10.81%×ヒーリング数の回復・party.heal caster/hpBased）を付与し、ギフトは消去される。ゆりまん確認：ギフト自体の効果（有利コード攻撃ダメージ・攻撃ダメ回復）は初期OFF、フレーバーは初期ON。ギフトとフレーバーのスライダーはstackSyncで連動（bredSantaLovely／bredSantaHealing）。S2「ホリデーギフト」（仮）：フルチャージ0.5秒以上維持時、【ヒーリングプレゼント】状態なら味方全体に不屈（2秒・戦闘中1回・party.immortal・初期OFF）。B2突入時、自分に【ジンジャーブレッドクッキー】（攻撃ダメージ10%／1個・最大10・25秒・解除不可・self.dmg・stack.key:bredSantaCookie）、風圧コードの味方全体に有利コード攻撃ダメージ10%（最大4スタック・25秒・targeted.elem・target:element:wind）。BS使用時、クッキーが最大数なら味方全体にバースト再突入2段階（新規キーburstReEntryBredSanta・val2・unit:burst・fullStackOnly＋fullStackRef:bredSantaCookie）。BS：自分に攻撃力60%（10秒・self.atkB→atk）、敵全体に最終攻撃力1100%×クッキー数の追加ダメージ（other・クッキー消去）。数値は、ゆりまん確認済み（ラブリープレゼント10%・クッキー10%・風圧有利10%）。スキルレベルの表は未取得。画像は未追加（cardBg・cardBgSlotは仮のnull）。短縮名「ブレッディ：SS」。"
   }
 ]
