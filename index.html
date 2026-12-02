@@ -3312,7 +3312,7 @@ const fmt = v => {
   return v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
 };
 // 符号つき表示：マイナス値は「-20%」、プラス値は「+20%」（マイナス値に「+」を付けて「+-20%」にならないようにする）
-const fmtSigned = (v, unit = '%') => unit === '%固定' ? fmt(v) + unit : (typeof v === 'number' && v < 0 ? '-' + fmt(Math.abs(v)) : '+' + fmt(v)) + unit;
+const fmtSigned = (v, unit = '%') => unit === '%固定' ? fmt(v) + '%' : (typeof v === 'number' && v < 0 ? '-' + fmt(Math.abs(v)) : '+' + fmt(v)) + unit;
 
 // 「healerの回復が、targetに適用されうるか」判定（ネロS1「回復効果が適用されると」用）
 // 数える：味方全体の回復／条件を満たす条件付き回復／対象に当てはまる限定回復（動的な選択＝HP最低・攻撃力最高などは対象になりうるため数える）／デルタの救急キット
@@ -4798,7 +4798,7 @@ function buildCharCard(char, filledTeam) {
                 const col2 = net2 > 0 ? catCol.color : '#ff3c6e';
                 const shd2 = net2 > 0 ? catCol.shadow : 'rgba(255,60,110,0.4)';
                 const sign2 = (net2 > 0 && u !== '%固定') ? '+' : '';
-                return `<span class="buff-entry-total" style="color:${col2};text-shadow:0 0 8px ${shd2};">${sign2}${fmt(net2)}${u}</span>`;
+                return `<span class="buff-entry-total" style="color:${col2};text-shadow:0 0 8px ${shd2};">${sign2}${fmt(net2)}${u === '%固定' ? '%' : u}</span>`;
               }
             });
             totalText = parts.join('');
@@ -7968,7 +7968,7 @@ function recalcEntryTotal(entryId, buffKey) {
       const col3 = net < 0 ? '#ff3c6e' : catCol.color;
       const shd3 = net < 0 ? 'rgba(255,60,110,0.4)' : catCol.shadow;
       const sign3 = (net > 0 && u !== '%固定') ? '+' : '';
-      return `<span class="buff-entry-total" style="color:${col3};text-shadow:0 0 8px ${shd3};margin-left:6px;">${sign3}${fmt(net)}${u}</span>`;
+      return `<span class="buff-entry-total" style="color:${col3};text-shadow:0 0 8px ${shd3};margin-left:6px;">${sign3}${fmt(net)}${u === '%固定' ? '%' : u}</span>`;
     }
     // %の場合は▼を差し引いて表示（同カード内のdownTotal＋_mergedDown行の両方を差し引く）
     const net = total - downTotal - (unitMergedDownTotals['%'] || 0);
