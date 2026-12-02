@@ -14839,7 +14839,9 @@
             "key": "bredSantaLovelyF",
             "stackSync": "bredSantaLovely"
           },
-          "showCond": true
+          "showCond": true,
+          "exclusiveGroup": "bredSantaRed",
+          "defaultOff": true
         },
         "heal": {
           "val": 10.81,
@@ -14852,7 +14854,9 @@
             "key": "bredSantaHealingF",
             "stackSync": "bredSantaHealing"
           },
-          "showCond": true
+          "showCond": true,
+          "exclusiveGroup": "bredSantaGreen",
+          "defaultOff": true
         },
         "immortal": {
           "val": 2,
@@ -14882,7 +14886,8 @@
             "key": "bredSantaLovely",
             "stackSync": "bredSantaLovely"
           },
-          "showCond": true
+          "showCond": true,
+          "exclusiveGroup": "bredSantaRed"
         },
         "lifesteal": {
           "val": 2.12,
@@ -14894,7 +14899,8 @@
             "key": "bredSantaHealing",
             "stackSync": "bredSantaHealing"
           },
-          "showCond": true
+          "showCond": true,
+          "exclusiveGroup": "bredSantaGreen"
         },
         "dmg": {
           "val": 10,
@@ -14936,6 +14942,6 @@
         }
       ]
     },
-    "note": "（2026-12-02実装）SR／風圧／B2／火力型／テトラ／クッキングオイル部隊。S1「テイスティングタイム」：戦闘開始時とFB終了時に、HP50%以上の味方数ぶんの【ギフト（ラブリープレゼント）】（有利コード攻撃ダメージ10%／1個・最大5・持続・解除不可）、50%未満の味方数ぶんの【ギフト（ヒーリングプレゼント）】（攻撃ダメ回復2.12%／1個・最大5・持続・解除不可）を自分に付与（self.elem／self.lifesteal・動的条件のため1〜5のスライダーで選択・2つは独立）。FB発動時、ギフト状態なら味方全体に【赤のフレーバー】（発動者基準攻撃力4.88%×ラブリー数・10秒・party.atk caster）と【緑のフレーバー】（発動者の最大HP10.81%×ヒーリング数の回復・party.heal caster/hpBased）を付与し、ギフトは消去される。ゆりまん確認：ギフト自体の効果（有利コード攻撃ダメージ・攻撃ダメ回復）は初期OFF、フレーバーは初期ON。ギフトとフレーバーのスライダーはstackSyncで連動（bredSantaLovely／bredSantaHealing）。S2「ホリデーギフト」（仮）：フルチャージ0.5秒以上維持時、【ヒーリングプレゼント】状態なら味方全体に不屈（2秒・戦闘中1回・party.immortal・初期OFF）。B2突入時、自分に【ジンジャーブレッドクッキー】（攻撃ダメージ10%／1個・最大10・25秒・解除不可・self.dmg・stack.key:bredSantaCookie）、風圧コードの味方全体に有利コード攻撃ダメージ10%（最大4スタック・25秒・targeted.elem・target:element:wind）。BS使用時、クッキーが最大数なら味方全体にバースト再突入2段階（新規キーburstReEntryBredSanta・val2・unit:burst・fullStackOnly＋fullStackRef:bredSantaCookie）。BS：自分に攻撃力60%（10秒・self.atkB→atk）、敵全体に最終攻撃力1100%×クッキー数の追加ダメージ（other・クッキー消去）。数値は、ゆりまん確認済み（ラブリープレゼント10%・クッキー10%・風圧有利10%）。スキルレベルの表は未取得。画像は未追加（cardBg・cardBgSlotは仮のnull）。短縮名「ブレッディ：SS」。"
+    "note": "（2026-12-02実装）SR／風圧／B2／火力型／テトラ／クッキングオイル部隊。S1「テイスティングタイム」：戦闘開始時とFB終了時に、HP50%以上の味方数ぶんの【ギフト（ラブリープレゼント）】（有利コード攻撃ダメージ10%／1個・最大5・持続・解除不可）、50%未満の味方数ぶんの【ギフト（ヒーリングプレゼント）】（攻撃ダメ回復2.12%／1個・最大5・持続・解除不可）を自分に付与（self.elem／self.lifesteal・動的条件のため1〜5のスライダーで選択・2つは独立）。FB発動時、ギフト状態なら味方全体に【赤のフレーバー】（発動者基準攻撃力4.88%×ラブリー数・10秒・party.atk caster）と【緑のフレーバー】（発動者の最大HP10.81%×ヒーリング数の回復・party.heal caster/hpBased）を付与し、ギフトは消去される。ゆりまん指示（2026-12-02）：S1の4つ（ギフト2つ・フレーバー2つ）は初期OFF。ギフトとフレーバーは、FB発動でギフトが消えてフレーバーに変わるため排他（ラブリープレゼント⇔赤のフレーバー＝exclusiveGroup:bredSantaRed、ヒーリングプレゼント⇔緑のフレーバー＝bredSantaGreen）。ギフトとフレーバーのスライダーはstackSyncで連動（bredSantaLovely／bredSantaHealing）。S2「ホリデーギフト」（仮）：フルチャージ0.5秒以上維持時、【ヒーリングプレゼント】状態なら味方全体に不屈（2秒・戦闘中1回・party.immortal・初期OFF）。B2突入時、自分に【ジンジャーブレッドクッキー】（攻撃ダメージ10%／1個・最大10・25秒・解除不可・self.dmg・stack.key:bredSantaCookie）、風圧コードの味方全体に有利コード攻撃ダメージ10%（最大4スタック・25秒・targeted.elem・target:element:wind）。BS使用時、クッキーが最大数なら味方全体にバースト再突入2段階（新規キーburstReEntryBredSanta・val2・unit:burst・fullStackOnly＋fullStackRef:bredSantaCookie）。BS：自分に攻撃力60%（10秒・self.atkB→atk）、敵全体に最終攻撃力1100%×クッキー数の追加ダメージ（other・クッキー消去）。数値は、ゆりまん確認済み（ラブリープレゼント10%・クッキー10%・風圧有利10%）。スキルレベルの表は未取得。画像は未追加（cardBg・cardBgSlotは仮のnull）。短縮名「ブレッディ：SS」。"
   }
 ]
