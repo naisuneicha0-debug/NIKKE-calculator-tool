@@ -8050,10 +8050,26 @@ function onStackSlider(slider) {
       const parentSlider = cardEl2 ? cardEl2.querySelector(`.stack-slider[data-stack-key="${parentStackKey}"], .stack-slider[data-rawkey="${parentStackKey}"]`) : null;
       if(parentSlider) canActivate = parseInt(parentSlider.value) === parseInt(parentSlider.max);
     }
-    if(canActivate) {
+    // stackSyncの相方行（排他グループ付き）は、値だけ揃えて、ON/OFFは変えない（ブレッディ：サンタシュトーレンの、ギフトとフレーバーの排他を崩さないため・2026-12-02）
+    const syncFollower = window._stackSyncing === true && !!row.dataset.exclusiveGroup;
+    if(canActivate && !syncFollower) {
+      const wasActive = row.dataset.active === '1';
       row.dataset.active = '1';
       row.classList.add('row-on');
       row.classList.remove('row-off');
+      // スライダー操作でOFFだった行がONになった時も、排他グループの他の行をOFFにする（タップでONにした時と同じ）
+      if(!wasActive && row.dataset.exclusiveGroup) {
+        const cardElEx = row.closest('.char-card');
+        if(cardElEx) {
+          cardElEx.querySelectorAll('.buff-source-row[data-exclusive-group]').forEach(r => {
+            if(r.id === rowId || r.dataset.exclusiveGroup !== row.dataset.exclusiveGroup) return;
+            r.dataset.active = '0';
+            r.classList.remove('row-on');
+            r.classList.add('row-off');
+            recalcEntryTotal(r.dataset.entryid, r.dataset.buffkey);
+          });
+        }
+      }
     }
   }
 
