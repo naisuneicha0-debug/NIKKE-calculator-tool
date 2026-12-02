@@ -2502,6 +2502,8 @@ const CAT_COLORS = {
   'SURVIVAL': { color: '#00ff9d', shadow: 'rgba(0,255,157,0.4)' },
   'ENEMY':    { color: '#ff6b6b', shadow: 'rgba(255,107,107,0.4)' },
 };
+// 排他セットのうち「セット内は連動せず、セット間だけ排他」にするグループ（どれか1行をONにしたら、反対側のセットの行は全部OFF。OFFにしても反対側は自動でONにならない）。ブレッディ：サンタシュトーレン用（2026-12-02）
+const EXCLUSIVE_SET_CROSS_ONLY = new Set(['bredSantaGiftFlavor']);
 const FLAG_BUFFS = new Set(['invincible','barrierInvincible','taunt','immortal','cleanse','debuffImmune','debuffStackDown','buffStackUp','revive','burstReEntryTia','burstReEntryAnisst','burstReEntryChime','burstReEntryAbista','burstReEntryAliceWb','burstReEntryViper','burstReEntryRupeeX','burstReEntryBredSanta','focusFire','chargeFixed','reloadFixed','pelletFixed','magazineInfinite','chargeSpdImmuneUp','chargeSpdImmuneDown','shyImmune','stackImmuneUD','elemAdv','healShare','dmgShare','dmgShareDiff','dmgShareDiffShelter','stun','immobilize','forcedMove','selfStun','decoy','singleTargetExclude','camouflage','envCtrl','battleCtrl','silenceStack','pierce','zansMode','normalDmgIgnoreDef','piercingAtk']);
 
 // 条件限定バフ → 親キーへのマージマップ
@@ -7565,8 +7567,23 @@ function toggleSourceRow(rowId, e) {
   row.classList.toggle('row-on', !isActive);
   row.classList.toggle('row-off', isActive);
 
+  // 排他セット（セット間だけ排他・セット内は独立）：どれか1行をONにしたら、反対側のセットの行を全部OFFにする
+  if(row.dataset.exclusiveSet && EXCLUSIVE_SET_CROSS_ONLY.has(row.dataset.exclusiveSet)) {
+    if(!isActive) {
+      const cardElX = row.closest('.char-card');
+      if(cardElX) {
+        cardElX.querySelectorAll('.buff-source-row[data-exclusive-set]').forEach(r => {
+          if(r.dataset.exclusiveSet !== row.dataset.exclusiveSet || r.dataset.setId === row.dataset.setId) return;
+          r.dataset.active = '0';
+          r.classList.remove('row-on');
+          r.classList.add('row-off');
+          recalcEntryTotal(r.dataset.entryid, r.dataset.buffkey);
+        });
+      }
+    }
+  }
   // 排他セット制御（exclusiveSet）：セット内は連動・セット間は排他・常にどちらかON
-  if(row.dataset.exclusiveSet) {
+  if(row.dataset.exclusiveSet && !EXCLUSIVE_SET_CROSS_ONLY.has(row.dataset.exclusiveSet)) {
     const cardEl = row.closest('.char-card');
     if(cardEl) {
       const grp = row.dataset.exclusiveSet;
@@ -8051,13 +8068,25 @@ function onStackSlider(slider) {
       if(parentSlider) canActivate = parseInt(parentSlider.value) === parseInt(parentSlider.max);
     }
     // stackSyncの相方行（排他グループ付き）は、値だけ揃えて、ON/OFFは変えない（ブレッディ：サンタシュトーレンの、ギフトとフレーバーの排他を崩さないため・2026-12-02）
-    const syncFollower = window._stackSyncing === true && !!row.dataset.exclusiveGroup;
+    const syncFollower = window._stackSyncing === true && (!!row.dataset.exclusiveGroup || (!!row.dataset.exclusiveSet && EXCLUSIVE_SET_CROSS_ONLY.has(row.dataset.exclusiveSet)));
     if(canActivate && !syncFollower) {
       const wasActive = row.dataset.active === '1';
       row.dataset.active = '1';
       row.classList.add('row-on');
       row.classList.remove('row-off');
       // スライダー操作でOFFだった行がONになった時も、排他グループの他の行をOFFにする（タップでONにした時と同じ）
+      if(!wasActive && row.dataset.exclusiveSet && EXCLUSIVE_SET_CROSS_ONLY.has(row.dataset.exclusiveSet)) {
+        const cardElSx = row.closest('.char-card');
+        if(cardElSx) {
+          cardElSx.querySelectorAll('.buff-source-row[data-exclusive-set]').forEach(r => {
+            if(r.dataset.exclusiveSet !== row.dataset.exclusiveSet || r.dataset.setId === row.dataset.setId) return;
+            r.dataset.active = '0';
+            r.classList.remove('row-on');
+            r.classList.add('row-off');
+            recalcEntryTotal(r.dataset.entryid, r.dataset.buffkey);
+          });
+        }
+      }
       if(!wasActive && row.dataset.exclusiveGroup) {
         const cardElEx = row.closest('.char-card');
         if(cardElEx) {
