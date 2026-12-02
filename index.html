@@ -2975,7 +2975,8 @@ function hideAssetLoadingOverlay() {
 
 async function loadDB() {
   try {
-    const res = await fetch('./characters.json');
+    // キャッシュ対策：毎回、最新かどうかをサーバーに確認してから読む（古いデータが残って新機能が出ない問題の防止・2026-12-02）
+    const res = await fetch('./characters.json', { cache: 'no-cache' });
     const db = await res.json();
     NIKKE_DB = db;
   } catch(e) {
