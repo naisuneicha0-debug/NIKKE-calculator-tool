@@ -520,6 +520,9 @@
   .char-burst-wm.b3 { color: #ff3c6e; text-shadow: 0 0 10px #ff3c6e; }
   .char-burst-wm.rh.b1, .char-burst-wm.rh.b2, .char-burst-wm.rh.b3 { color: #ff3c6e; text-shadow: 0 0 10px #ff3c6e; }
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
+  /* ニケ選択画面：画面から離れたニケと、スクロール中は、アニメーションを一時停止して軽くする（2026-12-02） */
+  .char-item:not(.crt-active), .char-item:not(.crt-active) *,
+  #charList.is-scrolling .char-item, #charList.is-scrolling .char-item * { animation-play-state: paused !important; }
   /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
   .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; }
   /* カードの名前と同じように、名前の表示エリアを決めて、右側を薄く消す（エリアより長い名前は流れる） */
@@ -6509,6 +6512,16 @@ function renderFormationHelpPage() {
 function initCharListScroll() {
   const scrollContainer = document.querySelector('#charPicker .modal-scroll');
   if(!scrollContainer) return;
+
+  // スクロール中は、一覧のアニメーションを一時停止して、カクつきを防ぐ（約80体ぶんのロゴなどが同時に動くと重いため・2026-12-02）。止めて0.15秒で再開
+  let scrollIdleTimer = null;
+  scrollContainer.addEventListener('scroll', () => {
+    const listEl = document.getElementById('charList');
+    if(!listEl) return;
+    if(!listEl.classList.contains('is-scrolling')) listEl.classList.add('is-scrolling');
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => listEl.classList.remove('is-scrolling'), 150);
+  }, { passive: true });
 
   // 最上部へ戻るボタンの表示/非表示
   const topBtn = el('pickerTopBtn');
