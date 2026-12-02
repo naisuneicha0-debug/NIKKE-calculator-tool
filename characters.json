@@ -14957,5 +14957,94 @@
       ]
     },
     "note": "（2026-12-02実装）SR／風圧／B2／火力型／テトラ／クッキングオイル部隊。S1「テイスティングタイム」：戦闘開始時とFB終了時に、HP50%以上の味方数ぶんの【ギフト（ラブリープレゼント）】（有利コード攻撃ダメージ10%／1個・最大5・持続・解除不可）、50%未満の味方数ぶんの【ギフト（ヒーリングプレゼント）】（攻撃ダメ回復2.12%／1個・最大5・持続・解除不可）を自分に付与（self.elem／self.lifesteal・動的条件のため1〜5のスライダーで選択・2つは独立）。FB発動時、ギフト状態なら味方全体に【赤のフレーバー】（発動者基準攻撃力4.88%×ラブリー数・10秒・party.atk caster）と【緑のフレーバー】（発動者の最大HP10.81%×ヒーリング数の回復・party.heal caster/hpBased）を付与し、ギフトは消去される。ゆりまん指示（2026-12-02）：S1の4つ（ギフト2つ・フレーバー2つ）は初期OFF。ギフトとフレーバーは、FB発動でギフトが消えてフレーバーに変わるため排他（ラブリープレゼント⇔赤のフレーバー＝exclusiveGroup:bredSantaRed、ヒーリングプレゼント⇔緑のフレーバー＝bredSantaGreen）。ギフトとフレーバーのスライダーはstackSyncで連動（bredSantaLovely／bredSantaHealing）。S2「ホリデーギフト」（仮）：フルチャージ0.5秒以上維持時、【ヒーリングプレゼント】状態なら味方全体に不屈（2秒・戦闘中1回・party.immortal・初期OFF）。B2突入時、自分に【ジンジャーブレッドクッキー】（攻撃ダメージ10%／1個・最大10・25秒・解除不可・self.dmg・stack.key:bredSantaCookie）、風圧コードの味方全体に有利コード攻撃ダメージ10%（最大4スタック・25秒・targeted.elem・target:element:wind）。BS使用時、クッキーが最大数なら味方全体にバースト再突入2段階（新規キーburstReEntryBredSanta・val2・unit:burst・fullStackOnly＋fullStackRef:bredSantaCookie）。BS：自分に攻撃力60%（10秒・self.atkB→atk）、敵全体に最終攻撃力1100%×クッキー数の追加ダメージ（other・クッキー消去）。数値は、ゆりまん確認済み（ラブリープレゼント10%・クッキー10%・風圧有利10%）。スキルレベルの表は未取得。画像は未追加（cardBg・cardBgSlotは仮のnull）。短縮名「ブレッディ：SS」。 【2026-12-02追記】ゆりまん指示：S1のギフト2つ（ラブリープレゼント・ヒーリングプレゼント）とフレーバー2つ（赤・緑）を、排他セット（exclusiveSet:bredSantaGiftFlavor・setId:gift／flavor）に変更（セット内は連動、セット間は排他）。初期は4つともOFF。CAUTION：自分以外に基本バースト段階Ⅱのニケがいない時（新規condition noB2Other）・自分以外に風圧コードのニケがいない時（既存noWindElem）に警告。 【2026-12-02・再変更】ゆりまん指示：排他セット（ギフト2つ⇔フレーバー2つ）をやめ、色ごとの排他（exclusiveGroup）に変更。ラブリープレゼント⇔赤のフレーバー＝bredSantaRed、ヒーリングプレゼント⇔緑のフレーバー＝bredSantaGreen。スライダーは、ギフトとフレーバーで一緒に動く（stackSync・変更なし）。初期は4つともOFF。 【2026-12-02・再々変更】ゆりまん指示：S1のFB終了時の2つ（ラブリープレゼント・ヒーリングプレゼント）とFB発動時の2つ（赤・緑のフレーバー）の間だけを排他にした。FB発動時のどちらかをONにしたら、FB終了時の2つが両方OFF。逆も同じ。同じ側の2つは、互いに独立（片方だけでも、両方でもON可）。排他セットbredSantaGiftFlavor（gift／flavor）を使い、index.htmlの定数EXCLUSIVE_SET_CROSS_ONLYで「セット内は連動せず、セット間だけ排他」の動きにしている。スライダーは、ギフトとフレーバーで一緒に動く（stackSync）。初期は4つともOFF。"
+  },
+  {
+    "id": "kiri_blind",
+    "name": "キリ：ブラインドルドルフ",
+    "burst": 3,
+    "role": "atk",
+    "weapon": "mg",
+    "element": "wind",
+    "company": "elysion",
+    "squad": "A.C.P.U.",
+    "cardBg": null,
+    "cardBgSlot": null,
+    "reading": "きり ぶらいんどるどるふ",
+    "buffs": {
+      "party": {},
+      "self": {
+        "critRateFixed": {
+          "val": 15,
+          "unit": "%固定",
+          "condLabel": "S1・戦闘開始時・【ぼやけた視界】・持続・解除不可",
+          "exclusiveGroup": "kiriBlindSight",
+          "defaultOff": true,
+          "showCond": true
+        },
+        "critRateFixedB": {
+          "val": 30,
+          "unit": "%固定",
+          "condLabel": "S1・ターゲット出現時/FB終了時/復活時・【鮮明な視界】・持続・解除不可",
+          "exclusiveGroup": "kiriBlindSight",
+          "syncGroup": "kiriBlindClear",
+          "showCond": true
+        },
+        "critRateFixedC": {
+          "val": 100,
+          "unit": "%固定",
+          "condLabel": "BS・【鮮明な視界】状態の時・【超鮮明な視界】・持続・解除不可",
+          "exclusiveGroup": "kiriBlindSight",
+          "defaultOff": true,
+          "showCond": true
+        },
+        "atk": {
+          "val": 42,
+          "condLabel": "S2・戦闘開始時・持続"
+        },
+        "elem": {
+          "val": 66,
+          "condLabel": "S2・【鮮明な視界】適用時・【鮮明な視界】状態が続く限り・持続",
+          "syncGroup": "kiriBlindClear",
+          "showCond": true
+        },
+        "dmg": {
+          "val": 70,
+          "condLabel": "BS・10秒間維持"
+        }
+      },
+      "targeted": {},
+      "condParty": [],
+      "other": [
+        {
+          "label": "S1・追加ダメージ（通常攻撃100回命中時・ぼやけた視界）",
+          "val": 200,
+          "unit": "%",
+          "cond": "S1・通常攻撃100回命中時・【ぼやけた視界】状態の時・ランダムな敵1機・最終攻撃力基準",
+          "selfOnly": true
+        },
+        {
+          "label": "S1・追加ダメージ（通常攻撃100回命中時）",
+          "val": 200,
+          "unit": "%",
+          "cond": "S1・通常攻撃100回命中時・【ぼやけた視界】状態でない時・照準線に最も近い敵1機・最終攻撃力基準",
+          "selfOnly": true
+        },
+        {
+          "label": "BS・バーストスキルダメージ",
+          "val": 500,
+          "unit": "%",
+          "cond": "BS・敵全体・最終攻撃力基準",
+          "selfOnly": true
+        },
+        {
+          "label": "BS・追加ダメージ（10回連続攻撃）",
+          "val": 200,
+          "unit": "%",
+          "cond": "BS・【超鮮明な視界】状態の時・照準線に最も近い敵1機・10回連続攻撃・最終攻撃力基準",
+          "selfOnly": true
+        }
+      ]
+    },
+    "note": "（2026-12-02実装）MG／風圧／B3／火力型／エリシオン／A.C.P.U.部隊（同部隊の「キリ」＝RL・id:kiriとは別キャラ）。視界の3状態（クリティカル確率を固定する状態）：S1【ぼやけた視界】15%（戦闘開始時）・【鮮明な視界】30%（ターゲット出現時／FB終了時／復活時でターゲットがいる時）・BS【超鮮明な視界】100%（鮮明な視界状態でBS使用時・鮮明な視界は消去）。3つは同時に成り立たないため排他（exclusiveGroup:kiriBlindSight）で、初期は【鮮明な視界】がON（ゆりまん確認済み・ターゲットがいる前提）。新規キー`critRateFixed`（クリ率固定・unit:\"%固定\"・表示は「30%固定」・critRateFixedB／Cはcritrate fixedへ合算表示）。S2：戦闘開始時に攻撃力42%（持続・self.atk）、【鮮明な視界】適用時に有利コード攻撃ダメージ66%（【鮮明な視界】状態が続く限り・self.elem。ゆりまん確認：視界状態が続く限りの持続。【鮮明な視界】行とsyncGroup:kiriBlindClearで連動し、ぼやけた／超鮮明を選ぶと自動でOFF）。BS：攻撃ダメージ70%（10秒・self.dmg）。参考情報（other）：S1・通常攻撃100回命中時の追加ダメージ200%（ぼやけた視界ならランダムな敵1機／それ以外なら照準線に最も近い敵1機の2行）、BSダメージ500%（敵全体）、超鮮明な視界時の追加ダメージ200%（10回連続）。数値のうしろの「4」は▲の読み取りミスと判断（ゆりまん確認）。スキルレベルの表・画像（cardBg・cardBgSlot＝仮のnull）は未取得。"
   }
 ]

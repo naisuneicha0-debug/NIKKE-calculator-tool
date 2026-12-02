@@ -2341,6 +2341,7 @@ const BUFF_LABELS = {
   dmg:      '攻撃ダメ',
   normalDmg:'通常攻撃ダメ倍率',
   critRate: 'クリ率',
+  critRateFixed: 'クリ率固定',
   normalCritRate: '通常攻撃クリティカル確率',
   critDmg:  'クリダメ',
   elem:     '有利コードダメ',
@@ -2489,7 +2490,7 @@ Object.entries(BUFF_DEBUFF_PAIRS).forEach(([up, down]) => { DEBUFF_BUFF_PAIRS[do
 
 // バフカテゴリ分類
 const BUFF_CATEGORIES = {
-  'ATTACK': ['atk','atkRate','dmg','normalDmg','trueDmg','distDmg','partDmg','blockDmg','barrierDmg','critRate','normalCritRate','critDmg','chargeDmg','seqDmg','dotDmg','aftertasteUp','unstableEnergyUp','iaiUp','attachDmg','enemyProjectileDmg','pierceDmg','coreDmg','elem','elemAdv','explodeDmg','explodeRange','piercingAtk','normalDmgIgnoreDef','taken','atkDown'],
+  'ATTACK': ['atk','atkRate','dmg','normalDmg','trueDmg','distDmg','partDmg','blockDmg','barrierDmg','critRate','critRateFixed','normalCritRate','critDmg','chargeDmg','seqDmg','dotDmg','aftertasteUp','unstableEnergyUp','iaiUp','attachDmg','enemyProjectileDmg','pierceDmg','coreDmg','elem','elemAdv','explodeDmg','explodeRange','piercingAtk','normalDmgIgnoreDef','taken','atkDown'],
   'CONTROL': ['maxMagazine','maxMagazineK','magazineInfinite','magazineDown','reload','reloadRateDown','reloadFixed','chargeSpd','chargeSpdDown','chargeFixed','chargeSpdFixed','chargeSpdImmuneUp','chargeSpdImmuneDown','atkSpd','mgStartup','hitRate','burstCT','skillCT','burstTimeUp','burstTimeDown','burstReEntryTia','burstReEntryAnisst','burstReEntryChime','burstReEntryAbista','burstReEntryAliceWb','burstReEntryViper','burstReEntryRupeeX','burstReEntryBredSanta','burstGauge','burstGaugeInstant','bulletCharge','pouch','pellet','pelletFixed','pierceRange','normalAtkRange','pierce','focusFire','taunt','stun','immobilize','forcedMove','selfStun','decoy','singleTargetExclude','camouflage','missileGuide','apShell','stackImmuneUD','debuffStackDown','buffStackUp','shyImmune','silenceStack','grenadeCD','envCtrl','battleCtrl','envCtrC','rangeUp','rangeUpMax','zansMode'],
   'SURVIVAL': ['heal','healHelm','healPower','lifesteal','healRcvUp','healOverTime','decoyHeal','decoyHealOverTime','barrierHealOverTime','healShare','dmgShare','dmgShareDiff','dmgShareDiffShelter','barrier','barrierShared','barrierInvincible','nextBarrierHp','shelterHpUp','shelterRevive','medkit','medkitMaxUp','shelter','dmgReduce','defUp','hpUp','hpUpOnly','hpReserve','invincible','immortal','cleanse','debuffImmune','stunImmune','revive','hpDown'],
   'ENEMY': ['defDown','enemyAtkDown','enemyDmgTaken','enemyMagazineDown','enemyHealRcvDown','enemyBuffRemove'],
@@ -2604,6 +2605,8 @@ const BUFF_MERGE_INTO = {
   pierceDmgTZ4: 'pierceDmg',
   critRateTZ1:  'critRate',
   critRateTZ2:  'critRate',
+  critRateFixedB: 'critRateFixed',
+  critRateFixedC: 'critRateFixed',
   dmgCW1: 'dmg',
   dmgCW2: 'dmg',
   atkCW1: 'atk',
@@ -3309,7 +3312,7 @@ const fmt = v => {
   return v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
 };
 // 符号つき表示：マイナス値は「-20%」、プラス値は「+20%」（マイナス値に「+」を付けて「+-20%」にならないようにする）
-const fmtSigned = (v, unit = '%') => (typeof v === 'number' && v < 0 ? '-' + fmt(Math.abs(v)) : '+' + fmt(v)) + unit;
+const fmtSigned = (v, unit = '%') => unit === '%固定' ? fmt(v) + unit : (typeof v === 'number' && v < 0 ? '-' + fmt(Math.abs(v)) : '+' + fmt(v)) + unit;
 
 // 「healerの回復が、targetに適用されうるか」判定（ネロS1「回復効果が適用されると」用）
 // 数える：味方全体の回復／条件を満たす条件付き回復／対象に当てはまる限定回復（動的な選択＝HP最低・攻撃力最高などは対象になりうるため数える）／デルタの救急キット
@@ -4794,7 +4797,7 @@ function buildCharCard(char, filledTeam) {
                 if(net2 === 0) return `<span class="buff-entry-total" style="color:var(--text-dim);text-shadow:none;">0${u}</span>`;
                 const col2 = net2 > 0 ? catCol.color : '#ff3c6e';
                 const shd2 = net2 > 0 ? catCol.shadow : 'rgba(255,60,110,0.4)';
-                const sign2 = net2 > 0 ? '+' : '';
+                const sign2 = (net2 > 0 && u !== '%固定') ? '+' : '';
                 return `<span class="buff-entry-total" style="color:${col2};text-shadow:0 0 8px ${shd2};">${sign2}${fmt(net2)}${u}</span>`;
               }
             });
@@ -6033,6 +6036,7 @@ function getShortName(name) {
     'ラプンツェル：サンクチュアリ':       'ラプンツェル：SC',
     'マリアン：クイーン':                 'マリアン：QN',
     'ブレッディ：サンタシュトーレン':     'ブレッディ：SS',
+    'キリ：ブラインドルドルフ':           'キリ：BR',
   };
   return SHORT_NAMES[name] || name;
 }
@@ -7963,7 +7967,7 @@ function recalcEntryTotal(entryId, buffKey) {
       const net = total - mergedDown;
       const col3 = net < 0 ? '#ff3c6e' : catCol.color;
       const shd3 = net < 0 ? 'rgba(255,60,110,0.4)' : catCol.shadow;
-      const sign3 = net > 0 ? '+' : '';
+      const sign3 = (net > 0 && u !== '%固定') ? '+' : '';
       return `<span class="buff-entry-total" style="color:${col3};text-shadow:0 0 8px ${shd3};margin-left:6px;">${sign3}${fmt(net)}${u}</span>`;
     }
     // %の場合は▼を差し引いて表示（同カード内のdownTotal＋_mergedDown行の両方を差し引く）
