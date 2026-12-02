@@ -522,7 +522,8 @@
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
   /* ニケ選択画面：画面から離れたニケと、スクロール中は、アニメーションを外して軽くする（一時停止より軽い・2026-12-02）。スクロールが止まると、また動き出す */
   .char-item:not(.crt-active), .char-item:not(.crt-active) *,
-  #charList.is-scrolling .char-item, #charList.is-scrolling .char-item * { animation: none !important; }
+  #charList.is-scrolling .char-item, #charList.is-scrolling .char-item *:not(.nm-track) { animation: none !important; }
+  /* 名前の流れ（.nm-track）は、スクロール中も止めない（ゆりまん要望・2026-12-02） */
   /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
   .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; }
   /* カードの名前と同じように、名前の表示エリアを決めて、右側を薄く消す（エリアより長い名前は流れる） */
