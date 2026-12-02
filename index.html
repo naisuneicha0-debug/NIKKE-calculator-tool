@@ -521,7 +521,11 @@
   .char-burst-wm.rh.b1, .char-burst-wm.rh.b2, .char-burst-wm.rh.b3 { color: #ff3c6e; text-shadow: 0 0 10px #ff3c6e; }
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
   /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
-  .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; width: 100%; }
+  .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; }
+  /* カードの名前と同じように、名前の表示エリアを決めて、右側を薄く消す（エリアより長い名前は流れる） */
+  .char-item-name.name-zone { overflow: hidden; white-space: nowrap; flex: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 75%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 75%, transparent 100%); }
   .char-item-name .nm-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nmScroll var(--nm-dur, 8s) linear infinite; }
   .char-item-name .nm-gap { display: inline-block; width: var(--nm-gap, 40px); }
   @keyframes nmScroll { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--nm-unit, 100px))); } }
@@ -6548,20 +6552,25 @@ function updateFilterChips() {
   });
 }
 // ニケ選択画面：名前が枠より長いニケだけ、名前を流す（カードの名前と同じ速さ・40px/秒）
+// ニケ選択画面の名前エリア：カード右端を1とした時の、名前の右端の位置（カードの名前エリアの考え方）。nullなら、枠いっぱい（薄く消さない）
+let PICKER_NAME_ZONE = 0.62;
+function resetPickerNameScroll() {
+  const list = document.getElementById('charList');
+  if(!list) return;
+  list.querySelectorAll('.char-item-name[data-nm-done="1"]').forEach(nameEl => {
+    if(nameEl.dataset.nmText) nameEl.textContent = nameEl.dataset.nmText;
+    nameEl.classList.remove('name-marquee', 'name-zone');
+    nameEl.style.width = '';
+    delete nameEl.dataset.nmDone;
+  });
+  updatePickerNameScroll();
+}
 window.addEventListener('resize', () => {
   clearTimeout(window._pickerNameResizeTimer);
-  window._pickerNameResizeTimer = setTimeout(() => {
-    const list = document.getElementById('charList');
-    if(!list) return;
-    list.querySelectorAll('.char-item-name[data-nm-done="1"]').forEach(nameEl => {
-      if(nameEl.dataset.nmText) nameEl.textContent = nameEl.dataset.nmText;
-      nameEl.classList.remove('name-marquee');
-      delete nameEl.dataset.nmDone;
-    });
-    updatePickerNameScroll();
-  }, 200);
+  window._pickerNameResizeTimer = setTimeout(resetPickerNameScroll, 200);
 });
 
+// ニケ選択画面：名前が表示エリアより長いニケだけ、名前を流す（カードの名前と同じ速さ・40px/秒）
 function updatePickerNameScroll() {
   const list = document.getElementById('charList');
   if(!list || list.offsetWidth === 0) return; // 非表示中は幅が測れないので何もしない
@@ -6569,17 +6578,26 @@ function updatePickerNameScroll() {
     if(nameEl.dataset.nmDone === '1') return;
     const text = nameEl.dataset.nmText || nameEl.textContent;
     nameEl.dataset.nmText = text;
-    // 枠の幅：親（flex列）の幅を基準にする
     const parentW = nameEl.parentElement ? nameEl.parentElement.clientWidth : 0;
+    // 表示エリアの幅：ゾーン指定があれば、カード右端×割合まで。なければ、枠いっぱい
+    let zoneW = parentW;
+    const item = nameEl.closest('.char-item');
+    if(PICKER_NAME_ZONE && item) {
+      const left = nameEl.getBoundingClientRect().left - item.getBoundingClientRect().left;
+      zoneW = Math.max(80, Math.min(parentW, item.clientWidth * PICKER_NAME_ZONE - left));
+      nameEl.classList.add('name-zone');
+      nameEl.style.width = zoneW + 'px';
+    }
     const probe = document.createElement('span');
     probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;';
     probe.textContent = text;
     nameEl.appendChild(probe);
     const textW = probe.getBoundingClientRect().width;
     nameEl.removeChild(probe);
-    if(parentW > 0 && textW > parentW) {
+    if(zoneW > 0 && textW > zoneW) {
       const gap = 40;
       nameEl.classList.add('name-marquee');
+      if(PICKER_NAME_ZONE) nameEl.style.width = zoneW + 'px';
       nameEl.innerHTML = '<span class="nm-track"><span>' + text + '</span><span class="nm-gap"></span><span>' + text + '</span></span>';
       const track = nameEl.querySelector('.nm-track');
       track.style.setProperty('--nm-gap', gap + 'px');
