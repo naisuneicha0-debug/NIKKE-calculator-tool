@@ -6357,7 +6357,9 @@ function animateLockPickerItem(charId, slotLabel) {
       const c = NIKKE_DB.find(x => x.id === charId);
       if(c && c.squad === 'インフィニティレール') {
         // インフィニティレール部隊は駅電光掲示板演出が終わるまでランダム点滅を保留する
-        scheduleRailIntro(item, c.name, slotIdx);
+        // （スロット番号は、配置情報から取る。以前は、slotIdxが未定義で、ここでエラーになり、演出が出なかった・2026-12-03修正）
+        const railPl = findCharPlacement(charId);
+        scheduleRailIntro(item, c.name, railPl ? railPl.slot : 0);
       } else {
         startSortieFlicker(item); // ロック確定と同時にランダム点滅を開始
       }
