@@ -522,14 +522,17 @@
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
   /* ニケ選択画面：画面に写っていないニケだけ、アニメーションを外して軽くする（スクロール中も、写っているものは動き続ける・ゆりまん要望・2026-12-02） */
   .char-item:not(.in-view), .char-item:not(.in-view) * { animation: none !important; }
+  /* スクロール中は、CRTの横線を止める（名前の流れは、動かしたまま・ゆりまん指示・2026-12-03）。止まって0.15秒後に再開 */
+  #charList.is-scrolling .char-item .crt-overlay, #charList.is-scrolling .char-item .crt-flicker { animation: none !important; }
   /* ニケ選択画面のロゴは、アニメーションなしで、ロゴだけ表示する（ゆりまん指示・2026-12-03） */
   #charList .char-item svg, #charList .char-item svg * { animation: none !important; }
   /* 各ニケの描画範囲を独立させる（1体のアニメが動いても、ほかのニケを描き直さない・スクロールの軽量化・2026-12-03） */
   .char-item { contain: layout paint style; }
   /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
-  .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; }
-  /* カードの名前と同じように、名前の表示エリアを決めて、右側を薄く消す（エリアより長い名前は流れる） */
-  .char-item-name.name-zone { overflow: hidden; white-space: nowrap; flex: none;
+  /* 名前の表示エリアを決める。エリアに収まる名前は、そのまま全部見せる（薄く消さない・ゆりまん指示・2026-12-03） */
+  .char-item-name.name-zone { overflow: hidden; white-space: nowrap; flex: none; }
+  /* エリアより長い名前だけ、流れる。流れる名前は、カードと同じように、右側を薄く消す */
+  .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 75%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 0%, #000 75%, transparent 100%); }
   .char-item-name .nm-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nmScroll var(--nm-dur, 8s) linear infinite; }
@@ -6515,6 +6518,16 @@ function renderFormationHelpPage() {
 function initCharListScroll() {
   const scrollContainer = document.querySelector('#charPicker .modal-scroll');
   if(!scrollContainer) return;
+
+  // スクロール中は、CRTの横線を止めて、カクつきを防ぐ（止まって0.15秒後に再開・2026-12-03）
+  let scrollIdleTimer = null;
+  scrollContainer.addEventListener('scroll', () => {
+    const listEl = document.getElementById('charList');
+    if(!listEl) return;
+    if(!listEl.classList.contains('is-scrolling')) listEl.classList.add('is-scrolling');
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => listEl.classList.remove('is-scrolling'), 150);
+  }, { passive: true });
 
   // 最上部へ戻るボタンの表示/非表示
   const topBtn = el('pickerTopBtn');
