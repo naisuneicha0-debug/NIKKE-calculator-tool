@@ -521,7 +521,8 @@
   .char-burst-wm.rh.b1, .char-burst-wm.rh.b2, .char-burst-wm.rh.b3 { color: #ff3c6e; text-shadow: 0 0 10px #ff3c6e; }
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
   /* ニケ選択画面：画面に写っていないニケだけ、アニメーションを外して軽くする（スクロール中も、写っているものは動き続ける・ゆりまん要望・2026-12-02） */
-  .char-item:not(.in-view), .char-item:not(.in-view) * { animation: none !important; }
+  .char-item:not(.in-view), .char-item:not(.in-view) *,
+  #charList.is-scrolling .char-item, #charList.is-scrolling .char-item * { animation: none !important; } /* スクロール中は、写っているニケのロゴのアニメも止める（ゆりまん指示・2026-12-03）。止まって0.15秒後に再開 */
   /* 各ニケの描画範囲を独立させる（1体のアニメが動いても、ほかのニケを描き直さない・スクロールの軽量化・2026-12-03） */
   .char-item { contain: layout paint style; }
   .char-item-meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; margin-top: 2px; color: var(--text-dim); }
@@ -6504,6 +6505,16 @@ function renderFormationHelpPage() {
 function initCharListScroll() {
   const scrollContainer = document.querySelector('#charPicker .modal-scroll');
   if(!scrollContainer) return;
+
+  // スクロール中は、ロゴなどのアニメーションを外して、カクつきを防ぐ（止まって0.15秒後に再開・2026-12-03）
+  let scrollIdleTimer = null;
+  scrollContainer.addEventListener('scroll', () => {
+    const listEl = document.getElementById('charList');
+    if(!listEl) return;
+    if(!listEl.classList.contains('is-scrolling')) listEl.classList.add('is-scrolling');
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => listEl.classList.remove('is-scrolling'), 150);
+  }, { passive: true });
 
   // 最上部へ戻るボタンの表示/非表示
   const topBtn = el('pickerTopBtn');
