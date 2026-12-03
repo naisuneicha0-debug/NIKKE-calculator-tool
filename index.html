@@ -1700,12 +1700,14 @@
   .fb-band::before, .fb-band::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #ffb347 20%, #ffb347 80%, transparent); }
   .fb-band::before { top: 0; } .fb-band::after { bottom: 0; }
   .fb-band.on  { visibility: visible; animation: fbBandOpen .5s cubic-bezier(.2,.8,.2,1) both; }
-  .fb-band.off { visibility: visible; animation: fbBandClose .4s ease-in both; }
+  .fb-band.off { visibility: visible; animation: fbBandClose .85s cubic-bezier(.65,0,.35,1) both; }
+  .fb-band.off .fb-band-text { animation: fbBandTextOut .22s ease-in both; }
   .fb-band-text { color: #fff; font: 800 11.5px/1 'Chakra Petch','Rajdhani',monospace; letter-spacing: 1.6px; white-space: nowrap;
     text-shadow: 0 0 3px #000, 0 0 10px rgba(0,0,0,.8), 0 0 16px #ff8a00; transform: scale(var(--fbk, 1)); }
   .fb-band.on .fb-band-text { animation: fbBandTrack .7s cubic-bezier(.2,.8,.2,1) .35s both, fbBandBlink 2.4s ease-in-out 1.1s infinite; }
   @keyframes fbBandOpen  { 0% { transform: scaleX(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: scaleX(1); opacity: 1; } }
-  @keyframes fbBandClose { 0% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(105%); opacity: 0; } }
+  @keyframes fbBandClose { 0% { transform: scale(1,1); opacity: 1; } 45% { transform: scale(1,.05); opacity: 1; } 100% { transform: scale(0,.05); opacity: 0; } }
+  @keyframes fbBandTextOut { to { opacity: 0; } }
   @keyframes fbBandTrack { 0% { letter-spacing: 10px; opacity: 0; } 100% { letter-spacing: 1.6px; opacity: 1; } }
   @keyframes fbBandBlink { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
   @media (prefers-reduced-motion: reduce) { .fb-band.on, .fb-band.off, .fb-band.on .fb-band-text { animation: none; } .fb-band.off { visibility: hidden; } }
@@ -3741,7 +3743,7 @@ function updateFbBand() {
     // 不足がなくなった：右へ滑って消える
     band.classList.remove('on');
     band.classList.add('off');
-    fbBandOffTimer = setTimeout(() => band.classList.remove('off'), 420);
+    fbBandOffTimer = setTimeout(() => band.classList.remove('off'), 880);
   } else {
     txt.textContent = want;
     // 出た・文字が変わった：最初から演出をやり直す
