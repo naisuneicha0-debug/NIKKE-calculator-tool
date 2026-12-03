@@ -526,6 +526,10 @@
   #charList.is-scrolling .char-item .crt-overlay, #charList.is-scrolling .char-item .crt-flicker { animation: none !important; }
   /* ニケ選択画面のロゴは、アニメーションなしで、ロゴだけ表示する（ゆりまん指示・2026-12-03） */
   #charList .char-item svg, #charList .char-item svg * { animation: none !important; }
+  /* アニメを外した時に、ロゴが、完成した形で見えるようにする（ATK＝ひし形ではなくエンブレム／ELYSION＝外枠あり／TETRA＝キラキラが残らない・ゆりまん報告・2026-12-03） */
+  #charList .char-item .atk-dmnd-top, #charList .char-item .atk-dmnd-bot, #charList .char-item .atk-end-dmnd { opacity: 0; }
+  #charList .char-item .ely-stroke { stroke-dashoffset: 0; }
+  #charList .char-item .tet-shimmer { opacity: 0; }
   /* 各ニケの描画範囲を独立させる（1体のアニメが動いても、ほかのニケを描き直さない・スクロールの軽量化・2026-12-03） */
   .char-item { contain: layout paint style; }
   /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
