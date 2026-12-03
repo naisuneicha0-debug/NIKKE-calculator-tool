@@ -524,15 +524,6 @@
   .char-item:not(.in-view), .char-item:not(.in-view) * { animation: none !important; }
   /* 各ニケの描画範囲を独立させる（1体のアニメが動いても、ほかのニケを描き直さない・スクロールの軽量化・2026-12-03） */
   .char-item { contain: layout paint style; }
-  /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
-  .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; }
-  /* カードの名前と同じように、名前の表示エリアを決めて、右側を薄く消す（エリアより長い名前は流れる） */
-  .char-item-name.name-zone { overflow: hidden; white-space: nowrap; flex: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 75%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 75%, transparent 100%); }
-  .char-item-name .nm-track { display: inline-block; white-space: nowrap; will-change: transform; animation: nmScroll var(--nm-dur, 8s) linear infinite; }
-  .char-item-name .nm-gap { display: inline-block; width: var(--nm-gap, 40px); }
-  @keyframes nmScroll { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--nm-unit, 100px))); } }
   .char-item-meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; margin-top: 2px; color: var(--text-dim); }
   .char-item-tag { display: none !important; }
   .char-item-tag-hidden {
@@ -2059,8 +2050,9 @@
   .char-item .crt-flicker {
     animation: none;
   }
+  /* ニケ選択画面：CRTの横線は、動かさずに、静止した線だけ見せる（スクロールの軽量化・ゆりまん指示・2026-12-03） */
   .char-item.crt-active .crt-overlay {
-    animation: crt-scanline-scroll 0.1s linear infinite;
+    animation: none;
   }
   .char-item.crt-active .crt-flicker {
     animation: crt-flicker 3s steps(1) infinite;
@@ -6074,7 +6066,6 @@ function openPicker(idx) {
   const pickerTopBtnEl = el('pickerTopBtn');
   if(pickerTopBtnEl) pickerTopBtnEl.classList.remove('show');
   el('charPicker').classList.add('show');
-  requestAnimationFrame(updatePickerNameScroll); // 表示後に幅を測って、長い名前だけ流す
   // 内訳画面（バフカード）はピッカーの下に完全に隠れて見えなくなるため、
   // 表示中はアニメーションだけ止めて描画負荷を減らす（display:noneにすると名前スクロール判定や
   // バースト透かし数字の位置計算がoffsetWidth/getBoundingClientRectを0で取得してしまい、
@@ -6556,62 +6547,6 @@ function updateFilterChips() {
   });
 }
 // ニケ選択画面：名前が枠より長いニケだけ、名前を流す（カードの名前と同じ速さ・40px/秒）
-// ニケ選択画面の名前エリア：カード右端を1とした時の、名前の右端の位置（カードの名前エリアの考え方）。nullなら、枠いっぱい（薄く消さない）
-let PICKER_NAME_ZONE = 0.62;
-function resetPickerNameScroll() {
-  const list = document.getElementById('charList');
-  if(!list) return;
-  list.querySelectorAll('.char-item-name[data-nm-done="1"]').forEach(nameEl => {
-    if(nameEl.dataset.nmText) nameEl.textContent = nameEl.dataset.nmText;
-    nameEl.classList.remove('name-marquee', 'name-zone');
-    nameEl.style.width = '';
-    delete nameEl.dataset.nmDone;
-  });
-  updatePickerNameScroll();
-}
-window.addEventListener('resize', () => {
-  clearTimeout(window._pickerNameResizeTimer);
-  window._pickerNameResizeTimer = setTimeout(resetPickerNameScroll, 200);
-});
-
-// ニケ選択画面：名前が表示エリアより長いニケだけ、名前を流す（カードの名前と同じ速さ・40px/秒）
-function updatePickerNameScroll() {
-  const list = document.getElementById('charList');
-  if(!list || list.offsetWidth === 0) return; // 非表示中は幅が測れないので何もしない
-  list.querySelectorAll('.char-item-name').forEach(nameEl => {
-    if(nameEl.dataset.nmDone === '1') return;
-    const text = nameEl.dataset.nmText || nameEl.textContent;
-    nameEl.dataset.nmText = text;
-    const parentW = nameEl.parentElement ? nameEl.parentElement.clientWidth : 0;
-    // 表示エリアの幅：ゾーン指定があれば、カード右端×割合まで。なければ、枠いっぱい
-    let zoneW = parentW;
-    const item = nameEl.closest('.char-item');
-    if(PICKER_NAME_ZONE && item) {
-      const left = nameEl.getBoundingClientRect().left - item.getBoundingClientRect().left;
-      zoneW = Math.max(80, Math.min(parentW, item.clientWidth * PICKER_NAME_ZONE - left));
-      nameEl.classList.add('name-zone');
-      nameEl.style.width = zoneW + 'px';
-    }
-    const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;';
-    probe.textContent = text;
-    nameEl.appendChild(probe);
-    const textW = probe.getBoundingClientRect().width;
-    nameEl.removeChild(probe);
-    if(zoneW > 0 && textW > zoneW) {
-      const gap = 40;
-      nameEl.classList.add('name-marquee');
-      if(PICKER_NAME_ZONE) nameEl.style.width = zoneW + 'px';
-      nameEl.innerHTML = '<span class="nm-track"><span>' + text + '</span><span class="nm-gap"></span><span>' + text + '</span></span>';
-      const track = nameEl.querySelector('.nm-track');
-      track.style.setProperty('--nm-gap', gap + 'px');
-      track.style.setProperty('--nm-unit', (textW + gap) + 'px');
-      track.style.setProperty('--nm-dur', ((textW + gap) / 40) + 's');
-    }
-    nameEl.dataset.nmDone = '1';
-  });
-}
-
 function renderCharList() {
   const search = normSearch(el('charSearch').value);
   const list = el('charList');
@@ -6741,7 +6676,7 @@ function renderCharList() {
       ${isLocked ? sortieShutterHTML(c.name, sortieSlotLabel(lockedPl.party, lockedPl.slot)) : ''}
       <span class="char-burst b${c.burst}" style="visibility:hidden;">${c.id === 'redhood' ? 'Λ' : 'B' + c.burst}</span><div class="char-burst-wm b${c.burst}${c.id === 'redhood' ? ' rh' : ''}">${c.id === 'redhood' ? lambdaSVG(36) : c.burst}</div>
       <div style="flex:1; min-width:0; position:relative; display:flex; flex-direction:column; justify-content:center; gap:4px;">
-        <div class="char-item-name">${c.name}</div>
+        <div class="char-item-name">${getShortName(c.name)}</div>
         ${squadLabel ? `<div style="font-size:10px; color:var(--accent);">${squadLabel}</div>` : ''}
         <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
           ${c.element === 'fire' ? `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;"><svg width="20" height="20" viewBox="0 0 200 200" style="display:block;"><path d="M 164.95,62.5 L 164.95,137.5 L 100,175 L 35.05,137.5 L 35.05,62.5 L 100,25 Z" fill="#ef4444"/><path d="M 151.96,70 L 151.96,130 L 100,160 L 48.04,130 L 48.04,70 L 100,40 Z" fill="#7f1d1d"/></svg><span style="font-family:'Chakra Petch','Courier New',monospace;font-size:8px;color:#ef4444;letter-spacing:0.5px;">HSTA</span></div>` : c.element === 'water' ? `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;"><svg width="20" height="20" viewBox="0 0 200 200" style="display:block;"><path d="M 164.95,62.5 L 164.95,137.5 L 100,175 L 35.05,137.5 L 35.05,62.5 L 100,25 Z" fill="#38bdf8"/><path d="M 151.96,70 L 151.96,130 L 100,160 L 48.04,130 L 48.04,70 L 100,40 Z" fill="#0c4a6e"/></svg><span style="font-family:'Chakra Petch','Courier New',monospace;font-size:8px;color:#38bdf8;letter-spacing:0.5px;">PSIN</span></div>` : c.element === 'wind' ? `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;"><svg width="20" height="20" viewBox="0 0 200 200" style="display:block;"><path d="M 164.95,62.5 L 164.95,137.5 L 100,175 L 35.05,137.5 L 35.05,62.5 L 100,25 Z" fill="#4ade80"/><path d="M 151.96,70 L 151.96,130 L 100,160 L 48.04,130 L 48.04,70 L 100,40 Z" fill="#14532d"/></svg><span style="font-family:'Chakra Petch','Courier New',monospace;font-size:8px;color:#4ade80;letter-spacing:0.5px;">ANMI</span></div>` : c.element === 'iron' ? `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;"><svg width="20" height="20" viewBox="0 0 200 200" style="display:block;"><path d="M 164.95,62.5 L 164.95,137.5 L 100,175 L 35.05,137.5 L 35.05,62.5 L 100,25 Z" fill="#f97316"/><path d="M 151.96,70 L 151.96,130 L 100,160 L 48.04,130 L 48.04,70 L 100,40 Z" fill="#7c2d12"/></svg><span style="font-family:'Chakra Petch','Courier New',monospace;font-size:8px;color:#f97316;letter-spacing:0.5px;">DMTR</span></div>` : c.element === 'electric' ? `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;"><svg width="20" height="20" viewBox="0 0 200 200" style="display:block;"><path d="M 164.95,62.5 L 164.95,137.5 L 100,175 L 35.05,137.5 L 35.05,62.5 L 100,25 Z" fill="#a855f7"/><path d="M 151.96,70 L 151.96,130 L 100,160 L 48.04,130 L 48.04,70 L 100,40 Z" fill="#3b0764"/></svg><span style="font-family:'Chakra Petch','Courier New',monospace;font-size:8px;color:#a855f7;letter-spacing:0.5px;">ZEUS</span></div>` : ''}
@@ -6820,7 +6755,6 @@ function renderCharList() {
     charViewObserver.observe(item);
     if(isLocked) startSortieFlicker(item); // 一覧再描画時、既にロック済みで生成されたカードもランダム点滅を開始
   });
-  requestAnimationFrame(updatePickerNameScroll); // 名前が長いニケだけ名前を流す
 }
 
 // ============================================================
