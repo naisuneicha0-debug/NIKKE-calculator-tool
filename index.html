@@ -522,6 +522,8 @@
   .char-item-name { flex: 1; font-size: 13px; color: var(--text); font-weight: 600; }
   /* ニケ選択画面：画面に写っていないニケだけ、アニメーションを外して軽くする（スクロール中も、写っているものは動き続ける・ゆりまん要望・2026-12-02） */
   .char-item:not(.in-view), .char-item:not(.in-view) * { animation: none !important; }
+  /* 各ニケの描画範囲を独立させる（1体のアニメが動いても、ほかのニケを描き直さない・スクロールの軽量化・2026-12-03） */
+  .char-item { contain: layout paint style; }
   /* ニケ選択画面：名前が枠より長い時だけ、カードの名前と同じように流れる（2026-12-02） */
   .char-item-name.name-marquee { overflow: hidden; white-space: nowrap; flex: none; }
   /* カードの名前と同じように、名前の表示エリアを決めて、右側を薄く消す（エリアより長い名前は流れる） */
