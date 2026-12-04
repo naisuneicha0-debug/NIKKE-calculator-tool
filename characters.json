@@ -5968,47 +5968,63 @@
       "party": {
         "explodeDmg": {
           "val": 20,
-          "condLabel": "S1・フルチャージ攻撃時・3秒間維持"
+          "condLabel": "S1・フルチャージ攻撃時・3秒間維持",
+          "lv": [11.82, 12.72, 13.63, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "s1"
         },
         "pierceDmg": {
           "val": 13.09,
-          "condLabel": "S1・フルチャージ攻撃時・3秒間維持"
+          "condLabel": "S1・フルチャージ攻撃時・3秒間維持",
+          "lv": [7.73, 8.33, 8.92, 9.52, 10.11, 10.71, 11.3, 11.9, 12.49, 13.09],
+          "lvSkill": "s1"
         },
         "healOverTime": {
           "val": 3.04,
           "condLabel": "BS・25秒間維持・解除不可",
           "performanceOnly": true,
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [1.79, 1.93, 2.07, 2.21, 2.34, 2.48, 2.62, 2.76, 2.9, 3.04],
+          "lvSkill": "bs"
         },
         "chargeDmg": {
           "val": 25,
           "condLabel": "BS・25秒間維持・解除不可",
-          "performanceOnly": true
+          "performanceOnly": true,
+          "lv": [13.88, 15.12, 16.35, 17.59, 18.82, 20.06, 21.29, 22.53, 23.76, 25],
+          "lvSkill": "bs"
         },
         "dmg": {
           "val": 25.01,
           "condLabel": "S2・シンガロング適用時・【パフォーマンス】状態・10秒間維持",
           "performanceOnly": true,
           "requireSrc": "mint",
-          "showCond": true
+          "showCond": true,
+          "lv": [14.29, 15.48, 16.67, 17.86, 19.05, 20.24, 21.43, 22.62, 23.81, 25.01],
+          "lvSkill": "s2"
         }
       },
       "self": {
         "atk": {
           "val": 20,
           "condLabel": "S1・フルチャージ攻撃時・3秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [11.11, 12.09, 13.08, 14.07, 15.06, 16.04, 17.03, 18.02, 19.01, 20],
+          "lvSkill": "s1"
         },
         "hpUp": {
           "val": 19.98,
-          "condLabel": "S2・FB発動時・10秒間維持"
+          "condLabel": "S2・FB発動時・10秒間維持",
+          "lv": [11.8, 12.71, 13.62, 14.53, 15.44, 16.34, 17.25, 18.16, 19.07, 19.98],
+          "lvSkill": "s2"
         },
         "healRcvUp": {
           "val": 49.92,
           "condLabel": "S1・【パフォーマンス】状態・持続",
           "performanceOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [29.5, 31.77, 34.03, 36.3, 38.57, 40.84, 43.11, 45.38, 47.65, 49.92],
+          "lvSkill": "s1"
         },
         "pierce": {
           "condLabel": "S1・【パフォーマンス】状態・持続",
