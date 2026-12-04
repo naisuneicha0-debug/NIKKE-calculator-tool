@@ -13337,17 +13337,21 @@
           "val": 4.05,
           "condLabel": "S1・戦闘開始時・持続",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [1.69, 1.95, 2.21, 2.48, 2.74, 3.0, 3.26, 3.52, 3.78, 4.05],
+          "lvSkill": "s1"
         },
         "chargeSpd": {
-          "val": 10,
+          "val": 10.0,
           "condLabel": "S1・フルチャージ攻撃ごと・【ウォームアップ】・持続",
           "stack": {
             "key": "laplaceUhWarmup",
             "max": 5,
             "default": 1
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [5.0, 5.56, 6.12, 6.68, 7.24, 7.8, 8.36, 8.92, 9.48, 10.0],
+          "lvSkill": "s1"
         },
         "pierce": {
           "val": 1,
@@ -13364,10 +13368,12 @@
           "showCond": true
         },
         "dmgB": {
-          "val": 9.44,
-          "condLabel": "S1・エレクトリックパワー・フル・フルチャージ状態中・最終攻撃力の9.44%",
+          "val": 9.45,
+          "condLabel": "S1・エレクトリックパワー・フル・フルチャージ状態中・最終攻撃力基準",
           "laplaceUhFullOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [2.64, 3.4, 4.16, 4.91, 5.67, 6.42, 7.18, 7.94, 8.69, 9.45],
+          "lvSkill": "s1"
         },
         "magazineDown": {
           "val": 100,
@@ -13375,35 +13381,47 @@
           "defaultOff": true
         },
         "hpUpOnly": {
-          "val": 2,
+          "val": 2.0,
           "condLabel": "S2・オーバーエネルギー100%到達1回目・【1段階】・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [1.18, 1.27, 1.36, 1.45, 1.54, 1.63, 1.73, 1.82, 1.91, 2.0],
+          "lvSkill": "s2"
         },
         "hpUpOnlyB": {
-          "val": 3,
+          "val": 3.0,
           "condLabel": "S2・オーバーエネルギー100%到達2回目・【2段階】・持続",
           "defaultOff": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.77, 1.91, 2.04, 2.18, 2.32, 2.45, 2.59, 2.73, 2.86, 3.0],
+          "lvSkill": "s2"
         },
         "hpUpOnlyC": {
-          "val": 7,
+          "val": 7.0,
           "condLabel": "S2・オーバーエネルギー100%到達3回目・【3段階】・持続",
           "defaultOff": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [4.13, 4.45, 4.77, 5.09, 5.41, 5.73, 6.04, 6.36, 6.68, 7.0],
+          "lvSkill": "s2"
         },
         "hpUpOnlyD": {
           "val": 10.5,
           "condLabel": "S2・オーバーエネルギー100%到達4回目・【4段階】・持続",
           "defaultOff": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [6.2, 6.68, 7.16, 7.64, 8.11, 8.59, 9.07, 9.55, 10.02, 10.5],
+          "lvSkill": "s2"
         },
         "dmg": {
           "val": 52.14,
-          "condLabel": "S2・B3突入時・10秒間維持"
+          "condLabel": "S2・B3突入時・10秒間維持",
+          "lv": [30.81, 33.18, 35.55, 37.92, 40.29, 42.66, 45.03, 47.4, 49.77, 52.14],
+          "lvSkill": "s2"
         },
         "atkB": {
           "val": 63.36,
-          "condLabel": "BS・CT40秒・10秒間維持"
+          "condLabel": "BS・CT40秒・10秒間維持",
+          "lv": [37.44, 40.32, 43.2, 46.08, 48.96, 51.84, 54.72, 57.6, 60.48, 63.36],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
@@ -13413,15 +13431,19 @@
           "label": "BSダメージ（敵全体）",
           "val": 2953.84,
           "unit": "%",
-          "cond": "BS（CT40秒）・敵全体に最終攻撃力2953.84%のダメージ",
-          "selfOnly": true
+          "cond": "BS（CT40秒）・敵全体に最終攻撃力基準のダメージ",
+          "selfOnly": true,
+          "lv": [1745.45, 1879.71, 2013.98, 2148.24, 2282.51, 2416.78, 2551.04, 2685.31, 2819.57, 2953.84],
+          "lvSkill": "bs"
         },
         {
-          "label": "BS追加ダメージ（照準線最も近い敵1機・オーバーエネルギー段階依存）",
-          "val": "最終攻撃力×934.76%×オーバーエネルギー段階",
-          "unit": "",
-          "cond": "自分がオーバーエネルギー1段階以上の場合・照準線に最も近い敵1機に追加ダメージ（動的倍率のため数値バフ化せず情報記載のみ）",
-          "selfOnly": true
+          "label": "BS追加ダメージ（照準線に最も近い敵1機・オーバーエネルギー1段階あたり）",
+          "val": 934.76,
+          "unit": "%",
+          "cond": "自分がオーバーエネルギー1段階以上の場合・照準線に最も近い敵1機に最終攻撃力基準で「この値×オーバーエネルギー段階」の追加ダメージ（動的倍率のため情報記載のみ）",
+          "selfOnly": true,
+          "lv": [552.36, 594.85, 637.34, 679.83, 722.32, 764.81, 807.29, 849.78, 892.27, 934.76],
+          "lvSkill": "bs"
         }
       ]
     },
@@ -14384,11 +14406,23 @@
     "cardBg": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen.jpg",
     "cardBgSlot": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_slot.jpg",
     "cardBgGlitch": [
-      { "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch.jpg", "posY": 60 },
+      {
+        "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch.jpg",
+        "posY": 60
+      },
       "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch2.jpg",
-      { "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch3.jpg", "posY": 0 },
-      { "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch4.jpg", "posY": 100 },
-      { "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch5.jpg", "posY": 100 }
+      {
+        "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch3.jpg",
+        "posY": 0
+      },
+      {
+        "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch4.jpg",
+        "posY": 100
+      },
+      {
+        "url": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/marian_queen_glitch5.jpg",
+        "posY": 100
+      }
     ],
     "signalTone": "raw",
     "buffs": {
