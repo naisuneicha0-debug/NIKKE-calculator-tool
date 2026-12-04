@@ -8829,43 +8829,59 @@
       "party": {
         "burstGaugeInstant": {
           "val": 12,
-          "condLabel": "S1・味方の弾丸消費合計200発ごと"
+          "condLabel": "S1・味方の弾丸消費合計200発ごと",
+          "lv": [7.09, 7.64, 8.19, 8.74, 9.29, 9.84, 10.39, 10.94, 11.49, 12],
+          "lvSkill": "s1"
         }
       },
       "self": {
         "dmgCW1": {
           "val": 24,
-          "condLabel": "S1・戦闘開始時・持続"
+          "condLabel": "S1・戦闘開始時・持続",
+          "lv": [13.2, 14.4, 15.6, 16.8, 18, 19.2, 20.4, 21.6, 22.8, 24],
+          "lvSkill": "s1"
         },
         "atkCW1": {
           "val": 29,
-          "condLabel": "S2・戦闘開始時・持続"
+          "condLabel": "S2・戦闘開始時・持続",
+          "lv": [15.95, 17.4, 18.85, 20.3, 21.75, 23.2, 24.65, 26.1, 27.55, 29],
+          "lvSkill": "s2"
         },
         "decoy": {
           "val": 70.34,
-          "condLabel": "S2・戦闘開始時・BS使用時・最終最大HP70.34%・持続",
+          "condLabel": "S2・戦闘開始時・BS使用時・最終最大HP基準・持続",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [41.56, 44.76, 47.95, 51.15, 54.35, 57.55, 60.74, 63.94, 67.14, 70.34],
+          "lvSkill": "s2"
         },
         "partDmg": {
           "val": 26.21,
           "condLabel": "S2・狙撃モード適用時・持続（デストロイ・ピンポイント解除）",
           "cinderellaCwSnipeOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [13.11, 14.57, 16.03, 17.49, 18.95, 20.41, 21.87, 23.33, 24.79, 26.21],
+          "lvSkill": "s2"
         },
         "coreDmg": {
           "val": 26,
           "condLabel": "S2・戦闘開始時/狙撃モード解除時・持続（ピンポイント・デストロイ解除）",
           "cinderellaCwNormalOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [13, 14.44, 15.88, 17.32, 18.76, 20.2, 21.64, 23.08, 24.52, 26],
+          "lvSkill": "s2"
         },
         "dmgCW2": {
           "val": 92,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [46, 51.11, 56.22, 61.33, 66.44, 71.55, 76.66, 81.77, 86.88, 92],
+          "lvSkill": "bs"
         },
         "atkCW2": {
           "val": 65,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [35.75, 39, 42.25, 45.5, 48.75, 52, 55.25, 58.5, 61.75, 65],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
@@ -8916,7 +8932,9 @@
           "val": 900,
           "unit": "%",
           "cond": "S1・5秒ごと",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [450, 500, 550, 600, 650, 700, 750, 800, 850, 900],
+          "lvSkill": "s1"
         },
         {
           "label": "FBT・敵全体ダメージ（パーツ含む）",
@@ -8924,7 +8942,9 @@
           "unit": "%",
           "cond": "S2・直前にBS使用時のみ・狙撃モード時",
           "selfOnly": true,
-          "cinderellaCwSnipeOnly": true
+          "cinderellaCwSnipeOnly": true,
+          "lv": [654.31, 713.79, 773.27, 832.75, 892.23, 951.71, 1011.19, 1070.67, 1130.15, 1189.66],
+          "lvSkill": "s2"
         },
         {
           "label": "FBT・コア命中ダメージ（コア活性化中の敵全体）",
@@ -8932,14 +8952,18 @@
           "unit": "%",
           "cond": "S2・直前にBS使用時のみ・狙撃モードでない時",
           "selfOnly": true,
-          "cinderellaCwNormalOnly": true
+          "cinderellaCwNormalOnly": true,
+          "lv": [458.58, 500.27, 541.96, 583.65, 625.34, 667.03, 708.72, 750.41, 792.1, 833.79],
+          "lvSkill": "s2"
         },
         {
           "label": "BSダメージ（最終攻撃力最高の敵1機）",
           "val": 6000,
           "unit": "%",
           "cond": "BS・最終攻撃力最高の敵1機",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [3299.97, 3599.97, 3899.97, 4199.97, 4499.97, 4799.97, 5099.97, 5399.97, 5699.97, 6000],
+          "lvSkill": "bs"
         }
       ]
     },
