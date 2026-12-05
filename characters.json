@@ -6070,47 +6070,63 @@
           "condLabel": "ボーカルエフェクト付与・フルチャージ攻撃時・3秒間維持",
           "caster": true,
           "mintVocalOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [25.01, 27.23, 29.45, 31.68, 33.9, 36.12, 38.35, 40.57, 42.79, 45.02],
+          "lvSkill": "s1"
         },
         "healOverTime": {
           "val": 1.8,
           "condLabel": "ダンスエフェクト付与・フルチャージ攻撃時・3秒間維持",
           "hpBased": true,
           "mintDanceOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.06, 1.14, 1.22, 1.3, 1.39, 1.47, 1.55, 1.63, 1.71, 1.8],
+          "lvSkill": "s1"
         },
         "critRate": {
           "val": 19.94,
           "condLabel": "S2・FB突入時・【ボーカル】状態・10秒間維持",
           "mintVocalOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [11.39, 12.34, 13.29, 14.24, 15.19, 16.14, 17.09, 18.04, 18.99, 19.94],
+          "lvSkill": "s2"
         },
         "explodeDmg": {
           "val": 50,
           "condLabel": "S2・FB突入時・【ボーカル】状態・10秒間維持",
           "mintVocalOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [29.55, 31.82, 34.09, 36.36, 38.63, 40.91, 43.18, 45.45, 47.72, 50],
+          "lvSkill": "s2"
         },
         "pierceDmg": {
           "val": 32.72,
           "condLabel": "S2・FB突入時・【ボーカル】状態・10秒間維持",
           "mintVocalOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [19.34, 20.82, 22.31, 23.79, 25.28, 26.77, 28.26, 29.74, 31.23, 32.72],
+          "lvSkill": "s2"
         },
         "dmg": {
           "val": 30.02,
           "condLabel": "BS・シンガロング・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [16.67, 18.16, 19.64, 21.12, 22.6, 24.09, 25.57, 27.05, 28.53, 30.02],
+          "lvSkill": "bs"
         },
         "maxMagazine": {
           "val": 40,
           "condLabel": "BS・シンガロング・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [23.64, 25.45, 27.27, 29.09, 30.91, 32.72, 34.54, 36.36, 38.18, 40],
+          "lvSkill": "bs"
         },
         "critDmg": {
           "val": 45.05,
           "condLabel": "BS・シンガロング・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [25.02, 27.25, 29.47, 31.7, 33.92, 36.15, 38.37, 40.6, 42.82, 45.05],
+          "lvSkill": "bs"
         }
       },
       "self": {},
