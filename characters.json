@@ -9831,7 +9831,9 @@
           "caster": true,
           "belowFullStackOnly": true,
           "belowFullStackRef": "healPowerShiratsuru",
-          "showCond": true
+          "showCond": true,
+          "lv": [5.9, 6.36, 6.81, 7.27, 7.72, 8.18, 8.63, 9.09, 9.54, 10],
+          "lvSkill": "s1"
         },
         "heal": {
           "val": 1.32,
@@ -9840,19 +9842,25 @@
           "hpBased": true,
           "belowFullStackOnly": true,
           "belowFullStackRef": "healPowerShiratsuru",
-          "showCond": true
+          "showCond": true,
+          "lv": [0.78, 0.84, 0.9, 0.96, 1.02, 1.08, 1.14, 1.2, 1.26, 1.32],
+          "lvSkill": "s2"
         },
         "barrier": {
           "val": 9.5,
           "condLabel": "S2・FB発動時・10秒間維持",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [5.61, 6.04, 6.47, 6.91, 7.34, 7.77, 8.2, 8.63, 9.07, 9.5],
+          "lvSkill": "s2"
         },
         "healB": {
           "val": 44.68,
           "condLabel": "BS",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [26.4, 28.43, 30.47, 32.5, 34.53, 36.56, 38.59, 40.62, 42.65, 44.68],
+          "lvSkill": "bs"
         }
       },
       "self": {
@@ -9865,7 +9873,9 @@
             "max": 3,
             "default": 1
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [-16.93, -16.16, -15.39, -14.62, -13.85, -13.08, -12.31, -11.54, -10.77, -10],
+          "lvSkill": "s1"
         },
         "healOverTime": {
           "val": 0.24,
@@ -9874,7 +9884,9 @@
           "hpBased": true,
           "fullStackOnly": true,
           "fullStackRef": "healPowerShiratsuru",
-          "showCond": true
+          "showCond": true,
+          "lv": [0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.2, 0.21, 0.23, 0.24],
+          "lvSkill": "s2"
         },
         "pierce": {
           "val": 10,
