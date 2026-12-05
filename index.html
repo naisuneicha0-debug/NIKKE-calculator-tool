@@ -3635,11 +3635,28 @@ function restoreAnimations(root, snap) {
     if(snap.map.has(key) && typeof snap.map.get(key) === 'number') { try { a.currentTime = snap.map.get(key) + dt; } catch(e) {} }
   });
 }
+// 再描画で一瞬ページが短くなっても、スクロール位置が一番上に戻らないようにする
+// （モード切替などで再描画→開閉状態を戻す間に、途中で画面の高さが計算されると、ページが短い状態になってスクロール位置が切り詰められるため）
+// 再描画の間は、カード一覧の高さを今の高さ以上に保ち、次の描画のあとで元のスクロール位置に戻す
+let buffCardsScrollLock = null;
 function renderBuffCards() {
   const root = document.getElementById('buffCards');
   const snap = snapshotAnimations(root);
+  if(!buffCardsScrollLock) {
+    buffCardsScrollLock = { y: window.scrollY, raf: 0 };
+    root.style.minHeight = root.offsetHeight + 'px';
+  }
   renderBuffCardsRaw();
   restoreAnimations(root, snap);
+  const lock = buffCardsScrollLock;
+  cancelAnimationFrame(lock.raf);
+  lock.raf = requestAnimationFrame(() => requestAnimationFrame(() => {
+    const r = document.getElementById('buffCards');
+    if(r) r.style.minHeight = '';
+    const y = lock.y;
+    buffCardsScrollLock = null;
+    if(Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+  }));
 }
 function renderSlots() {
   const root = document.getElementById('teamSlots');
