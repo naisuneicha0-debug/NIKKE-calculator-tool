@@ -1851,25 +1851,33 @@
     "buffs": {
       "party": {
         "burstGauge": {
-          "val": 6.0,
+          "val": 6,
           "condLabel": "S1・常時",
-          "unit": "%"
+          "unit": "%",
+          "lv": [3.54, 3.81, 4.09, 4.36, 4.63, 4.91, 5.18, 5.45, 5.72, 6],
+          "lvSkill": "s1"
         },
         "dmg": {
-          "val": 34.0,
-          "condLabel": "S2・FB発動時・10秒間維持"
+          "val": 34,
+          "condLabel": "S2・FB発動時・10秒間維持",
+          "lv": [20.09, 21.63, 23.18, 24.79, 26.27, 27.89, 29.36, 30.91, 32.45, 34],
+          "lvSkill": "s2"
         }
       },
       "self": {
         "atk": {
           "val": 40.01,
           "condLabel": "S1・【私だけの星】状態・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [23.64, 25.46, 27.28, 29.09, 30.91, 32.73, 34.55, 36.37, 38.19, 40.01],
+          "lvSkill": "s1"
         },
         "dmg": {
           "val": 35.2,
           "condLabel": "BS・【私だけの星】状態・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [20.8, 22.4, 24, 25.6, 27.2, 28.8, 30.4, 32, 33.6, 35.2],
+          "lvSkill": "bs"
         },
         "chargeFixed": {
           "val": 0.7,
@@ -1878,11 +1886,15 @@
         },
         "explodeRange": {
           "val": 100,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [59.09, 63.63, 68.18, 72.73, 77.27, 81.82, 86.36, 90.91, 95.45, 100],
+          "lvSkill": "bs"
         },
         "defUp": {
           "val": 55.01,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [32.44, 34.95, 37.46, 39.96, 42.47, 44.98, 47.49, 49.99, 52.5, 55.01],
+          "lvSkill": "bs"
         }
       },
       "targeted": {
@@ -1890,7 +1902,9 @@
           "val": 92.03,
           "target": null,
           "condLabel": "S2・FB発動時・アニスより防御力低い味方対象・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [54.38, 58.56, 62.74, 66.93, 71.11, 75.29, 79.48, 83.66, 87.84, 92.03],
+          "lvSkill": "s2"
         }
       },
       "condParty": [
@@ -1899,7 +1913,9 @@
           "val": 7.48,
           "condition": "always",
           "anisMode": "solo",
-          "condLabel": "S1・戦闘開始時/FB終了時・【私だけの星】状態"
+          "condLabel": "S1・戦闘開始時/FB終了時・【私だけの星】状態",
+          "lv": [5.34, 5.58, 5.82, 6.05, 6.29, 6.53, 6.77, 7, 7.24, 7.48],
+          "lvSkill": "s1"
         },
         {
           "key": "atk",
@@ -1907,22 +1923,28 @@
           "condition": "always",
           "anisMode": "solo",
           "condLabel": "S2・FB発動時・【私だけの星】状態・10秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [20.68, 22.28, 23.87, 25.46, 27.05, 28.64, 30.23, 31.82, 33.42, 35.01],
+          "lvSkill": "s2"
         },
         {
           "key": "hpUpAnisstar",
           "val": 15.02,
           "condition": "always",
           "anisMode": "team",
-          "condLabel": "BS・【みんなの星】状態・10秒間維持"
+          "condLabel": "BS・【みんなの星】状態・10秒間維持",
+          "lv": [8.87, 9.56, 10.24, 10.92, 11.6, 12.29, 12.97, 13.65, 14.34, 15.02],
+          "lvSkill": "bs"
         },
         {
           "key": "heal",
           "val": 1.26,
           "condition": "always",
           "anisMode": "team",
-          "condLabel": "S2・フルチャージ攻撃時・【みんなの星】状態・発動者最終最大HPの1.26%",
-          "caster": true
+          "condLabel": "S2・フルチャージ攻撃時・【みんなの星】状態・発動者最終最大HP基準",
+          "caster": true,
+          "lv": [0.74, 0.8, 0.85, 0.91, 0.97, 1.03, 1.08, 1.14, 1.2, 1.26],
+          "lvSkill": "s2"
         },
         {
           "key": "burstReEntryAnisst",
@@ -1939,15 +1961,19 @@
           "label": "S1・フルチャージ追加ダメ",
           "val": 120.13,
           "unit": "%",
-          "cond": "対象に最終攻撃力の120.13%追加ダメ",
-          "selfOnly": true
+          "cond": "対象に最終攻撃力基準の追加ダメ",
+          "selfOnly": true,
+          "lv": [71, 76.46, 81.92, 87.38, 92.84, 98.3, 103.76, 109.22, 114.68, 120.13],
+          "lvSkill": "s1"
         },
         {
           "label": "BS・自動攻撃（シューティングスター）",
           "val": 40.01,
           "unit": "%",
           "cond": "BS中・0.25秒間隔・ランダム対象・10秒間維持",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [23.64, 25.46, 27.28, 29.1, 30.91, 32.73, 34.55, 36.37, 38.19, 40.01],
+          "lvSkill": "bs"
         }
       ]
     },

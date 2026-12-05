@@ -3127,6 +3127,8 @@ function skillLvEntries(c) {
   ['party', 'self', 'targeted'].forEach(sec => {
     Object.values((c.buffs && c.buffs[sec]) || {}).forEach(v => { if(v && typeof v === 'object' && Array.isArray(v.lv)) out.push(v); });
   });
+  // 条件付き全体バフ（condParty）にも、`lv`を付けられる
+  ((c.buffs && c.buffs.condParty) || []).forEach(v => { if(v && typeof v === 'object' && Array.isArray(v.lv)) out.push(v); });
   // 参考情報（other）の数値（ダメージ%など）にも、`lv`を付けられる
   ((c.buffs && c.buffs.other) || []).forEach(v => { if(v && typeof v === 'object' && Array.isArray(v.lv)) out.push(v); });
   return out;
