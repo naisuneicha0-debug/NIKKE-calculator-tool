@@ -1693,7 +1693,9 @@
       "self": {
         "critRate": {
           "val": 20.09,
-          "condLabel": "BS・持続"
+          "condLabel": "BS・持続",
+          "lv": [11.87, 12.78, 13.7, 14.61, 15.52, 16.44, 17.35, 18.27, 19.18, 20.09],
+          "lvSkill": "bs"
         },
         "bulletCharge": {
           "val": 2,
@@ -1702,7 +1704,9 @@
         },
         "dmg": {
           "val": 29.99,
-          "condLabel": "BS・持続"
+          "condLabel": "BS・持続",
+          "lv": [17.72, 19.08, 20.44, 21.81, 23.17, 24.53, 25.9, 27.26, 28.62, 29.99],
+          "lvSkill": "bs"
         },
         "dmgArcana": {
           "val": 10,
@@ -1735,7 +1739,9 @@
             "max": 3,
             "default": 1
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [1.47, 1.59, 1.7, 1.81, 1.93, 2.04, 2.15, 2.27, 2.38, 2.49],
+          "lvSkill": "s2"
         }
       },
       "targeted": {
@@ -1745,7 +1751,9 @@
           "condLabel": "S2・BS使用時・SG限定（自分を除く）・10秒間維持",
           "excludeSelf": true,
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [31.12, 33.77, 36.42, 39.08, 41.73, 44.38, 47.04, 49.69, 52.34, 55],
+          "lvSkill": "s2"
         },
         "atkArcana": {
           "val": 13,
@@ -1757,7 +1765,9 @@
           },
           "target": "weapon:sg",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [6.86, 7.54, 8.22, 8.91, 9.59, 10.27, 10.96, 11.64, 12.32, 13],
+          "lvSkill": "s1"
         }
       },
       "condParty": [],
@@ -1767,7 +1777,9 @@
           "val": 554.4,
           "unit": "%",
           "cond": "BS・敵全体",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [327.6, 352.8, 378, 403.2, 428.4, 453.6, 478.8, 504, 529.2, 554.4],
+          "lvSkill": "bs"
         }
       ]
     },
