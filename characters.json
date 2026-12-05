@@ -2468,12 +2468,16 @@
           "val": 3.52,
           "condLabel": "S1・FB終了時・1秒毎・10秒間維持",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [2.08, 2.24, 2.4, 2.56, 2.72, 2.88, 3.04, 3.2, 3.36, 3.52],
+          "lvSkill": "s1"
         },
         "hpUp": {
           "val": 26.4,
           "condLabel": "BS・持続",
-          "caster": true
+          "caster": true,
+          "lv": [15.6, 16.8, 18, 19.2, 20.4, 21.6, 22.8, 24, 25.2, 26.4],
+          "lvSkill": "bs"
         },
         "hpDown": {
           "val": 20,
@@ -2487,19 +2491,25 @@
           "target": "id:anisstar",
           "condLabel": "S1・FB終了時・持続",
           "caster": true,
-          "noCondTag": true
+          "noCondTag": true,
+          "lv": [47.42, 51.07, 54.72, 58.37, 62.02, 65.66, 69.31, 72.96, 76.61, 80.26],
+          "lvSkill": "s1"
         },
         "explodeDmg": {
           "val": 40.13,
           "target": "id:anisstar",
           "condLabel": "S2・FB発動時・【スターゲイザー】状態時・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [23.71, 25.54, 27.36, 29.18, 31.01, 32.83, 34.66, 36.48, 38.3, 40.13],
+          "lvSkill": "s2"
         },
         "dmg": {
           "val": 40.13,
           "target": "id:anisstar",
           "condLabel": "S2・FB発動時・【スターゲイザー】状態時・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [23.71, 25.54, 27.36, 29.18, 31.01, 32.83, 34.66, 36.48, 38.3, 40.13],
+          "lvSkill": "s2"
         }
       },
       "condParty": [],
