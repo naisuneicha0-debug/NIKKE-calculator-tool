@@ -15080,7 +15080,9 @@
           "showCond": true,
           "defaultOff": true,
           "exclusiveSet": "bredSantaGiftFlavor",
-          "setId": "flavor"
+          "setId": "flavor",
+          "lv": [2.44, 2.71, 2.98, 3.25, 3.52, 3.8, 4.07, 4.34, 4.61, 4.88],
+          "lvSkill": "s1"
         },
         "heal": {
           "val": 10.81,
@@ -15096,7 +15098,9 @@
           "showCond": true,
           "defaultOff": true,
           "exclusiveSet": "bredSantaGiftFlavor",
-          "setId": "flavor"
+          "setId": "flavor",
+          "lv": [6.39, 6.88, 7.37, 7.86, 8.35, 8.84, 9.34, 9.83, 10.32, 10.81],
+          "lvSkill": "s1"
         },
         "immortal": {
           "val": 2,
@@ -15128,7 +15132,9 @@
           },
           "showCond": true,
           "exclusiveSet": "bredSantaGiftFlavor",
-          "setId": "gift"
+          "setId": "gift",
+          "lv": [5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10],
+          "lvSkill": "s1"
         },
         "lifesteal": {
           "val": 2.12,
@@ -15152,11 +15158,15 @@
             "default": 1,
             "key": "bredSantaCookie"
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10],
+          "lvSkill": "s2"
         },
         "atkB": {
           "val": 60,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [35.45, 38.18, 40.91, 43.64, 46.36, 49.09, 51.82, 54.55, 57.27, 60],
+          "lvSkill": "bs"
         }
       },
       "targeted": {
@@ -15170,7 +15180,9 @@
             "default": 1,
             "key": "bredSantaWind"
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [5, 5.56, 6.11, 6.67, 7.22, 7.78, 8.33, 8.89, 9.44, 10],
+          "lvSkill": "s2"
         }
       },
       "condParty": [],
@@ -15180,7 +15192,9 @@
           "val": 1100,
           "unit": "%",
           "cond": "BS・敵全体・最終攻撃力基準・【ジンジャーブレッドクッキー】の個数ぶん（BS使用でクッキー消去）",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [550, 611.11, 672.22, 733.33, 794.44, 855.56, 916.67, 977.78, 1038.89, 1100],
+          "lvSkill": "bs"
         }
       ]
     },
