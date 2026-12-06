@@ -3908,6 +3908,15 @@
           "lvSkill": "s2"
         },
         {
+          "label": "BS・ダメージ（最終攻撃力基準）",
+          "val": 7,
+          "unit": "%",
+          "cond": "BS・使用時のダメージ",
+          "selfOnly": true,
+          "lv": [4.14, 4.45, 4.77, 5.09, 5.41, 5.73, 6.05, 6.37, 6.68, 7],
+          "lvSkill": "bs"
+        },
+        {
           "label": "使用武器変更",
           "val": 0,
           "unit": "",
@@ -6418,7 +6427,9 @@
         "dmgReduce": {
           "val": 70.4,
           "condLabel": "S2・戦闘開始1回・電撃コード敵限定・5秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [41.6, 44.8, 48, 51.2, 54.4, 57.6, 60.8, 64, 67.2, 70.4],
+          "lvSkill": "s2"
         },
         "atk": {
           "val": 80.36,
@@ -6426,7 +6437,9 @@
           "defaultOff": true,
           "syncGroup": "labelBsSync",
           "excludeSelf": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [47.48, 51.13, 54.78, 58.44, 62.09, 65.74, 69.39, 73.05, 76.7, 80.36],
+          "lvSkill": "s2"
         }
       },
       "self": {
@@ -6434,22 +6447,30 @@
           "val": 30.15,
           "hpBased": true,
           "condLabel": "S1・【妄想】状態・発動者基準最大HPの30.15%・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [17.82, 19.19, 20.56, 21.93, 23.3, 24.67, 26.04, 27.41, 28.78, 30.15],
+          "lvSkill": "s1"
         },
         "burstGauge": {
           "val": 70.4,
           "condLabel": "S2・【妄想】状態・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [41.6, 44.8, 48, 51.2, 54.4, 57.6, 60.8, 64, 67.2, 70.4],
+          "lvSkill": "s2"
         },
         "atk": {
           "val": 93.39,
           "condLabel": "S2・【妄想】状態・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [55.18, 59.43, 63.67, 67.92, 72.16, 76.41, 80.65, 84.9, 89.14, 93.39],
+          "lvSkill": "s2"
         },
         "dmgReduce": {
           "val": 70.4,
           "condLabel": "S2・【妄想】状態・電撃コード敵限定・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [41.6, 44.8, 48, 51.2, 54.4, 57.6, 60.8, 64, 67.2, 70.4],
+          "lvSkill": "s2"
         },
         "selfStun": {
           "val": 1,
@@ -6465,7 +6486,9 @@
           "val": 20.26,
           "condLabel": "BS・10秒間維持",
           "defaultOff": true,
-          "syncGroup": "labelBsSync"
+          "syncGroup": "labelBsSync",
+          "lv": [11.97, 12.89, 13.81, 14.73, 15.66, 16.58, 17.5, 18.42, 19.34, 20.26],
+          "lvSkill": "bs"
         },
         "barrierInvincible": {
           "val": 10,
