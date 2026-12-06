@@ -3842,37 +3842,51 @@
           "val": 25.2,
           "condLabel": "S2・FB中・フルチャージ時",
           "caster": true,
-          "syncGroup": "velvetPouch"
+          "syncGroup": "velvetPouch",
+          "lv": [14.89, 16.03, 17.18, 18.32, 19.47, 20.61, 21.76, 22.9, 24.05, 25.2],
+          "lvSkill": "s2"
         },
         "chargeDmg": {
           "val": 100.8,
           "condLabel": "S2・FB中・フルチャージ時",
-          "syncGroup": "velvetPouch"
+          "syncGroup": "velvetPouch",
+          "lv": [59.56, 64.14, 68.72, 73.31, 77.89, 82.47, 87.05, 91.63, 96.22, 100.8],
+          "lvSkill": "s2"
         },
         "enemyMagazineDown": {
           "val": 5,
-          "condLabel": "S1・B2突入時"
+          "condLabel": "S1・B2突入時",
+          "lv": [2.95, 3.18, 3.41, 3.63, 3.86, 4.09, 4.31, 4.54, 4.77, 5],
+          "lvSkill": "s1"
         }
       },
       "self": {
         "atk": {
           "val": 30.5,
           "condLabel": "S1・FB外・フルチャージ時",
-          "syncGroup": "velvetPouch"
+          "syncGroup": "velvetPouch",
+          "lv": [18.02, 19.41, 20.8, 22.18, 23.57, 24.96, 26.34, 27.73, 29.12, 30.5],
+          "lvSkill": "s1"
         },
         "dmg": {
           "val": 30.5,
           "condLabel": "S1・FB外・フルチャージ時",
-          "syncGroup": "velvetPouch"
+          "syncGroup": "velvetPouch",
+          "lv": [18.02, 19.41, 20.8, 22.18, 23.57, 24.96, 26.34, 27.73, 29.12, 30.5],
+          "lvSkill": "s1"
         },
         "dmgB": {
           "val": 15.03,
           "condLabel": "S2・FB中・通常攻撃50回命中時",
-          "syncGroup": "velvetPouch"
+          "syncGroup": "velvetPouch",
+          "lv": [8.88, 9.56, 10.25, 10.93, 11.61, 12.3, 12.98, 13.66, 14.35, 15.03],
+          "lvSkill": "s2"
         },
         "dmgBS": {
           "val": 34.52,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [20.4, 21.97, 23.54, 25.1, 26.67, 28.24, 29.81, 31.38, 32.95, 34.52],
+          "lvSkill": "bs"
         },
         "pouch": {
           "val": 6000,
@@ -3889,7 +3903,9 @@
           "val": 400.92,
           "unit": "%",
           "cond": "S2・FB中・通常攻撃50回命中時",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [236.9, 255.13, 273.35, 291.57, 309.8, 328.02, 346.25, 364.47, 382.69, 400.92],
+          "lvSkill": "s2"
         },
         {
           "label": "使用武器変更",
