@@ -6570,28 +6570,36 @@
         "hpUpOnly": {
           "val": 10,
           "hpBased": true,
-          "condLabel": "S1・乗車券1枚あたり最大HPのみ+10%・最大2枚・持続",
+          "condLabel": "S1・乗車券1枚あたり最大HPのみUP・最大2枚・持続",
           "stack": {
             "max": 2,
             "default": 1,
             "key": "sorinTicket"
-          }
+          },
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "s1"
         },
         "burstCT": {
           "val": 7.48,
           "condLabel": "S1・FB発動時・早期割引解除",
-          "showCond": true
+          "showCond": true,
+          "lv": [5.34, 5.58, 5.82, 6.05, 6.29, 6.53, 6.77, 7, 7.24, 7.48],
+          "lvSkill": "s1"
         },
         "heal": {
           "val": 32.26,
           "hpBased": true,
-          "condLabel": "BS・CT40秒・発動者基準最大HPの32.26%"
+          "condLabel": "BS・CT40秒・発動者基準最大HP基準",
+          "lv": [19.06, 20.53, 22, 23.46, 24.93, 26.4, 27.86, 29.33, 30.8, 32.26],
+          "lvSkill": "bs"
         },
         "healSorin": {
           "val": 12.27,
           "hpBased": true,
-          "condLabel": "S2・HP15%以下の乗車券所持対象・乗車券1枚減少・発動者基準最大HPの12.27%",
-          "showCond": true
+          "condLabel": "S2・HP15%以下の乗車券所持対象・乗車券1枚減少・発動者基準最大HP基準",
+          "showCond": true,
+          "lv": [7.25, 7.8, 8.36, 8.92, 9.48, 10.03, 10.59, 11.15, 11.71, 12.27],
+          "lvSkill": "s2"
         }
       },
       "self": {},
