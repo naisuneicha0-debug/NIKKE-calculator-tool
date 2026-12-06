@@ -1187,7 +1187,6 @@
     position: absolute;
     width: 220%;
     height: 26px;
-    background: transparent;
     border-top: 1px solid rgba(255,230,0,0.6);
     border-bottom: 1px solid rgba(255,230,0,0.6);
     overflow: hidden;
@@ -1195,19 +1194,11 @@
     opacity: 0;
     z-index: 5;
   }
-  /* 真ん中から右は黄色と黒を反転（--cb-a〜--cb-bが切り替わりの区間。帯の幅に対する割合で、真ん中が50%） */
-  .caution-band { --cb-a: 48%; --cb-b: 53%; --cb-bg: rgba(255,230,0,0.96); }
-  .caution-band-layer { position: absolute; inset: 0; overflow: hidden; }
-  .caution-band-layer.cb-base {
-    -webkit-mask-image: linear-gradient(90deg, #000 var(--cb-a), transparent var(--cb-b));
-            mask-image: linear-gradient(90deg, #000 var(--cb-a), transparent var(--cb-b));
+  /* 真ん中（カードの真ん中）から右は、背景が黒くなって透けなくなる。切り替わりの区間は短い（--cb-a〜--cb-b・帯の幅に対する割合で、真ん中が50%） */
+  .caution-band {
+    --cb-a: 48%; --cb-b: 53%;
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) var(--cb-a), #000 var(--cb-b), #000 100%);
   }
-  .caution-band-layer.cb-inv {
-    background: var(--cb-bg);
-    -webkit-mask-image: linear-gradient(90deg, transparent var(--cb-a), #000 var(--cb-b));
-            mask-image: linear-gradient(90deg, transparent var(--cb-a), #000 var(--cb-b));
-  }
-  .caution-band-layer.cb-inv .caution-band-ticker-item { color: #000; text-shadow: none; }
   /* 内訳と同じticker構造 */
   .caution-band-ticker {
     display: inline-flex; align-items: center;
@@ -4212,16 +4203,11 @@ function initCautionBands(belt) {
       ? 'cautionScroll 60s linear infinite'
       : 'cautionScrollReverse 60s linear infinite';
     // 内訳CAUTIONと同じ ticker + fade 構造
-    // 帯の真ん中（＝カードの真ん中）から右は、黄色と黒が反転する（黄色の地に黒い文字）。切り替わりの区間は短い。
-    // 左側（黄色い文字・透明な地）と右側（黒い文字・黄色い地）の2枚を重ねて、マスクで切り替える。2枚の文字は同じ動きで流す
-    const tickerHtml = `
-        <div class="caution-band-ticker" style="animation:${scrollAnim}">
-          <span class="caution-band-ticker-item">${txt}</span>
-          <span class="caution-band-ticker-item">${txt}</span>
-        </div>`;
     band.innerHTML = `
-      <div class="caution-band-layer cb-base">${tickerHtml}</div>
-      <div class="caution-band-layer cb-inv">${tickerHtml}</div>
+      <div class="caution-band-ticker" style="animation:${scrollAnim}">
+        <span class="caution-band-ticker-item">${txt}</span>
+        <span class="caution-band-ticker-item">${txt}</span>
+      </div>
       <div class="caution-band-fade"></div>`;
     belt.appendChild(band);
   }
