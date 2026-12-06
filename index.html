@@ -1736,7 +1736,6 @@
     filter: grayscale(0.6);
   }
   .buff-source-row.row-off .buff-source-val {
-    text-decoration: line-through;
     text-shadow: none;
   }
 
@@ -4758,7 +4757,7 @@ function buildCharCard(char, filledTeam) {
 
     const catClass = catName === 'ATTACK' ? 'cat-attack' : catName === 'CONTROL' ? 'cat-control' : catName === 'ENEMY' ? 'cat-enemy' : 'cat-survival';
     const catToggleId = `${char.id}-${catName}`;
-    bodyHtml += `<div class="buff-category-sep ${catClass}" id="sep-${catToggleId}">
+    bodyHtml += `<div class="buff-category-sep ${catClass}" id="sep-${catToggleId}" onclick="toggleCategoryEntries('${catToggleId}')">
       <div class="cat-dot-wrap">
         <div class="cat-dot"></div>
         <div class="cat-ripple"></div>
@@ -7689,6 +7688,19 @@ function toggleBuffEntry(entryId, catId) {
     const onoff = sep.querySelector('.cat-onoff');
     if(onoff) onoff.textContent = anyOpen ? 'ON' : 'OFF';
   }
+}
+
+// カテゴリのボタン（ATTACK/CONTROL/SURVIVAL/ENEMY）：そのカテゴリの内訳を、まとめて開閉する
+// 1つでも開いていれば全部閉じる／全部閉じていれば全部開く
+function toggleCategoryEntries(catId) {
+  const srcs = Array.from(document.querySelectorAll(`[data-cat="${catId}"] .buff-sources`));
+  if(!srcs.length) return;
+  const anyOpen = srcs.some(el => el.style.display !== 'none');
+  srcs.forEach(el => {
+    const isOpen = el.style.display !== 'none';
+    if(isOpen === !anyOpen) return;
+    toggleBuffEntry(el.id.replace(/^src-/, ''), catId);
+  });
 }
 
 // ============================================================
