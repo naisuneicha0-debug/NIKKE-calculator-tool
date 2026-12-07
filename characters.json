@@ -3911,7 +3911,9 @@
         "chargeDmgBestie": {
           "val": 58.5,
           "condLabel": "S1・【ミサイルガイド】中・3発間",
-          "showCond": true
+          "showCond": true,
+          "lv": [34.56, 37.22, 39.88, 42.54, 45.2, 47.86, 50.52, 53.18, 55.84, 58.5],
+          "lvSkill": "s1"
         },
         "atkBestie": {
           "val": 20,
@@ -3919,7 +3921,9 @@
           "syncGroup": "emmaBS",
           "defaultOff": true,
           "cautionCondition": "hasEmma",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.82, 12.73, 13.64, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "s2"
         },
         "explodeDmgBestie": {
           "val": 20,
@@ -3927,31 +3931,41 @@
           "showCond": true,
           "syncGroup": "unfaBS",
           "defaultOff": true,
-          "cautionCondition": "hasUnfa"
+          "cautionCondition": "hasUnfa",
+          "lv": [11.82, 12.73, 13.64, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "s2"
         },
         "explodeRange": {
           "val": 100,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [59.09, 63.63, 68.18, 72.72, 77.27, 81.81, 86.36, 90.91, 95.45, 100],
+          "lvSkill": "bs"
         },
         "trueDmgBestie": {
           "val": 60,
-          "condLabel": "BS・最終攻撃力基準・10秒間維持"
+          "condLabel": "BS・最終攻撃力基準・10秒間維持",
+          "lv": [35.45, 38.18, 40.91, 43.63, 46.36, 49.09, 51.81, 54.54, 57.27, 60],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
       "condParty": [],
       "other": [
         {
-          "label": "S2・フルチャージ攻撃命中時追加ダメージ",
-          "val": "最終攻撃力266.6%の防御力無視ダメージ",
-          "unit": "",
-          "cond": "対象に"
+          "label": "S2・フルチャージ攻撃命中時追加ダメージ（防御力無視・最終攻撃力基準）",
+          "val": 266.6,
+          "unit": "%",
+          "cond": "対象に",
+          "lv": [157.53, 169.65, 181.76, 193.88, 206, 218.12, 230.24, 242.36, 254.48, 266.6],
+          "lvSkill": "s2"
         },
         {
-          "label": "BSダメージ",
-          "val": "最終攻撃力492.3%の防御力無視バーストスキルダメージ",
-          "unit": "",
-          "cond": "敵全体（パーツ含む）"
+          "label": "BSダメージ（防御力無視バーストスキルダメージ・最終攻撃力基準）",
+          "val": 492.3,
+          "unit": "%",
+          "cond": "敵全体（パーツ含む）",
+          "lv": [290.9, 313.28, 335.66, 358.04, 380.41, 402.79, 425.17, 447.55, 469.92, 492.3],
+          "lvSkill": "bs"
         }
       ]
     },
