@@ -5035,7 +5035,9 @@
       "self": {
         "atk": {
           "val": 70.01,
-          "condLabel": "S1・FB発動時・10秒間維持"
+          "condLabel": "S1・FB発動時・10秒間維持",
+          "lv": [41.37, 44.55, 47.73, 50.91, 54.1, 57.28, 60.46, 63.64, 66.83, 70.01],
+          "lvSkill": "s1"
         },
         "chargeSpdDown": {
           "val": 20,
@@ -5045,25 +5047,33 @@
         },
         "dmg": {
           "val": 60.19,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [35.56, 38.3, 41.04, 43.77, 46.51, 49.24, 51.98, 54.72, 57.45, 60.19],
+          "lvSkill": "bs"
         },
         "dmgB": {
           "val": 60.01,
           "condLabel": "S2・【オススメ】状態・5秒間維持",
           "breddyRecomOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [35.46, 38.19, 40.92, 43.65, 46.37, 49.1, 51.83, 54.56, 57.29, 60.01],
+          "lvSkill": "s2"
         },
         "atkB": {
           "val": 70.09,
           "condLabel": "BS・【オススメ】状態・10秒間維持",
           "breddyRecomOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [41.41, 44.6, 47.79, 50.97, 54.16, 57.34, 60.53, 63.72, 66.9, 70.09],
+          "lvSkill": "bs"
         },
         "aftertasteUp": {
           "val": 349.8,
           "condLabel": "BS・【やみつき】状態・10秒間維持",
           "breddyHabitOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [206.7, 222.6, 238.5, 254.4, 270.3, 286.2, 302.1, 318, 333.9, 349.8],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
@@ -5074,7 +5084,9 @@
           "unit": "%",
           "cond": "【やみつき】状態・フルチャージ3回命中時・最終攻撃力基準・1秒間隔・5秒間維持",
           "selfOnly": true,
-          "breddyHabitOnly": true
+          "breddyHabitOnly": true,
+          "lv": [88.66, 95.48, 102.3, 109.12, 115.94, 122.76, 129.58, 136.4, 143.22, 150.04],
+          "lvSkill": "s2"
         },
         {
           "label": "S2・分配ダメ（敵全体）",
@@ -5082,7 +5094,9 @@
           "unit": "%",
           "cond": "【オススメ】状態・フルチャージ命中時・最終攻撃力基準",
           "selfOnly": true,
-          "breddyRecomOnly": true
+          "breddyRecomOnly": true,
+          "lv": [156.63, 168.68, 180.73, 192.78, 204.82, 216.87, 228.92, 240.97, 253.02, 265.07],
+          "lvSkill": "s2"
         }
       ],
       "condParty": [],
@@ -5091,7 +5105,9 @@
           "val": 10.2,
           "condLabel": "S2・【やみつき】状態・5秒間維持",
           "breddyHabitOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [6.02, 6.49, 6.95, 7.41, 7.88, 8.34, 8.81, 9.27, 9.73, 10.2],
+          "lvSkill": "s2"
         }
       }
     },
