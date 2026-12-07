@@ -3357,7 +3357,9 @@ const toKatakana = str => str.replace(/[\u3041-\u3096]/g, ch => String.fromCharC
 const normSearch = str => toKatakana(str.normalize('NFKC').toLowerCase()).replace(/[\s:：・]+/g, '');
 const fmt = v => {
   if(typeof v !== 'number') return v;
-  return v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
+  // 足す順番で出る浮動小数点の誤差（24.999999…）で「25%」と「25.00%」に表示が分かれないよう、小数第2位で丸めてから整数かを判定する
+  const r = Math.round(v * 100) / 100;
+  return r % 1 === 0 ? r.toFixed(0) : r.toFixed(2);
 };
 // 符号つき表示：マイナス値は「-20%」、プラス値は「+20%」（マイナス値に「+」を付けて「+-20%」にならないようにする）
 const fmtSigned = (v, unit = '%') => unit === '%固定' ? fmt(v) + '%' : (typeof v === 'number' && v < 0 ? '-' + fmt(Math.abs(v)) : '+' + fmt(v)) + unit;
@@ -3720,6 +3722,48 @@ function slotDragTargetAt(x, y) {
   }
   return -1;
 }
+// 入れ替えて描き直すと、バフカードの画面上の状態（カードの開閉・内訳の開閉・OFFにした内訳・スライダーの値）が初期状態に戻ってしまうため、
+// 入れ替える前に記録して、描き直した後に戻す（IDは、受け取るニケ・効果・番号から決まるので、並びが変わっても同じ内訳を指せる）
+function captureBuffUiState() {
+  const st = { bodies: {}, arrows: {}, srcs: {}, sliders: [], rows: [] };
+  document.querySelectorAll('[id^="body-card-"]').forEach(e => { st.bodies[e.id] = e.style.display; });
+  document.querySelectorAll('[id^="arrow-card-"]').forEach(e => { st.arrows[e.id] = e.style.transform; });
+  document.querySelectorAll('#buffCards .buff-sources').forEach(e => { if(e.id) st.srcs[e.id] = e.style.display; });
+  document.querySelectorAll('#buffCards .stack-slider').forEach(e => { if(e.id) st.sliders.push({ id: e.id, value: e.value }); });
+  document.querySelectorAll('#buffCards .buff-source-row').forEach(e => { if(e.id) st.rows.push({ id: e.id, active: e.dataset.active }); });
+  return st;
+}
+function restoreBuffUiState(st) {
+  Object.entries(st.bodies).forEach(([id, d]) => { const e = document.getElementById(id); if(e) e.style.display = d; });
+  Object.entries(st.arrows).forEach(([id, t]) => { const e = document.getElementById(id); if(e) e.style.transform = t; });
+  // 内訳の開閉：開いていたものは、スライダーの幅の再計算も含めて、元の開閉関数で開き直す
+  Object.entries(st.srcs).forEach(([id, d]) => {
+    const e = document.getElementById(id); if(!e) return;
+    const isOpenNow = e.style.display !== 'none', wasOpen = d !== 'none';
+    if(isOpenNow === wasOpen) return;
+    const entry = e.closest('[data-cat]');
+    if(entry) toggleBuffEntry(id.replace(/^src-/, ''), entry.dataset.cat);
+    else e.style.display = d;
+  });
+  st.sliders.forEach(sl => {
+    const e = document.getElementById(sl.id);
+    if(!e || e.value === sl.value) return;
+    e.value = sl.value;
+    if(e.dataset.silence === '1') onSilenceStackSlider(e); else onStackSlider(e);
+  });
+  // OFFにした内訳を戻す（ほかの内訳と連動して変わることがあるため、全部そろうまで数回くり返す）
+  for(let pass = 0; pass < 3; pass++) {
+    let changed = false;
+    st.rows.forEach(r => {
+      const e = document.getElementById(r.id);
+      if(!e || e.dataset.active === r.active) return;
+      toggleSourceRow(r.id, { stopPropagation() {} });
+      if(e.dataset.active !== r.active) return;
+      changed = true;
+    });
+    if(!changed) break;
+  }
+}
 function slotDragEnd(commit) {
   const d = slotDrag; if(!d) return;
   slotDrag = null;
@@ -3732,8 +3776,10 @@ function slotDragEnd(commit) {
   const to = commit ? d.over : -1;
   if(to >= 0 && to !== d.from) {
     const a = TEAM[d.from], b = TEAM[to];
+    const uiState = captureBuffUiState();
     TEAM[d.from] = b; TEAM[to] = a;
     renderSlots();
+    restoreBuffUiState(uiState);
     // 入れ替えたニケの番号表示（ニケ選択画面でロック中のカードのSLOT番号）を、新しい並びに更新
     TEAM.forEach((c, i) => { if(!c) return; const it = document.querySelector(`#charList .char-item[data-char-id="${c.id}"] .sortie-slot`); if(it) it.textContent = sortieSlotLabel(ACTIVE_PARTY, i); });
     const sl = slotDragSlots();
