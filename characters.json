@@ -3666,13 +3666,17 @@
         "chargeDmg": {
           "val": 41.81,
           "condLabel": "S2・自分生存時・【フォーメーションAS】・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [24.71, 26.61, 28.51, 30.41, 32.31, 34.21, 36.11, 38.01, 39.91, 41.81],
+          "lvSkill": "s2"
         },
         "critRate": {
           "val": 8.16,
           "condLabel": "S2・自分生存時・【フォーメーションAS】・同じ部隊限定・持続",
           "squadOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [4.82, 5.19, 5.56, 5.93, 6.31, 6.68, 7.05, 7.42, 7.79, 8.16],
+          "lvSkill": "s2"
         }
       },
       "self": {
@@ -3687,12 +3691,16 @@
           "condLabel": "S1・【カモフラージュ】中・持続",
           "caster": true,
           "syncGroup": "unfaCamo",
-          "showCond": true
+          "showCond": true,
+          "lv": [24.96, 26.88, 28.8, 30.72, 32.64, 34.56, 36.48, 38.4, 40.32, 42.24],
+          "lvSkill": "s1"
         },
         "atk": {
           "val": 42.24,
           "condLabel": "S2・自分生存時・【フォーメーションAS】・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [24.96, 26.88, 28.8, 30.72, 32.64, 34.56, 36.48, 38.4, 40.32, 42.24],
+          "lvSkill": "s2"
         }
       },
       "targeted": {},
@@ -3704,7 +3712,9 @@
           "condLabel": "S2・自分生存時・【フォーメーションLT】適用中・エマ在籍時・持続",
           "unit": "%",
           "caster": false,
-          "defaultOff": true
+          "defaultOff": true,
+          "lv": [3.02, 3.25, 3.48, 3.71, 3.94, 4.18, 4.41, 4.64, 4.87, 5.11],
+          "lvSkill": "s2"
         },
         {
           "key": "trueDmg",
@@ -3713,7 +3723,9 @@
           "condLabel": "S2・自分生存時・【フォーメーションLT】適用中・エマ在籍時・持続",
           "unit": "%",
           "caster": false,
-          "defaultOff": true
+          "defaultOff": true,
+          "lv": [18.3, 19.71, 21.12, 22.52, 23.93, 25.34, 26.75, 28.16, 29.56, 30.97],
+          "lvSkill": "s2"
         },
         {
           "key": "apShell",
@@ -3732,7 +3744,9 @@
           "condLabel": "BS・【徹甲炸裂弾】状態・10秒間維持",
           "unit": "%",
           "defaultOff": false,
-          "syncGroup": "unfaBS"
+          "syncGroup": "unfaBS",
+          "lv": [16.47, 17.74, 19, 20.27, 21.54, 22.8, 24.07, 25.34, 26.61, 27.87],
+          "lvSkill": "bs"
         }
       ],
       "other": [
@@ -3743,10 +3757,12 @@
           "cond": "【カモフラージュ】状態中"
         },
         {
-          "label": "アクティブスキル：防御力無視ダメージ",
-          "val": "最終攻撃力105.6%・フルチャージ300%",
-          "unit": "",
-          "cond": "単体攻撃"
+          "label": "アクティブスキル：防御力無視ダメージ（最終攻撃力基準）",
+          "val": 105.6,
+          "unit": "%",
+          "cond": "単体攻撃・フルチャージ時は300%",
+          "lv": [62.4, 67.2, 72, 76.8, 81.6, 86.4, 91.19, 95.99, 100.8, 105.6],
+          "lvSkill": "bs"
         }
       ]
     },
