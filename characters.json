@@ -7234,27 +7234,37 @@
       "party": {
         "enemyDmgTaken": {
           "val": 12,
-          "condLabel": "S1・FB発動時・敵全体・15秒間維持"
+          "condLabel": "S1・FB発動時・敵全体・15秒間維持",
+          "lv": [7.09, 7.64, 8.18, 8.73, 9.27, 9.82, 10.37, 10.91, 11.46, 12],
+          "lvSkill": "s1"
         },
         "enemyDmgTakenB": {
           "val": 8,
           "condLabel": "S1・BS使用時・照準線最近の攻撃範囲内の敵1機・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [4.74, 5.1, 5.47, 5.83, 6.2, 6.56, 6.93, 7.29, 7.66, 8],
+          "lvSkill": "s1"
         },
         "distDmg": {
           "val": 20,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [11.82, 12.73, 13.64, 14.55, 15.46, 16.37, 17.28, 18.19, 19.1, 20],
+          "lvSkill": "bs"
         },
         "atk": {
           "val": 15,
           "caster": true,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [8.86, 9.54, 10.22, 10.9, 11.59, 12.27, 12.95, 13.63, 14.31, 15],
+          "lvSkill": "bs"
         }
       },
       "self": {
         "atk": {
           "val": 15.04,
-          "condLabel": "S1・BS使用時・10秒間維持"
+          "condLabel": "S1・BS使用時・10秒間維持",
+          "lv": [8.88, 9.57, 10.25, 10.93, 11.62, 12.3, 12.98, 13.67, 14.35, 15.04],
+          "lvSkill": "s1"
         },
         "barrier": {
           "val": 12.25,
@@ -7263,7 +7273,9 @@
           "condLabel": "S2・戦闘開始時・自分以外に防御型がいない場合・10秒間維持",
           "exclusiveSet": "deltaStance",
           "setId": "guard",
-          "showCond": true
+          "showCond": true,
+          "lv": [7.24, 7.8, 8.35, 8.91, 9.47, 10.02, 10.58, 11.14, 11.7, 12.25],
+          "lvSkill": "s2"
         },
         "taunt": {
           "val": 1,
@@ -7277,7 +7289,9 @@
           "condLabel": "S2・戦闘開始時・自分以外に防御型がいる場合・【忍法注射器】・持続",
           "exclusiveSet": "deltaStance",
           "setId": "medic",
-          "showCond": true
+          "showCond": true,
+          "lv": [6.17, 6.73, 7.29, 7.85, 8.42, 8.98, 9.54, 10.1, 10.66, 11.22],
+          "lvSkill": "s2"
         },
         "barrierB": {
           "val": 12.25,
@@ -7286,29 +7300,37 @@
           "condLabel": "S2・通常攻撃200回攻撃時・自分が【ヘイト】状態の場合・10秒間維持",
           "exclusiveSet": "deltaStance",
           "setId": "guard",
-          "showCond": true
+          "showCond": true,
+          "lv": [7.24, 7.8, 8.35, 8.91, 9.47, 10.02, 10.58, 11.14, 11.7, 12.25],
+          "lvSkill": "s2"
         },
         "nextBarrierHp": {
           "val": 20.13,
-          "condLabel": "BS・自分が【ヘイト】状態の場合・次のバリアのHPを20.13%UP・10秒間維持",
+          "condLabel": "BS・自分が【ヘイト】状態の場合・次のバリアのHPをUP・10秒間維持",
           "exclusiveSet": "deltaStance",
           "setId": "guard",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.9, 12.81, 13.73, 14.64, 15.56, 16.47, 17.39, 18.3, 19.22, 20.13],
+          "lvSkill": "bs"
         },
         "medkit": {
           "val": 165.28,
           "caster": true,
-          "condLabel": "S2・【忍法注射器】状態時・受けた回復を蓄積し持続後に味方全体へ還元・最大累積量最終攻撃力165.28%・4秒間維持",
+          "condLabel": "S2・【忍法注射器】状態時・受けた回復を蓄積し持続後に味方全体へ還元・最大累積量は最終攻撃力基準・4秒間維持",
           "exclusiveSet": "deltaStance",
           "setId": "medic",
-          "showCond": true
+          "showCond": true,
+          "lv": [90.9, 99.17, 107.43, 115.69, 123.96, 132.22, 140.49, 148.75, 157.02, 165.28],
+          "lvSkill": "s2"
         },
         "medkitMaxUp": {
           "val": 20.13,
-          "condLabel": "BS・【忍法注射器】状態の場合・救急キット最大蓄積量を20.13%UP・10秒間維持",
+          "condLabel": "BS・【忍法注射器】状態の場合・救急キット最大蓄積量をUP・10秒間維持",
           "exclusiveSet": "deltaStance",
           "setId": "medic",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.9, 12.81, 13.73, 14.64, 15.56, 16.47, 17.39, 18.3, 19.22, 20.13],
+          "lvSkill": "bs"
         },
         "singleTargetExclude": {
           "val": 1,
@@ -7320,7 +7342,17 @@
       },
       "targeted": {},
       "condParty": [],
-      "other": []
+      "other": [
+        {
+          "label": "BS・分配ダメージ（敵全体）",
+          "val": 170,
+          "unit": "%",
+          "cond": "敵全体・最終攻撃力基準の分配ダメージ",
+          "selfOnly": true,
+          "lv": [102.6, 110.49, 118.38, 126.27, 134.16, 142.06, 149.95, 157.84, 165.73, 170],
+          "lvSkill": "bs"
+        }
+      ]
     },
     "cond": {
       "condSelf": [
