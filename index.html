@@ -3752,7 +3752,8 @@ function slotDragBegin() {
   g.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
   g.classList.remove('drag-hold');
   g.classList.add('slot-drag-ghost');
-  g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+  // 元のスロットの背景画像（インラインのstyle）を消さないよう、cssTextで上書きせず、位置と大きさだけを個別に指定する
+  g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
   document.body.appendChild(g);
   d.ghost = g;
   src.classList.remove('drag-hold');
