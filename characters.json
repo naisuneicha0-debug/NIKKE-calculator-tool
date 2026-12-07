@@ -13084,13 +13084,17 @@
           "val": 10.13,
           "condLabel": "S2・BS使用時・10秒間維持",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [4.43, 5.06, 5.7, 6.33, 6.96, 7.6, 8.23, 8.87, 9.5, 10.13],
+          "lvSkill": "s2"
         },
         "heal": {
           "val": 34.35,
           "condLabel": "BS・CT40秒",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [14.96, 17.12, 19.27, 21.43, 23.58, 25.74, 27.89, 30.04, 32.2, 34.35],
+          "lvSkill": "bs"
         },
         "cleanse": {
           "val": 1,
@@ -13106,7 +13110,9 @@
           "condLabel": "S1・フルチャージ攻撃3回命中時・最終攻撃力最高の味方2機",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.26, 1.44, 1.62, 1.79, 1.97, 2.15, 2.33, 2.5, 2.68, 2.86],
+          "lvSkill": "s1"
         }
       },
       "condParty": [],
