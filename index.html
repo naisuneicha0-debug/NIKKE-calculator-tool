@@ -293,7 +293,16 @@
     cursor: pointer; text-align: center; transition: all 0.15s;
     position: relative; overflow: hidden;
   }
+  .slot { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .slot:hover { border-color: var(--accent); background: rgba(0,212,255,0.05); }
+  /* 長押しドラッグ：掴む前の押している間（少し縮む）／掴んだ元の枠（薄く点線）／移動先の候補（光る）／指に付いてくるカード */
+  .slot.drag-hold { transform: scale(0.95); }
+  .slot.drag-src { opacity: 0.28; filter: grayscale(0.6); border-style: dashed; }
+  .slot.drag-over { border-color: #fff; box-shadow: 0 0 0 2px var(--accent), 0 0 16px var(--accent); }
+  .slot-drag-ghost { position: fixed; z-index: 400; margin: 0; pointer-events: none; transition: none !important; cursor: grabbing;
+    transform: scale(1.08) rotate(2deg); box-shadow: 0 12px 26px rgba(0,0,0,0.65), 0 0 18px var(--accent); opacity: 0.95; }
+  .slot.drop-flash { animation: slotDropFlash 0.55s ease-out; }
+  @keyframes slotDropFlash { 0% { box-shadow: 0 0 0 3px #fff, 0 0 22px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
   .slot.filled { border-color: var(--accent); }
   .slot.filled.has-bg {
     background-size: cover;
@@ -3673,7 +3682,7 @@ function renderSlotsRaw() {
   cont.innerHTML = '';
   TEAM.forEach((char, i) => {
     const slot = buildSlotEl(char, i, 'sl-');
-    slot.onclick = () => char ? removeChar(i) : openPicker(i);
+    slot.onclick = () => { if(Date.now() < slotDragClickBlockUntil) return; char ? removeChar(i) : openPicker(i); };
     cont.appendChild(slot);
   });
   // フロー表（char.flow）を持つニケのスロットの下に、FLOWボタンを2行目として並べる
@@ -3691,6 +3700,105 @@ function renderSlotsRaw() {
 
   renderBuffCards();
   saveTeam();
+}
+
+// ============================================================
+// UI EVENT: スロットの長押しドラッグ（カードを指に合わせて動かして、別のスロットへ移動）
+// ============================================================
+// スマホ：約0.4秒の長押しで掴む（その間に指が動いたらスクロールとして扱い、掴まない）／PCのマウス：押したまま少し動かすと掴む
+// 離した位置のスロットと入れ替える（空のスロットなら移動）。枠の外で離したら元に戻る。今の開いている部隊の中だけ。
+const SLOT_DRAG_HOLD_MS = 400;
+const SLOT_DRAG_SLOP = 10;
+let slotDragClickBlockUntil = 0; // この時刻まではタップ扱いにしない（ドラッグ直後に離した指が、タップとして反応するのを防ぐ）
+let slotDrag = null;
+function slotDragSlots() { return Array.from(document.querySelectorAll('#teamSlots .slot')); }
+function slotDragTargetAt(x, y) {
+  const slots = slotDragSlots();
+  for(let i = 0; i < slots.length; i++) {
+    const r = slots[i].getBoundingClientRect();
+    if(x >= r.left - 3 && x <= r.right + 3 && y >= r.top - 3 && y <= r.bottom + 3) return i;
+  }
+  return -1;
+}
+function slotDragEnd(commit) {
+  const d = slotDrag; if(!d) return;
+  slotDrag = null;
+  clearTimeout(d.timer);
+  document.removeEventListener('touchmove', slotDragBlockScroll);
+  if(d.ghost) d.ghost.remove();
+  slotDragSlots().forEach(sl => sl.classList.remove('drag-hold', 'drag-src', 'drag-over'));
+  if(!d.active) return;
+  slotDragClickBlockUntil = Date.now() + 400;
+  const to = commit ? d.over : -1;
+  if(to >= 0 && to !== d.from) {
+    const a = TEAM[d.from], b = TEAM[to];
+    TEAM[d.from] = b; TEAM[to] = a;
+    renderSlots();
+    // 入れ替えたニケの番号表示（ニケ選択画面でロック中のカードのSLOT番号）を、新しい並びに更新
+    TEAM.forEach((c, i) => { if(!c) return; const it = document.querySelector(`#charList .char-item[data-char-id="${c.id}"] .sortie-slot`); if(it) it.textContent = sortieSlotLabel(ACTIVE_PARTY, i); });
+    const sl = slotDragSlots();
+    [d.from, to].forEach(i => { if(sl[i]) sl[i].classList.add('drop-flash'); });
+  }
+}
+function slotDragBlockScroll(e) { if(slotDrag && slotDrag.active && e.cancelable) e.preventDefault(); } // 掴んでいる間は、画面のスクロールを止める
+function slotDragBegin() {
+  const d = slotDrag; if(!d || d.active) return;
+  const slots = slotDragSlots();
+  const src = slots[d.from]; if(!src) { slotDragEnd(false); return; }
+  d.active = true;
+  const r = src.getBoundingClientRect();
+  d.offX = d.x - r.left; d.offY = d.y - r.top;
+  const g = src.cloneNode(true);
+  g.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  g.classList.remove('drag-hold');
+  g.classList.add('slot-drag-ghost');
+  g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+  document.body.appendChild(g);
+  d.ghost = g;
+  src.classList.remove('drag-hold');
+  src.classList.add('drag-src');
+  document.addEventListener('touchmove', slotDragBlockScroll, { passive: false });
+  if(navigator.vibrate) { try { navigator.vibrate(15); } catch(e) {} }
+  slotDragMove(d.x, d.y);
+}
+function slotDragMove(x, y) {
+  const d = slotDrag; if(!d || !d.active) return;
+  d.ghost.style.left = (x - d.offX) + 'px';
+  d.ghost.style.top = (y - d.offY) + 'px';
+  const over = slotDragTargetAt(x, y);
+  d.over = over;
+  slotDragSlots().forEach((sl, i) => sl.classList.toggle('drag-over', i === over && i !== d.from));
+}
+function initSlotDrag() {
+  const cont = el('teamSlots');
+  if(!cont || cont._slotDragInit) return;
+  cont._slotDragInit = true;
+  cont.addEventListener('contextmenu', e => { if(slotDrag) e.preventDefault(); });
+  cont.addEventListener('pointerdown', e => {
+    if(slotDrag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const slot = e.target.closest && e.target.closest('.slot.filled');
+    if(!slot) return;
+    const from = slotDragSlots().indexOf(slot);
+    if(from < 0) return;
+    slotDrag = { from, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, pid: e.pointerId, mouse: e.pointerType === 'mouse', active: false, over: -1, timer: 0, ghost: null };
+    if(!slotDrag.mouse) {
+      slot.classList.add('drag-hold');
+      slotDrag.timer = setTimeout(slotDragBegin, SLOT_DRAG_HOLD_MS);
+    }
+  });
+  document.addEventListener('pointermove', e => {
+    const d = slotDrag; if(!d || e.pointerId !== d.pid) return;
+    d.x = e.clientX; d.y = e.clientY;
+    if(!d.active) {
+      const moved = Math.hypot(d.x - d.sx, d.y - d.sy);
+      if(d.mouse) { if(moved > 6) slotDragBegin(); }
+      else if(moved > SLOT_DRAG_SLOP) slotDragEnd(false); // 掴む前に動いた＝スクロールなど。掴まない
+      return;
+    }
+    slotDragMove(d.x, d.y);
+  });
+  document.addEventListener('pointerup', e => { if(slotDrag && e.pointerId === slotDrag.pid) slotDragEnd(true); });
+  document.addEventListener('pointercancel', e => { if(slotDrag && e.pointerId === slotDrag.pid) slotDragEnd(false); });
 }
 
 function removeChar(idx) {
@@ -8648,6 +8756,7 @@ function initModeVideos(mode) {
   loadTeam();
   renderModeUI();
   renderSlots();
+  initSlotDrag();
   hideAssetLoadingOverlay();
   initModeVideos('solo');
   initModeVideos('union');
