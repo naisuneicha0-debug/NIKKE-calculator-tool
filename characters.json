@@ -1142,19 +1142,27 @@
         "atk": {
           "val": 15.2,
           "condLabel": "S1・フルチャージ適正射程命中時・5秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [8.98, 9.67, 10.36, 11.05, 11.75, 12.44, 13.13, 13.82, 14.51, 15.2],
+          "lvSkill": "s1"
         },
         "pierceDmg": {
           "val": 18.36,
-          "condLabel": "S2・フルチャージ適正射程命中時・5秒間維持"
+          "condLabel": "S2・フルチャージ適正射程命中時・5秒間維持",
+          "lv": [9.15, 10.17, 11.2, 12.22, 13.24, 14.27, 15.29, 16.32, 17.34, 18.36],
+          "lvSkill": "s2"
         },
         "dmg": {
           "val": 55.04,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [29.85, 32.65, 35.45, 38.25, 41.05, 43.85, 46.64, 49.44, 52.24, 55.04],
+          "lvSkill": "bs"
         },
         "pierceDmgB": {
           "val": 10.13,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [5.14, 5.7, 6.25, 6.81, 7.36, 7.92, 8.47, 9.02, 9.58, 10.13],
+          "lvSkill": "bs"
         }
       },
       "self": {
@@ -1173,7 +1181,9 @@
           "defaultOff": true,
           "fullStackOnly": true,
           "fullStackRef": "rangeUp",
-          "showCond": true
+          "showCond": true,
+          "lv": [9.36, 10.09, 10.83, 11.57, 12.31, 13.05, 13.78, 14.52, 15.26, 16],
+          "lvSkill": "s2"
         },
         "rangeUp": {
           "val": 4.44,
