@@ -301,6 +301,7 @@
   .slot.drag-over { border-color: #fff; box-shadow: 0 0 0 2px var(--accent), 0 0 16px var(--accent); }
   .slot-drag-ghost { position: fixed; z-index: 400; margin: 0; pointer-events: none; transition: none !important; cursor: grabbing;
     transform: scale(1.08); box-shadow: 0 12px 26px rgba(0,0,0,0.65), 0 0 18px var(--accent); opacity: 0.95; }
+  .party-tab.drag-over { border-color: #fff !important; box-shadow: 0 0 0 2px var(--accent), 0 0 16px var(--accent); }
   .slot.drop-flash { animation: slotDropFlash 0.55s ease-out; }
   @keyframes slotDropFlash { 0% { box-shadow: 0 0 0 3px #fff, 0 0 22px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
   .slot.filled { border-color: var(--accent); }
@@ -3711,6 +3712,7 @@ function renderSlotsRaw() {
 // 離した位置のスロットと入れ替える（空のスロットなら移動）。枠の外で離したら元に戻る。今の開いている部隊の中だけ。
 const SLOT_DRAG_HOLD_MS = 300;
 const SLOT_DRAG_SLOP = 10;
+const SLOT_DRAG_TAB_DWELL_MS = 500; // 別の部隊のタブの上に、このミリ秒とどまると、その部隊に切り替わる
 let slotDragClickBlockUntil = 0; // この時刻まではタップ扱いにしない（ドラッグ直後に離した指が、タップとして反応するのを防ぐ）
 let slotDrag = null;
 function slotDragSlots() { return Array.from(document.querySelectorAll('#teamSlots .slot')); }
@@ -3768,23 +3770,43 @@ function slotDragEnd(commit) {
   const d = slotDrag; if(!d) return;
   slotDrag = null;
   clearTimeout(d.timer);
+  clearTimeout(d.tabTimer);
   document.removeEventListener('touchmove', slotDragBlockScroll);
+  if(d.srcEl) d.srcEl.removeEventListener('touchmove', slotDragBlockScroll);
+  try { el('teamSlots').releasePointerCapture(d.pid); } catch(e) {}
   if(d.ghost) d.ghost.remove();
   slotDragSlots().forEach(sl => sl.classList.remove('drag-hold', 'drag-src', 'drag-over'));
+  document.querySelectorAll('#partyTabs .party-tab.drag-over').forEach(t => t.classList.remove('drag-over'));
   if(!d.active) return;
   slotDragClickBlockUntil = Date.now() + 400;
-  const to = commit ? d.over : -1;
-  if(to >= 0 && to !== d.from) {
-    const a = TEAM[d.from], b = TEAM[to];
-    const uiState = captureBuffUiState();
-    TEAM[d.from] = b; TEAM[to] = a;
-    renderSlots();
-    restoreBuffUiState(uiState);
-    // 入れ替えたニケの番号表示（ニケ選択画面でロック中のカードのSLOT番号）を、新しい並びに更新
-    TEAM.forEach((c, i) => { if(!c) return; const it = document.querySelector(`#charList .char-item[data-char-id="${c.id}"] .sortie-slot`); if(it) it.textContent = sortieSlotLabel(ACTIVE_PARTY, i); });
-    const sl = slotDragSlots();
-    [d.from, to].forEach(i => { if(sl[i]) sl[i].classList.add('drop-flash'); });
+  if(!commit) return;
+  const ps = activeParties();
+  const srcArr = ps[d.srcParty];
+  if(!srcArr || !srcArr[d.from]) return;
+  let moved = false;
+  const uiState = captureBuffUiState();
+  if(d.over >= 0) {
+    // いま開いている部隊のスロットで離した：入れ替え（空のスロットなら移動）。別の部隊から持ってきた場合も同じ
+    const dstArr = TEAM;
+    if(!(dstArr === srcArr && d.over === d.from)) {
+      const a = srcArr[d.from], b = dstArr[d.over];
+      srcArr[d.from] = b; dstArr[d.over] = a;
+      moved = true;
+    }
+  } else if(d.overTab >= 0 && ps[d.overTab] && ps[d.overTab] !== srcArr) {
+    // 別の部隊のタブの上で離した：その部隊の一番左の空きスロットへ移動（空きがなければ何もしない）
+    const dstArr = ps[d.overTab];
+    const idx = dstArr.findIndex(x => !x);
+    if(idx >= 0) { dstArr[idx] = srcArr[d.from]; srcArr[d.from] = null; moved = true; }
   }
+  if(!moved) return;
+  renderSlots();
+  restoreBuffUiState(uiState);
+  // 動かしたニケの番号表示（ニケ選択画面でロック中のカードの「P・SLOT」番号）を、新しい並びに更新
+  ps.forEach((arr, pi) => arr.forEach((c, i) => { if(!c) return; const it = document.querySelector(`#charList .char-item[data-char-id="${c.id}"] .sortie-slot`); if(it) it.textContent = sortieSlotLabel(pi, i); }));
+  const sl = slotDragSlots();
+  const flash = [d.over >= 0 ? d.over : -1, d.srcParty === ACTIVE_PARTY ? d.from : -1];
+  flash.forEach(i => { if(i >= 0 && sl[i]) sl[i].classList.add('drop-flash'); });
 }
 function slotDragBlockScroll(e) { if(slotDrag && slotDrag.active && e.cancelable) e.preventDefault(); } // 掴んでいる間は、画面のスクロールを止める
 function slotDragBegin() {
@@ -3805,16 +3827,53 @@ function slotDragBegin() {
   src.classList.remove('drag-hold');
   src.classList.add('drag-src');
   document.addEventListener('touchmove', slotDragBlockScroll, { passive: false });
+  // 別の部隊のタブの上で待つと、スロットが描き直されて、掴んだ元の枠（指を置いた要素）が画面から消える。
+  // その後も指の動きを受け取り続け、スクロールを止め続けられるよう、①ポインターの受け取りを消えない入れ物に移し、②元の枠自身にもスクロール防止を付ける
+  try { el('teamSlots').setPointerCapture(d.pid); } catch(e) {}
+  d.srcEl = src;
+  src.addEventListener('touchmove', slotDragBlockScroll, { passive: false });
   if(navigator.vibrate) { try { navigator.vibrate(15); } catch(e) {} }
   slotDragMove(d.x, d.y);
+}
+function slotDragTabAt(x, y) {
+  const tabs = document.querySelectorAll('#partyTabs .party-tab');
+  for(let i = 0; i < tabs.length; i++) {
+    const r = tabs[i].getBoundingClientRect();
+    if(x >= r.left && x <= r.right && y >= r.top - 4 && y <= r.bottom + 4) return i;
+  }
+  return -1;
+}
+// 掴んだ元の枠の目印（元の部隊を開いている時だけ）と、移動先の候補の光りを付け直す（部隊を切り替えて描き直した後にも使う）
+function slotDragMarks() {
+  const d = slotDrag; if(!d || !d.active) return;
+  const sl = slotDragSlots();
+  sl.forEach((el_, i) => {
+    el_.classList.toggle('drag-src', d.srcParty === ACTIVE_PARTY && i === d.from);
+    el_.classList.toggle('drag-over', i === d.over && !(d.srcParty === ACTIVE_PARTY && i === d.from));
+  });
+  document.querySelectorAll('#partyTabs .party-tab').forEach((t, i) => t.classList.toggle('drag-over', i === d.overTab && i !== ACTIVE_PARTY));
 }
 function slotDragMove(x, y) {
   const d = slotDrag; if(!d || !d.active) return;
   d.ghost.style.left = (x - d.offX) + 'px';
   d.ghost.style.top = (y - d.offY) + 'px';
-  const over = slotDragTargetAt(x, y);
-  d.over = over;
-  slotDragSlots().forEach((sl, i) => sl.classList.toggle('drag-over', i === over && i !== d.from));
+  d.over = slotDragTargetAt(x, y);
+  const tab = d.over >= 0 ? -1 : slotDragTabAt(x, y);
+  if(tab !== d.overTab) {
+    d.overTab = tab;
+    clearTimeout(d.tabTimer);
+    // 別の部隊のタブの上に約0.5秒とどまったら、その部隊の画面に切り替える（切り替えた先のスロットで離せる）
+    if(tab >= 0 && tab !== ACTIVE_PARTY) {
+      d.tabTimer = setTimeout(() => {
+        if(!slotDrag || slotDrag !== d) return;
+        setActiveParty(tab);
+        d.overTab = -1;
+        d.over = slotDragTargetAt(d.x, d.y);
+        slotDragMarks();
+      }, SLOT_DRAG_TAB_DWELL_MS);
+    }
+  }
+  slotDragMarks();
 }
 function initSlotDrag() {
   const cont = el('teamSlots');
@@ -3827,7 +3886,7 @@ function initSlotDrag() {
     if(!slot) return;
     const from = slotDragSlots().indexOf(slot);
     if(from < 0) return;
-    slotDrag = { from, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, pid: e.pointerId, mouse: e.pointerType === 'mouse', active: false, over: -1, timer: 0, ghost: null };
+    slotDrag = { from, srcParty: ACTIVE_PARTY, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, pid: e.pointerId, mouse: e.pointerType === 'mouse', active: false, over: -1, overTab: -1, timer: 0, tabTimer: 0, ghost: null };
     if(!slotDrag.mouse) {
       slot.classList.add('drag-hold');
       slotDrag.timer = setTimeout(slotDragBegin, SLOT_DRAG_HOLD_MS);
