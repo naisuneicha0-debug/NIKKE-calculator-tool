@@ -2786,16 +2786,22 @@
       "self": {
         "atkAda": {
           "val": 40,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [23.63, 25.45, 27.27, 29.09, 30.9, 32.72, 34.54, 36.36, 38.18, 40],
+          "lvSkill": "bs"
         },
         "trueDmgAda": {
           "val": 42,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [24.82, 26.73, 28.64, 30.55, 32.46, 34.37, 36.28, 38.19, 40.1, 42],
+          "lvSkill": "bs"
         },
         "chargeAda": {
           "val": 1500,
           "condLabel": "BS・【特殊改造】・1発間",
-          "showCond": true
+          "showCond": true,
+          "lv": [886.37, 954.55, 1022.73, 1090.92, 1159.1, 1227.28, 1295.46, 1363.65, 1431.83, 1500],
+          "lvSkill": "bs"
         },
         "chargeSpdDown": {
           "val": 300,
@@ -2811,30 +2817,38 @@
           "condLabel": "S1・FB発動時・直前BS使用済みのB3に・10秒間維持",
           "caster": true,
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [35.46, 38.19, 40.92, 43.64, 46.37, 49.1, 51.83, 54.56, 57.28, 60],
+          "lvSkill": "s1"
         },
         "trueDmg": {
           "val": 50,
           "target": "burst:3",
           "condLabel": "S1・FB発動時・直前BS使用済みのB3に・10秒間維持",
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [29.54, 31.82, 34.09, 36.36, 38.63, 40.91, 43.18, 45.45, 47.73, 50],
+          "lvSkill": "s1"
         },
         "lifesteal": {
           "val": 10,
           "target": "burst:3",
-          "condLabel": "S1・FB発動時・直前BS使用済みのB3に・攻撃ダメの10%回復・10秒間維持",
+          "condLabel": "S1・FB発動時・直前BS使用済みのB3に・攻撃ダメの回復・10秒間維持",
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [5.91, 6.36, 6.81, 7.27, 7.72, 8.18, 8.63, 9.09, 9.54, 10],
+          "lvSkill": "s1"
         }
       },
       "condParty": [],
       "other": [
         {
-          "label": "S2・FB中：最近傍の敵に防御無視ダメ",
-          "val": "最終攻撃力×420%",
-          "unit": "",
-          "cond": "2秒ごと"
+          "label": "S2・FB中：最近傍の敵に防御無視ダメ（最終攻撃力基準）",
+          "val": 420,
+          "unit": "%",
+          "cond": "2秒ごと",
+          "lv": [248.18, 267.27, 286.36, 305.45, 324.54, 343.63, 362.72, 381.82, 400.91, 420],
+          "lvSkill": "s2"
         },
         {
           "label": "S2・BS使用時：閃光手榴弾発動間隔短縮",
