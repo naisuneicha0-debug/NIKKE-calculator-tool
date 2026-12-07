@@ -3791,22 +3791,30 @@
         "critDmg": {
           "val": 23.51,
           "condLabel": "S2",
-          "squadOnly": true
+          "squadOnly": true,
+          "lv": [13.89, 14.96, 16.03, 17.1, 18.16, 19.23, 20.3, 21.37, 22.44, 23.51],
+          "lvSkill": "s2"
         },
         "explodeDmg": {
           "val": 2.32,
-          "condLabel": "S2"
+          "condLabel": "S2",
+          "lv": [1.37, 1.47, 1.58, 1.68, 1.79, 1.9, 2, 2.11, 2.21, 2.32],
+          "lvSkill": "s2"
         },
         "enemyDmgTaken": {
           "val": 3.9,
           "condLabel": "S1・10秒（30秒ごと）",
-          "syncGroup": "emmaS1"
+          "syncGroup": "emmaS1",
+          "lv": [2.3, 2.48, 2.66, 2.84, 3.01, 3.19, 3.37, 3.55, 3.72, 3.9],
+          "lvSkill": "s1"
         },
         "enemyDmgTakenB": {
           "val": 3.9,
           "condLabel": "BS・【戦場コントロール】中・追加",
           "syncGroup": "emmaBS",
-          "showCond": true
+          "showCond": true,
+          "lv": [2.3, 2.48, 2.66, 2.84, 3.01, 3.19, 3.37, 3.55, 3.72, 3.9],
+          "lvSkill": "s1"
         }
       },
       "self": {
@@ -3820,7 +3828,9 @@
           "val": 2.32,
           "condLabel": "S1・持続",
           "caster": true,
-          "syncGroup": "emmaS1"
+          "syncGroup": "emmaS1",
+          "lv": [1.37, 1.47, 1.58, 1.68, 1.79, 1.9, 2, 2.11, 2.21, 2.32],
+          "lvSkill": "s1"
         },
         "taunt": {
           "val": 1,
@@ -3851,27 +3861,33 @@
           "condLabel": "BS・10秒間維持",
           "caster": true,
           "syncGroup": "emmaBS",
-          "noCondTag": true
+          "noCondTag": true,
+          "lv": [23.68, 25.5, 27.32, 29.14, 30.96, 32.78, 34.61, 36.43, 38.25, 40.07],
+          "lvSkill": "bs"
         }
       },
       "condParty": [
         {
           "key": "trueDmg",
-          "val": 30.97,
-          "condition": "hasUnfa",
-          "condLabel": "S2追加・ウンファ在籍時",
-          "unit": "%",
-          "caster": false,
-          "defaultOff": false
-        },
-        {
-          "key": "explodeDmg",
           "val": 3.09,
           "condition": "hasUnfa",
           "condLabel": "S2追加・ウンファ在籍時",
           "unit": "%",
           "caster": false,
-          "defaultOff": false
+          "defaultOff": false,
+          "lv": [1.83, 1.97, 2.11, 2.25, 2.39, 2.53, 2.67, 2.81, 2.95, 3.09],
+          "lvSkill": "s2"
+        },
+        {
+          "key": "explodeDmg",
+          "val": 30.97,
+          "condition": "hasUnfa",
+          "condLabel": "S2追加・ウンファ在籍時",
+          "unit": "%",
+          "caster": false,
+          "defaultOff": false,
+          "lv": [18.3, 19.71, 21.12, 22.52, 23.93, 25.34, 26.75, 28.16, 29.56, 30.97],
+          "lvSkill": "s2"
         },
         {
           "key": "healRcvUp",
@@ -3881,7 +3897,9 @@
           "unit": "%",
           "defaultOff": false,
           "syncGroup": "emmaBS",
-          "noCondTag": true
+          "noCondTag": true,
+          "lv": [17.16, 18.48, 19.8, 21.12, 22.44, 23.76, 25.08, 26.4, 27.72, 29.04],
+          "lvSkill": "bs"
         }
       ],
       "other": []
