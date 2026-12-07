@@ -7802,26 +7802,34 @@
           "condLabel": "S1・通常攻撃3回・メイラード・10秒間維持",
           "caster": true,
           "crustMeilardOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [5.9, 6.36, 6.81, 7.27, 7.72, 8.18, 8.63, 9.09, 9.54, 10],
+          "lvSkill": "s1"
         },
         "atkBranching": {
           "val": 10,
           "condLabel": "S1・フルチャージ攻撃3回・ブランチング・10秒間維持",
           "caster": true,
           "crustBranchingOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [5.9, 6.36, 6.81, 7.27, 7.72, 8.18, 8.63, 9.09, 9.54, 10],
+          "lvSkill": "s1"
         },
         "defUp": {
           "val": 10,
           "condLabel": "S2・通常攻撃3回・10秒間維持",
           "caster": true,
-          "crustMeilardOnly": true
+          "crustMeilardOnly": true,
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "s2"
         },
         "defUpBranching": {
           "val": 10,
           "condLabel": "S2・フルチャージ攻撃3回・10秒間維持",
           "caster": true,
-          "crustBranchingOnly": true
+          "crustBranchingOnly": true,
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "s2"
         },
         "cleanse": {
           "val": 1,
@@ -7839,23 +7847,31 @@
           "val": 20,
           "condLabel": "S2・FB発動時・メイラード/ブランチング対象・10秒間維持",
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [11.81, 12.72, 13.63, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "s2"
         },
         "dmg": {
           "val": 20,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [11.81, 12.72, 13.63, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "bs"
         },
         "distDmg": {
           "val": 60,
           "condLabel": "BS・【メイラード】状態・10秒間維持",
           "crustMeilardOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [35.45, 38.18, 40.91, 43.64, 46.37, 49.09, 51.82, 54.55, 57.28, 60],
+          "lvSkill": "bs"
         },
         "dotDmg": {
           "val": 10,
           "condLabel": "BS・【ブランチング】状態・10秒間維持",
           "crustBranchingOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "bs"
         }
       },
       "self": {},
@@ -7866,15 +7882,19 @@
           "label": "メイラード持続時間延長",
           "val": 2.5,
           "unit": "秒",
-          "cond": "S1・【メイラード】状態でフルチャージ攻撃時・味方全体のメイラード持続時間+2.5秒",
-          "selfOnly": false
+          "cond": "S1・【メイラード】状態でフルチャージ攻撃時・味方全体のメイラード持続時間を延長",
+          "selfOnly": false,
+          "lv": [1.48, 1.59, 1.71, 1.82, 1.93, 2.05, 2.16, 2.28, 2.39, 2.5],
+          "lvSkill": "s1"
         },
         {
           "label": "ブランチング持続時間延長",
           "val": 2.5,
           "unit": "秒",
-          "cond": "S1・【ブランチング】状態でフルチャージ攻撃時・味方全体のブランチング持続時間+2.5秒",
-          "selfOnly": false
+          "cond": "S1・【ブランチング】状態でフルチャージ攻撃時・味方全体のブランチング持続時間を延長",
+          "selfOnly": false,
+          "lv": [1.48, 1.59, 1.71, 1.82, 1.93, 2.05, 2.16, 2.28, 2.39, 2.5],
+          "lvSkill": "s1"
         }
       ]
     },
