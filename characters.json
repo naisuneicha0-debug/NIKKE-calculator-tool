@@ -4701,7 +4701,9 @@
       "self": {
         "atk": {
           "val": 40,
-          "condLabel": "S2・BS使用後・10秒間維持"
+          "condLabel": "S2・BS使用後・10秒間維持",
+          "lv": [23.63, 25.45, 27.27, 29.09, 30.91, 32.72, 34.54, 36.36, 38.18, 40],
+          "lvSkill": "s2"
         }
       },
       "targeted": {
@@ -4711,14 +4713,18 @@
           "caster": true,
           "target": "element:water",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [9.57, 10.3, 11.04, 11.78, 12.51, 13.25, 13.99, 14.72, 15.46, 16.2],
+          "lvSkill": "s1"
         },
         "elem": {
           "val": 35,
           "condLabel": "S1・水冷コード限定・幽霊キャプチャー数4以上・持続",
           "target": "element:water",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [20.68, 22.27, 23.86, 25.45, 27.04, 28.64, 30.23, 31.82, 33.41, 35],
+          "lvSkill": "s1"
         }
       },
       "condParty": [],
@@ -4728,21 +4734,27 @@
           "val": 800,
           "unit": "%",
           "cond": "BS・最終攻撃力基準・キャプチャー数13未満時",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [472.72, 509.09, 545.45, 581.81, 618.18, 654.54, 690.9, 727.27, 763.63, 800],
+          "lvSkill": "bs"
         },
         {
           "label": "攻撃ダメ（ランダム敵・13回）",
           "val": 800,
           "unit": "%",
           "cond": "BS・最終攻撃力基準・キャプチャー数13（最大）時",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [472.72, 509.09, 545.45, 581.81, 618.18, 654.54, 690.9, 727.27, 763.63, 800],
+          "lvSkill": "bs"
         },
         {
           "label": "攻撃ダメ（敵全体）",
           "val": 1100,
           "unit": "%",
           "cond": "S2・最終攻撃力基準・キャプチャー最大時に追加キャプチャー発動",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100],
+          "lvSkill": "s2"
         }
       ]
     },
