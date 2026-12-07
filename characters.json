@@ -12688,7 +12688,9 @@
       "party": {
         "shelter": {
           "val": 10,
-          "condLabel": "S2・CT15秒・味方全体"
+          "condLabel": "S2・CT15秒・味方全体",
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "s2"
         }
       },
       "self": {},
@@ -12698,27 +12700,35 @@
           "target": null,
           "caster": true,
           "condLabel": "S1・CT15秒・ランダムな味方1機・5秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.82, 12.73, 13.64, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "s1"
         },
         "shelterRevive": {
           "val": 30,
           "target": null,
           "condLabel": "BS・CT40秒・遮蔽物が破壊された味方がいる場合・ランダムな味方1機・遮蔽物復活",
-          "showCond": true
+          "showCond": true,
+          "lv": [17.73, 19.09, 20.45, 21.82, 23.18, 24.54, 25.91, 27.27, 28.64, 30],
+          "lvSkill": "bs"
         },
         "atkLilyA": {
           "val": 20,
           "target": null,
           "caster": true,
           "condLabel": "BS・CT40秒・遮蔽物が破壊された味方がいる場合・同じ味方・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.82, 12.73, 13.64, 14.54, 15.45, 16.36, 17.27, 18.18, 19.09, 20],
+          "lvSkill": "bs"
         },
         "atkLilyB": {
           "val": 40,
           "target": null,
           "caster": true,
           "condLabel": "BS・CT40秒・遮蔽物が破壊された味方がいない場合・ランダムな味方1機・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [23.63, 25.45, 27.27, 29.09, 30.91, 32.72, 34.54, 36.36, 38.18, 40],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
