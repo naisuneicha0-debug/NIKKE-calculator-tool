@@ -7645,7 +7645,9 @@
           "arcanaFateOnly": true,
           "caster": true,
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [106.36, 114.54, 122.73, 130.91, 139.09, 147.27, 155.45, 163.64, 171.82, 180],
+          "lvSkill": "s1"
         },
         "atk": {
           "val": 180,
@@ -7654,7 +7656,9 @@
           "caster": true,
           "arcanaFateOnly": true,
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [106.36, 114.54, 122.73, 130.91, 139.09, 147.27, 155.45, 163.64, 171.82, 180],
+          "lvSkill": "s2"
         },
         "dmgTarotFate": {
           "val": 10,
@@ -7662,37 +7666,49 @@
           "condLabel": "BS・電撃コードの味方全体・【運命の輪のカード】・10秒間維持",
           "arcanaFateOnly": true,
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "bs"
         }
       },
       "party": {
         "atk": {
           "val": 5,
           "condLabel": "S1・FB終了時・味方全体・10秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [2.95, 3.18, 3.41, 3.64, 3.86, 4.09, 4.32, 4.55, 4.77, 5],
+          "lvSkill": "s1"
         },
         "dmg": {
           "val": 7.5,
-          "condLabel": "S2・FB終了時・味方全体・10秒間維持"
+          "condLabel": "S2・FB終了時・味方全体・10秒間維持",
+          "lv": [4.43, 4.77, 5.11, 5.45, 5.79, 6.13, 6.48, 6.82, 7.16, 7.5],
+          "lvSkill": "s2"
         },
         "burstCT": {
           "val": 6,
           "condLabel": "S2・FB終了時・【運命の輪のカード】状態・味方全体・【死神のカード】",
           "arcanaFateOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [3, 3.33, 3.66, 3.99, 4.32, 4.65, 4.98, 5.31, 5.64, 6],
+          "lvSkill": "s2"
         },
         "atkTarotDeath": {
           "val": 50,
           "condLabel": "S2・FB終了時・【運命の輪のカード】状態・味方全体・【死神のカード】・5秒間維持",
           "caster": true,
           "arcanaFateOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [29.54, 31.81, 34.09, 36.36, 38.63, 40.91, 43.18, 45.45, 47.72, 50],
+          "lvSkill": "s2"
         },
         "enemyDmgTakenTarot": {
           "val": 10,
           "condLabel": "BS・敵全体・【審判のカード】・10秒間維持",
           "arcanaFateOnly": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [5.91, 6.36, 6.82, 7.27, 7.73, 8.18, 8.64, 9.09, 9.55, 10],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
@@ -7702,7 +7718,9 @@
           "val": 300,
           "unit": "%",
           "cond": "BS・敵全体・最終攻撃力基準",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [150, 166.67, 183.34, 200.01, 216.68, 233.35, 250.02, 266.69, 283.36, 300],
+          "lvSkill": "bs"
         },
         {
           "label": "【魔術師のカード】対象スキル2CT短縮",
