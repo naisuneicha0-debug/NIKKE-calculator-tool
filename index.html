@@ -3793,12 +3793,8 @@ function slotDragEnd(commit) {
       srcArr[d.from] = b; dstArr[d.over] = a;
       moved = true;
     }
-  } else if(d.overTab >= 0 && ps[d.overTab] && ps[d.overTab] !== srcArr) {
-    // 別の部隊のタブの上で離した：その部隊の一番左の空きスロットへ移動（空きがなければ何もしない）
-    const dstArr = ps[d.overTab];
-    const idx = dstArr.findIndex(x => !x);
-    if(idx >= 0) { dstArr[idx] = srcArr[d.from]; srcArr[d.from] = null; moved = true; }
   }
+  // タブの上で離した時は、何も起きない（元に戻る）。部隊をまたぐ時は、タブの上で待って、切り替わった部隊のスロットで離す（空きの部隊でも満員の部隊でも同じ動き）
   if(!moved) return;
   renderSlots();
   restoreBuffUiState(uiState);
