@@ -357,18 +357,24 @@
       "party": {
         "dmg": {
           "val": 20.9,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [12.35, 13.3, 14.25, 15.2, 16.15, 17.1, 18.05, 19, 19.95, 20.9],
+          "lvSkill": "bs"
         },
         "healOverTime": {
           "val": 4.06,
-          "condLabel": "FB終了時・全体・5秒間維持・最大HPの4.06%",
+          "condLabel": "FB終了時・全体・5秒間維持・最大HP基準",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [2.4, 2.58, 2.77, 2.95, 3.14, 3.32, 3.51, 3.69, 3.88, 4.06],
+          "lvSkill": "s1"
         },
         "hpUpOnlyB": {
           "val": 20.14,
           "condLabel": "BS・10秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [11.9, 12.82, 13.73, 14.65, 15.56, 16.48, 17.4, 18.31, 19.23, 20.14],
+          "lvSkill": "bs"
         }
       },
       "self": {},
@@ -376,18 +382,22 @@
         "heal": {
           "val": 2.03,
           "target": null,
-          "condLabel": "S1・フルチャージ攻撃時・HP30%以下の味方2機・最大HPの2.03%",
+          "condLabel": "S1・フルチャージ攻撃時・HP30%以下の味方2機・最大HP基準",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.2, 1.29, 1.38, 1.48, 1.57, 1.66, 1.75, 1.85, 1.94, 2.03],
+          "lvSkill": "s1"
         },
         "healB": {
           "val": 1.57,
           "target": null,
-          "condLabel": "S1・フルチャージ攻撃時・HP50%以下の味方2機・最大HPの1.57%",
+          "condLabel": "S1・フルチャージ攻撃時・HP50%以下の味方2機・最大HP基準",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.03, 1.09, 1.15, 1.21, 1.27, 1.33, 1.39, 1.45, 1.51, 1.57],
+          "lvSkill": "s1"
         },
         "hpUpOnlyElec": {
           "val": 44.98,
@@ -395,7 +405,9 @@
           "condLabel": "S2・電撃コード・AR限定・戦闘開始時・自分生存時・持続",
           "caster": true,
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [26.57, 28.62, 30.66, 32.71, 34.75, 36.8, 38.84, 40.89, 42.93, 44.98],
+          "lvSkill": "s2"
         },
         "invincible": {
           "val": 2,
@@ -410,14 +422,18 @@
           "target": "position:slot1&element:electric&weapon:ar",
           "condLabel": "BS・電撃コード・AR限定・スロット1・10秒間維持",
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [55.64, 59.92, 64.2, 68.48, 72.76, 77.04, 81.32, 85.6, 89.87, 94.15],
+          "lvSkill": "s2"
         },
         "reload": {
           "val": 50.82,
           "target": "position:slot1&element:electric&weapon:ar",
           "condLabel": "BS・電撃コード・AR限定・スロット1・10秒間維持",
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [30.03, 32.34, 34.65, 36.96, 39.27, 41.58, 43.89, 46.2, 48.51, 50.82],
+          "lvSkill": "s2"
         },
         "maxMagazine": {
           "val": 20,
@@ -425,14 +441,18 @@
           "condLabel": "BS・電撃コード・AR限定・10秒間維持",
           "unit": "発",
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [10, 11, 12, 13, 14, 15, 16, 17, 18, 20],
+          "lvSkill": "bs"
         },
         "hitRate": {
           "val": 45.3,
           "target": "element:electric&weapon:ar",
           "condLabel": "BS・電撃コード・AR限定・10秒間維持",
           "showCond": true,
-          "suppressTargetLabel": true
+          "suppressTargetLabel": true,
+          "lv": [26.76, 28.82, 30.88, 32.94, 35, 37.06, 39.12, 41.18, 43.24, 45.3],
+          "lvSkill": "bs"
         }
       },
       "other": [
@@ -440,13 +460,17 @@
           "label": "根張り（バーストダメ UP）",
           "val": 435.6,
           "unit": "%",
-          "cond": "敵1機時・「敵全体に」スキルのバーストダメ・5秒間維持"
+          "cond": "敵1機時・「敵全体に」スキルのバーストダメ・5秒間維持",
+          "lv": [257.4, 277.2, 297, 316.8, 336.6, 356.4, 376.2, 396, 415.8, 435.6],
+          "lvSkill": "bs"
         },
         {
           "label": "根腐れ（バーストダメ UP）",
           "val": 64.46,
           "unit": "%",
-          "cond": "敵2機以上・「敵全体に」スキルのバーストダメ・5秒間維持"
+          "cond": "敵2機以上・「敵全体に」スキルのバーストダメ・5秒間維持",
+          "lv": [38.09, 41.02, 43.95, 46.88, 49.81, 52.74, 55.67, 58.6, 61.53, 64.46],
+          "lvSkill": "bs"
         }
       ]
     },
