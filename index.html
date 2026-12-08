@@ -1752,6 +1752,10 @@
   .buff-source-row.row-off .buff-source-val {
     text-shadow: none;
   }
+  /* 段階バフで、前の段階がOFFのため、まだONにできない行（クリックしても動かない） */
+  .buff-source-row.row-stage-locked { cursor: not-allowed; opacity: 0.14; }
+  .buff-source-row.row-stage-shake { animation: stageShake 0.32s ease-in-out; }
+  @keyframes stageShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 
   @media (max-width: 480px) {
     .team-slots { gap: 5px; }
@@ -4263,6 +4267,7 @@ function renderBuffCardsRaw() {
     }
   });
 
+  updateStageLocks(); // 段階バフ：ONにできない行の印
   // CAUTIONベルト：ランダム帯を動的生成
   document.querySelectorAll('.caution-stripes-belt').forEach(belt => {
     initCautionBands(belt);
@@ -7918,6 +7923,36 @@ function toggleCategoryEntries(catId) {
 }
 
 // ============================================================
+// 段階バフ（段階が上がっていくバフ）：前の段階がONでないと、次の段階をONにできない
+// ============================================================
+// 例：ラプラス：アルティメットヒーローのS2（最大HPのみUP・1〜4段階）。1段階だけONの時は、3・4段階をONにできない（順番に上げる）。
+// 前の段階をOFFにすると、後ろの段階も一緒にOFFになる。キー名は、段階の低い順
+const STAGE_CHAINS = { laplace_uh: ['hpUpOnly', 'hpUpOnlyB', 'hpUpOnlyC', 'hpUpOnlyD'] };
+function stageRowsOf(row) {
+  const chain = STAGE_CHAINS[row.dataset.srcCharId];
+  if(!chain) return null;
+  const idx = chain.indexOf(row.dataset.rawKey);
+  if(idx < 0) return null;
+  const card = row.closest('.char-card');
+  if(!card) return null;
+  const rows = chain.map(k => card.querySelector(`.buff-source-row[data-src-char-id="${row.dataset.srcCharId}"][data-raw-key="${k}"]`));
+  return { idx, rows };
+}
+// 前の段階がONでなくて、いまONにできない行に印（クリック不可の見た目）を付ける
+function updateStageLocks() {
+  Object.keys(STAGE_CHAINS).forEach(cid => {
+    document.querySelectorAll('#buffCards .char-card').forEach(card => {
+      const rows = STAGE_CHAINS[cid].map(k => card.querySelector(`.buff-source-row[data-src-char-id="${cid}"][data-raw-key="${k}"]`));
+      rows.forEach((r, i) => {
+        if(!r) return;
+        const locked = i > 0 && rows.slice(0, i).some(x => !x || x.dataset.active !== '1');
+        r.classList.toggle('row-stage-locked', locked && r.dataset.active !== '1');
+      });
+    });
+  });
+}
+
+// ============================================================
 // UI EVENT: ソース行ON/OFFトグル
 // ============================================================
 // ===== SOURCE ROW TOGGLE =====
@@ -7976,6 +8011,12 @@ function toggleSourceRow(rowId, e) {
     }
   }
   if(!row) return;
+  // 段階バフ：前の段階がONでなければ、ONにできない（クリックしても動かず、行が小さく揺れて知らせる）
+  const stageInfo = stageRowsOf(row);
+  if(stageInfo && row.dataset.active !== '1' && stageInfo.rows.slice(0, stageInfo.idx).some(r => !r || r.dataset.active !== '1')) {
+    row.classList.remove('row-stage-shake'); void row.offsetWidth; row.classList.add('row-stage-shake');
+    return;
+  }
   const isActive = row.dataset.active === '1';
   // ON→OFF / OFF→ON
   row.dataset.active = isActive ? '0' : '1';
@@ -8218,6 +8259,17 @@ function toggleSourceRow(rowId, e) {
     }
   }
 
+  // 段階バフ：前の段階をOFFにしたら、後ろの段階も一緒にOFFにする
+  if(stageInfo && row.dataset.active !== '1') {
+    stageInfo.rows.slice(stageInfo.idx + 1).forEach(r => {
+      if(!r || r.dataset.active !== '1') return;
+      r.dataset.active = '0';
+      r.classList.remove('row-on');
+      r.classList.add('row-off');
+      recalcEntryTotal(r.dataset.entryid, r.dataset.buffkey);
+    });
+  }
+  if(stageInfo) updateStageLocks();
 }
 
 // ===== 合計値の変化演出（B：ロールアップ＋増減フラッシュ） =====
