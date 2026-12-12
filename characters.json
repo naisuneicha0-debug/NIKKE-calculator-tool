@@ -8943,19 +8943,25 @@
           "stack": {
             "max": 100,
             "key": "guillotineExpStack"
-          }
+          },
+          "lv": [1.07, 1.15, 1.24, 1.32, 1.4, 1.48, 1.57, 1.65, 1.73, 1.81],
+          "lvSkill": "s2"
         },
         "bulletCharge": {
           "val": 10.26,
           "condLabel": "S1・経験値10スタックごと（勇者レベルアップ時）",
-          "showCond": true
+          "showCond": true,
+          "lv": [6.06, 6.53, 7, 7.46, 7.93, 8.4, 8.86, 9.33, 9.8, 10.26],
+          "lvSkill": "s1"
         },
         "heal": {
           "val": 2.44,
           "condLabel": "S1・経験値10スタックごと（勇者レベルアップ時）",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.44, 1.55, 1.66, 1.77, 1.88, 2, 2.11, 2.22, 2.33, 2.44],
+          "lvSkill": "s1"
         },
         "elem": {
           "val": 7.46,
@@ -8963,7 +8969,9 @@
           "defaultOff": true,
           "stackThreshold": 2,
           "stackThresholdRef": "guillotineHeroLevel",
-          "showCond": true
+          "showCond": true,
+          "lv": [4.37, 4.76, 5.07, 5.4, 5.72, 6.05, 6.42, 6.81, 7.07, 7.46],
+          "lvSkill": "s2"
         }
       },
       "targeted": {
@@ -8977,7 +8985,9 @@
             "stackSync": "guillotineHeroLevel",
             "key": "guillotineHeroLevel"
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [0.68, 0.74, 0.79, 0.84, 0.89, 0.94, 1, 1.06, 1.1, 1.16],
+          "lvSkill": "s1"
         },
         "atk": {
           "val": 0.91,
@@ -8990,31 +9000,39 @@
             "stackSync": "guillotineHeroLevel",
             "key": "guillotineHeroLevel"
           },
-          "showCond": true
+          "showCond": true,
+          "lv": [0.55, 0.58, 0.63, 0.67, 0.71, 0.75, 0.79, 0.84, 0.88, 0.91],
+          "lvSkill": "s1"
         },
         "dmg": {
           "val": 10.14,
           "target": "element:water",
           "suppressTargetLabel": true,
           "condLabel": "BS・水冷コード限定・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [5.99, 6.45, 6.91, 7.37, 7.83, 8.29, 8.76, 9.22, 9.68, 10.14],
+          "lvSkill": "bs"
         },
         "elemB": {
           "val": 18.75,
           "target": "element:water",
           "suppressTargetLabel": true,
           "condLabel": "BS・水冷コード限定・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.08, 11.93, 12.78, 13.64, 14.49, 15.34, 16.19, 17.05, 17.9, 18.75],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
       "other": [
         {
-          "label": "BS・敵への持続ダメージ",
-          "val": "最終攻撃力×20.87%×勇者レベル数（最大毎秒229.57%）",
-          "unit": "",
-          "cond": "最大HPが最も高い敵1機に最終攻撃力20.87%×勇者レベル数分の持続ダメージ（最大毎秒229.57%・1秒間隔・10秒間維持）",
-          "selfOnly": true
+          "label": "BS・敵への持続ダメージ（勇者レベル1あたり・最終攻撃力基準）",
+          "val": 20.87,
+          "unit": "%×勇者レベル数",
+          "cond": "最大HPが最も高い敵1機に、最終攻撃力基準×勇者レベル数分の持続ダメージ（勇者レベル最大11の時が最大・1秒間隔・10秒間維持）",
+          "selfOnly": true,
+          "lv": [12.34, 13.28, 14.23, 15.17, 16.14, 17.08, 18.03, 18.99, 19.93, 20.87],
+          "lvSkill": "bs"
         }
       ]
     },
