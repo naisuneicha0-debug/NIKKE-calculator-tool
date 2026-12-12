@@ -5515,19 +5515,25 @@
       "self": {
         "hpUpOnly": {
           "val": 6.34,
-          "condLabel": "S1・フルチャージ6回・最大10スタック・15秒間維持"
+          "condLabel": "S1・フルチャージ6回・最大10スタック・15秒間維持",
+          "lv": [3.74, 4.03, 4.32, 4.61, 4.9, 5.19, 5.47, 5.76, 6.05, 6.34],
+          "lvSkill": "s1"
         },
         "elem": {
           "val": 31.68,
           "condLabel": "S2・MP消費時・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [18.72, 20.16, 21.6, 23.04, 24.48, 25.92, 27.36, 28.8, 30.24, 31.68],
+          "lvSkill": "s2"
         },
         "atk": {
           "val": 3.2,
-          "condLabel": "S2・MP消費時・最終最大HPの3.2%分・10秒間維持",
+          "condLabel": "S2・MP消費時・最終最大HP基準・10秒間維持",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.89, 2.03, 2.18, 2.32, 2.47, 2.62, 2.76, 2.91, 3.05, 3.2],
+          "lvSkill": "s2"
         }
       },
       "party": {
@@ -5536,7 +5542,9 @@
           "condLabel": "S2・MPチャージ時・10秒間維持",
           "elementOnly": "electric",
           "excludeSelf": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [24.2, 26.06, 27.91, 29.77, 31.62, 33.48, 35.33, 37.19, 39.04, 40.9],
+          "lvSkill": "s2"
         },
         "atk": {
           "val": 20.9,
@@ -5544,7 +5552,9 @@
           "caster": true,
           "elementOnly": "electric",
           "excludeSelf": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [12.35, 13.3, 14.25, 15.2, 16.15, 17.1, 18.05, 19, 19.95, 20.9],
+          "lvSkill": "s2"
         }
       },
       "targeted": {},
@@ -5554,14 +5564,18 @@
           "val": 547.62,
           "unit": "%",
           "cond": "フルチャージ1回攻撃時・照準線最近の敵1機・最終攻撃力基準",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [323.58, 348.48, 373.37, 398.26, 423.16, 448.05, 472.94, 497.84, 522.73, 547.62],
+          "lvSkill": "s2"
         },
         {
           "label": "BS・ダイヤモンドダスト",
           "val": 1372.8,
           "unit": "%",
           "cond": "BS使用時・照準線最近の敵1機・最終攻撃力＋最終最大HPの10%合算基準・所持MP分の連続攻撃",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [811.2, 873.6, 936, 998.4, 1060.8, 1123.2, 1185.6, 1248, 1310.4, 1372.8],
+          "lvSkill": "bs"
         }
       ],
       "condParty": []
