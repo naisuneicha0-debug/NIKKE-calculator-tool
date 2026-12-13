@@ -1782,9 +1782,11 @@
       "self": {
         "atk": {
           "val": 2.71,
-          "condLabel": "S1・B3突入時・最大HPの2.71%分・10秒間維持",
+          "condLabel": "S1・B3突入時・最大HP基準・10秒間維持",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [1.7, 1.8, 1.92, 2.02, 2.13, 2.26, 2.36, 2.49, 2.58, 2.71],
+          "lvSkill": "s1"
         },
         "chargeSpd": {
           "val": 100,
@@ -1792,7 +1794,7 @@
         },
         "decoy": {
           "val": 1,
-          "condLabel": "S2・戦闘開始・B3突入時・最大HP×96%・持続",
+          "condLabel": "S2・戦闘開始・B3突入時・最大HP基準のHPを持つ分身・持続",
           "triggersLinked": true,
           "linkedTo": "hpUp",
           "unit": "持続",
@@ -1807,7 +1809,9 @@
           },
           "triggersLinked": true,
           "linkedTo": "decoy",
-          "showCond": true
+          "showCond": true,
+          "lv": [0.98, 1.07, 1.13, 1.2, 1.28, 1.33, 1.38, 1.46, 1.54, 1.6],
+          "lvSkill": "s2"
         }
       },
       "targeted": {},
@@ -1818,14 +1822,27 @@
           "val": 1365.92,
           "unit": "%×10回",
           "cond": "BS・ランダムな敵に順番攻撃",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [853.7, 910.62, 967.5, 1024.46, 1081.38, 1138.26, 1195.16, 1252.08, 1309, 1365.92],
+          "lvSkill": "bs"
         },
         {
           "label": "美しさスタック追加ダメージ",
           "val": 28.9,
           "unit": "%×スタック数",
           "cond": "BS・美しさスタック時・同じ敵に追加",
-          "selfOnly": true
+          "selfOnly": true,
+          "lv": [18.07, 19.28, 20.49, 21.68, 22.88, 24.09, 25.3, 26.5, 27.69, 28.9],
+          "lvSkill": "bs"
+        },
+        {
+          "label": "S2・デコイ（分身）のHP（最大HP基準）",
+          "val": 96,
+          "unit": "%",
+          "cond": "S2・戦闘開始・B3突入時・発動者の最大HP基準の分身（持続）",
+          "selfOnly": true,
+          "lv": [52.8, 57.6, 62.4, 67.2, 72, 76.8, 81.6, 86.4, 91.2, 96],
+          "lvSkill": "s2"
         }
       ]
     },
