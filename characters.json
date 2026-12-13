@@ -10368,11 +10368,15 @@
           "val": 10.41,
           "condLabel": "S1・フルチャージ1秒以上維持時・自分がバリア適用中限定・持続",
           "syncGroup": "rapunzelPgBarrierSustain",
-          "showCond": true
+          "showCond": true,
+          "lv": [6.15, 6.62, 7.09, 7.57, 8.04, 8.51, 8.99, 9.46, 9.93, 10.41],
+          "lvSkill": "s1"
         },
         "dmgB": {
           "val": 15.24,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [9, 9.69, 10.39, 11.08, 11.77, 12.46, 13.16, 13.85, 14.54, 15.24],
+          "lvSkill": "bs"
         }
       },
       "self": {
@@ -10381,13 +10385,17 @@
           "condLabel": "S1・戦闘開始時/BS使用時・持続",
           "caster": true,
           "hpBased": true,
-          "syncGroup": "rapunzelPgBarrierSustain"
+          "syncGroup": "rapunzelPgBarrierSustain",
+          "lv": [12.16, 13.1, 14.04, 14.97, 15.91, 16.84, 17.78, 18.72, 19.65, 20.59],
+          "lvSkill": "s1"
         },
         "heal": {
           "val": 2,
           "condLabel": "S2・フルチャージ攻撃時",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [1.18, 1.27, 1.36, 1.45, 1.55, 1.64, 1.73, 1.82, 1.91, 2],
+          "lvSkill": "s2"
         },
         "hpDown": {
           "val": 2,
@@ -10401,11 +10409,15 @@
           "caster": true,
           "hpBased": true,
           "syncGroup": "rapunzelPgBarrierSustain",
-          "showCond": true
+          "showCond": true,
+          "lv": [1.87, 2.01, 2.16, 2.3, 2.44, 2.59, 2.73, 2.88, 3.02, 3.16],
+          "lvSkill": "s2"
         },
         "hpUp": {
           "val": 10.13,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [5.99, 6.45, 6.91, 7.37, 7.83, 8.29, 8.75, 9.21, 9.67, 10.13],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
