@@ -2425,20 +2425,28 @@
         "burstGauge": {
           "val": 38.96,
           "condLabel": "S1・【放熱】中・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [23.02, 24.79, 26.56, 28.33, 30.1, 31.87, 33.64, 35.42, 37.19, 38.96],
+          "lvSkill": "s1"
         },
         "pierceDmg": {
           "val": 48.4,
           "condLabel": "S1・【放熱】中・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [28.6, 30.8, 33, 35.2, 37.4, 39.6, 41.8, 44, 46.2, 48.4],
+          "lvSkill": "s1"
         },
         "dmg": {
           "val": 48.2,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [28.48, 30.67, 32.86, 35.05, 37.25, 39.44, 41.63, 43.82, 46.01, 48.2],
+          "lvSkill": "bs"
         },
         "pierceDmgB": {
           "val": 39.98,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [23.63, 25.44, 27.26, 29.08, 30.9, 32.72, 34.53, 36.35, 38.17, 39.98],
+          "lvSkill": "bs"
         },
         "maxMagazine": {
           "val": 3,
@@ -2467,17 +2475,23 @@
         "atkGrave1": {
           "val": 15.48,
           "condLabel": "S2・通常攻撃15回命中・【過熱Ⅰ】・リロード完了で解除",
-          "showCond": true
+          "showCond": true,
+          "lv": [9.15, 9.85, 10.56, 11.26, 11.96, 12.67, 13.37, 14.07, 14.78, 15.48],
+          "lvSkill": "s2"
         },
         "atkGrave2": {
           "val": 20.66,
           "condLabel": "S2・【完全計算】中・通常攻撃30回命中・【過熱Ⅱ】・【過熱Ⅰ】状態の時に限り・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [12.21, 13.14, 14.09, 15.03, 15.97, 16.9, 17.84, 18.79, 19.72, 20.66],
+          "lvSkill": "s2"
         },
         "dmgGrave": {
           "val": 30.8,
           "condLabel": "S2・【完全計算】中・通常攻撃60回命中・【過熱Ⅲ】・【過熱Ⅰ】・【過熱Ⅱ】状態の時に限り・持続",
-          "showCond": true
+          "showCond": true,
+          "lv": [18.2, 19.6, 21, 22.4, 23.8, 25.2, 26.6, 28, 29.4, 30.8],
+          "lvSkill": "s2"
         },
         "hpDown": {
           "val": 1,
@@ -2499,12 +2513,16 @@
         "pierceDmg": {
           "val": 52.8,
           "condLabel": "BS・【完全計算】中・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [31.2, 33.6, 36, 38.4, 40.8, 43.2, 45.6, 48, 50.4, 52.8],
+          "lvSkill": "bs"
         },
         "critRate": {
           "val": 85.19,
           "condLabel": "BS・【完全計算】中・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [53.24, 56.79, 60.34, 63.89, 67.44, 70.99, 74.54, 78.09, 81.64, 85.19],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
