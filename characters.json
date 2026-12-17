@@ -14330,13 +14330,17 @@
           "condLabel": "S2・【射撃マニュアル】状態時限定・持続（ラプチャーバリア適用分のみ）",
           "stackThreshold": 1,
           "stackThresholdRef": "misatoManual",
-          "showCond": true
+          "showCond": true,
+          "lv": [75, 83.33, 91.66, 100, 108.33, 116.66, 125, 133.33, 141.66, 150],
+          "lvSkill": "s2"
         },
         "healOverTime": {
           "val": 5.06,
           "condLabel": "BS・CT40秒・1秒間隔・5秒間維持",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [2.42, 2.71, 3, 3.3, 3.59, 3.88, 4.18, 4.47, 4.76, 5.06],
+          "lvSkill": "bs"
         }
       },
       "self": {
@@ -14347,14 +14351,18 @@
             "key": "misatoManual",
             "max": 3,
             "default": 1
-          }
+          },
+          "lv": [2.52, 2.8, 3.08, 3.36, 3.64, 3.92, 4.2, 4.48, 4.76, 5.04],
+          "lvSkill": "s1"
         },
         "healPower": {
           "val": 30.05,
           "condLabel": "S2・射撃マニュアルフルスタック時限定・持続",
           "fullStackOnly": true,
           "fullStackRef": "misatoManual",
-          "showCond": true
+          "showCond": true,
+          "lv": [15.02, 16.69, 18.36, 20.03, 21.7, 23.37, 25.04, 26.71, 28.38, 30.05],
+          "lvSkill": "s2"
         }
       },
       "targeted": {
@@ -14363,7 +14371,9 @@
           "condLabel": "S1・通常攻撃120回時・残りHP割合最も低い味方1機",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [4.02, 4.47, 4.91, 5.36, 5.81, 6.25, 6.7, 7.15, 7.6, 8.04],
+          "lvSkill": "s1"
         }
       },
       "condParty": [],
