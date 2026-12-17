@@ -2872,7 +2872,17 @@
           "lvSkill": "s2"
         }
       ],
-      "other": []
+      "other": [
+        {
+          "label": "BS・敵全体へのダメージ（最終攻撃力基準）",
+          "val": 639.36,
+          "unit": "%",
+          "cond": "BS・敵全体に最終攻撃力基準のダメージ",
+          "selfOnly": true,
+          "lv": [363.63, 394.27, 424.9, 455.54, 486.18, 516.81, 547.45, 578.08, 608.72, 639.36],
+          "lvSkill": "bs"
+        }
+      ]
     },
     "note": "S1はフルチャージ攻撃時にbarrierDmg（3秒）、コア命中時にpierceDmg（10秒）を全体付与。S2は自分にpierce+atk（5秒）、全体にatk（発動者基準・5秒）。BSは全体にdmg（10秒）。",
     "cardBg": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/mari.jpg",
