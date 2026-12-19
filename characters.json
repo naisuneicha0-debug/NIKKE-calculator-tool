@@ -11383,7 +11383,9 @@
             "max": 3,
             "default": 1,
             "stackSync": "victoryCryClay"
-          }
+          },
+          "lv": [3.81, 4.1, 4.4, 4.69, 4.98, 5.28, 5.57, 5.86, 6.16, 6.45],
+          "lvSkill": "s1"
         },
         "enemyProjectileDmg": {
           "val": 45.05,
@@ -11393,7 +11395,9 @@
             "max": 3,
             "default": 1,
             "stackSync": "victoryCryClay"
-          }
+          },
+          "lv": [28.81, 30.61, 32.42, 34.22, 36.02, 37.83, 39.63, 41.44, 43.24, 45.05],
+          "lvSkill": "s1"
         },
         "debuffImmune": {
           "val": 10,
@@ -11406,11 +11410,15 @@
           "caster": true,
           "fullStackOnly": true,
           "fullStackRef": "victoryCryClay",
-          "showCond": true
+          "showCond": true,
+          "lv": [11.8, 12.72, 13.64, 14.56, 15.48, 16.39, 17.31, 18.23, 19.15, 20.07],
+          "lvSkill": "s2"
         },
         "trueDmgB": {
           "val": 12.56,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [6.86, 7.49, 8.13, 8.76, 9.39, 10.03, 10.66, 11.29, 11.93, 12.56],
+          "lvSkill": "bs"
         }
       },
       "self": {
