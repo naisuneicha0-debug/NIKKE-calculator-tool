@@ -7208,7 +7208,9 @@
           "val": 7.4,
           "condLabel": "S1・通常攻撃60回",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [3.21, 3.67, 4.14, 4.6, 5.07, 5.54, 6, 6.47, 6.93, 7.4],
+          "lvSkill": "s1"
         },
         "blockDmg": {
           "val": 2,
@@ -7216,32 +7218,44 @@
           "stack": {
             "key": "blockDmgAliceWb",
             "max": 5
-          }
+          },
+          "lv": [0.89, 1.02, 1.14, 1.26, 1.39, 1.51, 1.63, 1.76, 1.88, 2],
+          "lvSkill": "s1"
         },
         "burstGauge": {
           "val": 10,
-          "condLabel": "S2・FB終了時・5秒間維持"
+          "condLabel": "S2・FB終了時・5秒間維持",
+          "lv": [4.73, 5.32, 5.9, 6.49, 7.07, 7.66, 8.24, 8.83, 9.41, 10],
+          "lvSkill": "s2"
         },
         "maxMagazine": {
           "val": 40,
-          "condLabel": "S2・FB発動時・15秒間維持"
+          "condLabel": "S2・FB発動時・15秒間維持",
+          "lv": [10.57, 13.84, 17.11, 20.38, 23.65, 26.92, 30.19, 33.46, 36.73, 40],
+          "lvSkill": "s2"
         },
         "bulletCharge": {
           "val": 40,
-          "condLabel": "S2・FB発動時・15秒間維持"
+          "condLabel": "S2・FB発動時・15秒間維持",
+          "lv": [10.57, 13.84, 17.11, 20.38, 23.65, 26.92, 30.19, 33.46, 36.73, 40],
+          "lvSkill": "s2"
         },
         "heal": {
           "val": 27,
           "condLabel": "BS",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [12.46, 14.08, 15.69, 17.31, 18.92, 20.54, 22.16, 23.77, 25.39, 27],
+          "lvSkill": "bs"
         },
         "healRcvUp": {
           "val": 150,
           "condLabel": "BS・ニンジンパーティーフルスタック時・15秒間維持",
           "fullStackOnly": true,
           "fullStackRef": "blockDmgAliceWb",
-          "showCond": true
+          "showCond": true,
+          "lv": [74.2, 82.62, 91.05, 99.47, 107.89, 116.31, 124.73, 133.16, 141.58, 150],
+          "lvSkill": "bs"
         },
         "burstReEntryAliceWb": {
           "val": 1,
