@@ -3152,7 +3152,11 @@ function skillLvEntries(c) {
 }
 function skillLvOf(id, sk) { return (skillLevels[id] && skillLevels[id][sk]) || SKILL_LV_DEFAULT; }
 function applyDefaultSkillLevels() { // 読み込み直後に、レベルを持つ全キャラのvalを初期レベル（Lv1）の値にする
-  NIKKE_DB.forEach(c => skillLvEntries(c).forEach(v => { if(typeof v.lv[SKILL_LV_DEFAULT - 1] === 'number') v.val = v.lv[SKILL_LV_DEFAULT - 1]; }));
+  NIKKE_DB.forEach(c => skillLvEntries(c).forEach(v => { if(typeof v.lv[SKILL_LV_DEFAULT - 1] === 'number') v.val = v.lv[SKILL_LV_DEFAULT - 1]; applyStackDefaultLv(v, SKILL_LV_DEFAULT); }));
+}
+// スタックの初期値（スライダーの初期位置）がレベルで変わるバフ：stack.defaultLv（10個の配列）があれば、そのレベルの値をstack.defaultにする（ソーダ：トゥインクルバニーの戦闘開始時ゴールデンチップ数など）
+function applyStackDefaultLv(v, lv) {
+  if(v && v.stack && Array.isArray(v.stack.defaultLv) && typeof v.stack.defaultLv[lv - 1] === 'number') v.stack.default = v.stack.defaultLv[lv - 1];
 }
 function skillLvKinds(c) { // このキャラで、レベル別の数値を持つスキル（s1→s2→bsの順）
   const have = new Set(skillLvEntries(c).map(v => v.lvSkill || 's1'));
@@ -3200,7 +3204,7 @@ function setSkillLv(id, sk, lv) {
   if(!c) return;
   lv = Math.max(1, Math.min(SKILL_LV_MAX, lv));
   (skillLevels[id] = skillLevels[id] || {})[sk] = lv;
-  skillLvEntries(c).forEach(v => { if((v.lvSkill || 's1') === sk && typeof v.lv[lv - 1] === 'number') v.val = v.lv[lv - 1]; });
+  skillLvEntries(c).forEach(v => { if((v.lvSkill || 's1') === sk && typeof v.lv[lv - 1] === 'number') { v.val = v.lv[lv - 1]; applyStackDefaultLv(v, lv); } });
   renderSkillLvBody();
   // 再描画しても、カードの開閉状態は保つ（モード切替と同じ扱い）
   const bodyStates = {}, arrowStates = {};
@@ -4077,6 +4081,25 @@ function renderBuffCardsRaw() {
     const threshold = parseInt(row.dataset.stackThreshold);
     const curVal = slider ? parseInt(slider.value) : 0;
     row.style.display = curVal >= threshold ? '' : 'none';
+  });
+
+  // gcThreshold行・gcCondMin/Max行を、ゴールデンチップのスライダー初期値に応じてON/OFF・表示切替（スライダー初期値がスキルレベルで変わるため。ソーダ：トゥインクルバニー）
+  document.querySelectorAll('.char-card').forEach(cardEl => {
+    const gcSl = cardEl.querySelector('.stack-slider[data-stack-key="goldChip"]') || cardEl.querySelector('.stack-slider[data-rawkey="goldChip"]');
+    if(!gcSl) return;
+    const gcVal = parseInt(gcSl.value);
+    cardEl.querySelectorAll('.buff-source-row[data-gc-threshold]').forEach(gcRow => {
+      const isOn = gcVal >= parseInt(gcRow.dataset.gcThreshold);
+      gcRow.dataset.active = isOn ? '1' : '0';
+      gcRow.classList.toggle('row-on', isOn);
+      gcRow.classList.toggle('row-off', !isOn);
+      recalcEntryTotal(gcRow.dataset.entryid, gcRow.dataset.buffkey);
+    });
+    cardEl.querySelectorAll('.cond-buff-row[data-gc-cond-min]').forEach(condRow => {
+      const min = parseInt(condRow.dataset.gcCondMin);
+      const max = condRow.dataset.gcCondMax ? parseInt(condRow.dataset.gcCondMax) : Infinity;
+      condRow.style.display = (gcVal >= min && gcVal <= max) ? '' : 'none';
+    });
   });
 
   // parentStackスライダーを初期状態で非表示（親スライダーがMaxでない限り）

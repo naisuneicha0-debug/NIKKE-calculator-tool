@@ -6021,7 +6021,8 @@
           "condLabel": "S1・FB中・通常攻撃3回攻撃ごと・ゴールデンチップ最大50スタック",
           "stack": {
             "max": 50,
-            "default": 1,
+            "default": 40,
+            "defaultLv": [40, 40, 40, 45, 45, 45, 50, 50, 50, 50],
             "key": "goldChip"
           },
           "showCond": true,
