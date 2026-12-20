@@ -8388,18 +8388,24 @@
           },
           "defaultOff": true,
           "syncGroup": "remOniNoKi",
-          "showCond": true
+          "showCond": true,
+          "lv": [2.49, 2.68, 2.88, 3.07, 3.26, 3.45, 3.64, 3.84, 4.03, 4.22],
+          "lvSkill": "s1"
         },
         "lifesteal": {
           "val": 42.24,
-          "condLabel": "S2・戦闘開始時・持続"
+          "condLabel": "S2・戦闘開始時・持続",
+          "lv": [24.96, 26.88, 28.8, 30.72, 32.64, 34.56, 36.48, 38.4, 40.32, 42.24],
+          "lvSkill": "s2"
         },
         "critRate": {
           "val": 37.8,
           "condLabel": "BS・【鬼の気】・10秒間維持",
           "defaultOff": true,
           "syncGroup": "remOniNoKi",
-          "showCond": true
+          "showCond": true,
+          "lv": [7.4, 10.4, 13.76, 17.29, 20.37, 23.69, 27.25, 30.78, 33.6, 37.8],
+          "lvSkill": "bs"
         }
       },
       "targeted": {
@@ -8416,7 +8422,9 @@
           "condLabel": "BS・RL限定・10秒間維持",
           "caster": true,
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [30.01, 32.31, 34.62, 36.93, 39.24, 41.55, 43.86, 46.17, 48.47, 50.78],
+          "lvSkill": "bs"
         },
         "maxMagazine": {
           "val": 5,
@@ -8424,7 +8432,9 @@
           "target": "weapon:rl",
           "condLabel": "BS・RL限定・10秒間維持",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [3, 3, 4, 4, 4, 4, 5, 5, 5, 5],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
