@@ -9515,7 +9515,9 @@
         },
         "explodeRange": {
           "val": 101.24,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [59.82, 64.42, 69.03, 73.63, 78.23, 82.83, 87.43, 92.04, 96.64, 101.24],
+          "lvSkill": "bs"
         },
         "chargeSpdDown": {
           "val": 300,
@@ -9525,7 +9527,9 @@
         "chargeDmgB": {
           "val": 1300.53,
           "condLabel": "BS・1発間",
-          "showCond": true
+          "showCond": true,
+          "lv": [842.4, 893.3, 944.2, 995.11, 1046.01, 1096.92, 1147.82, 1198.72, 1249.63, 1300.53],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
