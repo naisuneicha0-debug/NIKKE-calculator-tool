@@ -12513,39 +12513,51 @@
           "condLabel": "S1・戦闘開始時/BS使用時（【ナノコーティング】状態でない場合）・持続",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [11.61, 12.67, 13.72, 14.78, 15.84, 16.89, 17.95, 19, 20.06, 21.12],
+          "lvSkill": "s1"
         },
         "barrierHealOverTime": {
           "val": 2.85,
           "condLabel": "S2・通常攻撃200回攻撃時・【ナノコーティング】状態の場合・バリアHP回復",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [1.57, 1.71, 1.85, 2, 2.14, 2.28, 2.42, 2.57, 2.71, 2.85],
+          "lvSkill": "s2"
         },
         "nextBarrierHp": {
           "val": 17.75,
           "condLabel": "S2・BS使用時・【ナノコーティング】状態でない場合・1回目・持続",
           "exclusiveGroup": "kiroNextBarrier",
-          "showCond": true
+          "showCond": true,
+          "lv": [9.76, 10.65, 11.54, 12.42, 13.32, 14.2, 15.09, 15.98, 16.86, 17.75],
+          "lvSkill": "s2"
         },
         "nextBarrierHpB": {
           "val": 26.66,
           "condLabel": "S2・BS使用時・【ナノコーティング】状態でない場合・2回目・持続",
           "exclusiveGroup": "kiroNextBarrier",
           "defaultOff": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [14.66, 16, 17.33, 18.66, 20, 21.33, 22.66, 24, 25.33, 26.66],
+          "lvSkill": "s2"
         },
         "nextBarrierHpC": {
           "val": 35.53,
           "condLabel": "S2・BS使用時・【ナノコーティング】状態でない場合・3回目・持続",
           "exclusiveGroup": "kiroNextBarrier",
           "defaultOff": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [19.54, 21.32, 23.1, 24.87, 26.66, 28.43, 30.2, 31.99, 33.76, 35.53],
+          "lvSkill": "s2"
         },
         "hpUp": {
           "val": 48,
           "condLabel": "BS・CT40秒・【ナノコーティング】状態でない場合・20秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [26.4, 28.8, 31.2, 33.6, 36, 38.4, 40.8, 43.2, 45.6, 48],
+          "lvSkill": "bs"
         }
       },
       "targeted": {},
@@ -12553,10 +12565,12 @@
       "other": [
         {
           "label": "BSダメージ（敵全体・ナノコーティング状態時）",
-          "val": "最終最大HP5%を攻撃力換算×1150.84%",
-          "unit": "",
-          "cond": "CT40秒・【ナノコーティング】状態の場合",
-          "selfOnly": true
+          "val": 1150.84,
+          "unit": "%",
+          "cond": "CT40秒・【ナノコーティング】状態の場合・最終最大HPの5%を攻撃力換算したものを基準にしたダメージ",
+          "selfOnly": true,
+          "lv": [632.96, 690.5, 748.05, 805.59, 863.13, 920.67, 978.22, 1035.76, 1093.3, 1150.84],
+          "lvSkill": "bs"
         }
       ]
     },
