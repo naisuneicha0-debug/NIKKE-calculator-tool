@@ -11660,15 +11660,21 @@
             "key": "roarLeona",
             "max": 5,
             "default": 1
-          }
+          },
+          "lv": [1.38, 1.52, 1.65, 1.79, 1.93, 2.07, 2.2, 2.34, 2.48, 2.62],
+          "lvSkill": "s1"
         },
         "hitRate": {
           "val": 20.28,
-          "condLabel": "S2・FB発動時・10秒間維持"
+          "condLabel": "S2・FB発動時・10秒間維持",
+          "lv": [10.77, 11.83, 12.88, 13.94, 15, 16.05, 17.11, 18.16, 19.22, 20.28],
+          "lvSkill": "s2"
         },
         "critDmg": {
           "val": 34.64,
-          "condLabel": "BS・10秒間維持"
+          "condLabel": "BS・10秒間維持",
+          "lv": [20.46, 22.04, 23.61, 25.19, 26.76, 28.34, 29.91, 31.49, 33.06, 34.64],
+          "lvSkill": "bs"
         }
       },
       "self": {},
@@ -11686,7 +11692,9 @@
           "target": "weapon:sg",
           "condLabel": "S2・FB発動時・SG所持の最終攻撃力上位2機・10秒間維持",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [3, 3, 3, 4, 4, 4, 5, 5, 5, 5],
+          "lvSkill": "s2"
         },
         "critRate": {
           "val": 21.32,
@@ -11695,7 +11703,9 @@
           "fullStackOnly": true,
           "fullStackRef": "roarLeona",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [12.6, 13.57, 14.54, 15.51, 16.48, 17.44, 18.41, 19.38, 20.35, 21.32],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
