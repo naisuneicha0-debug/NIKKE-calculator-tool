@@ -11589,22 +11589,30 @@
           "val": 5.19,
           "condLabel": "S1・自分HP90%以下の時・5秒間維持",
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [3.29, 3.5, 3.71, 3.92, 4.13, 4.35, 4.56, 4.77, 4.98, 5.19],
+          "lvSkill": "s1"
         },
         "hpUpOnly": {
           "val": 15.62,
           "condLabel": "S2・通常攻撃120回時・5秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [8.78, 9.54, 10.3, 11.06, 11.82, 12.58, 13.34, 14.1, 14.86, 15.62],
+          "lvSkill": "s2"
         },
         "hpUpOnlyB": {
           "val": 25.15,
           "condLabel": "BS・10秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [16.88, 17.8, 18.72, 19.64, 20.56, 21.47, 22.39, 23.31, 24.23, 25.15],
+          "lvSkill": "bs"
         },
         "atkB": {
           "val": 10.15,
           "condLabel": "BS・10秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [6.58, 6.98, 7.38, 7.77, 8.17, 8.56, 8.96, 9.36, 9.75, 10.15],
+          "lvSkill": "bs"
         }
       },
       "self": {},
