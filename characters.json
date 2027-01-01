@@ -12762,13 +12762,17 @@
         "enemyAtkDown": {
           "val": 8.94,
           "condLabel": "S1・フルチャージ攻撃命中時・対象・3秒間維持",
-          "caster": true
+          "caster": true,
+          "lv": [5.28, 5.69, 6.1, 6.5, 6.91, 7.32, 7.72, 8.13, 8.54, 8.94],
+          "lvSkill": "s1"
         },
         "healOverTime": {
           "val": 6.96,
           "condLabel": "BS・CT40秒・1秒間隔・10秒間維持",
           "caster": true,
-          "hpBased": true
+          "hpBased": true,
+          "lv": [4.11, 4.43, 4.75, 5.06, 5.38, 5.7, 6.01, 6.33, 6.65, 6.96],
+          "lvSkill": "bs"
         }
       },
       "self": {},
@@ -12779,21 +12783,27 @@
           "condLabel": "S1・フルチャージ攻撃時・防御型の味方2機・3秒間維持",
           "caster": true,
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [3.43, 3.7, 3.96, 4.23, 4.49, 4.75, 5.02, 5.28, 5.55, 5.81],
+          "lvSkill": "s1"
         },
         "hpUp": {
           "val": 11.63,
           "target": "role:def",
           "condLabel": "S2・戦闘開始時・防御型の味方2機・持続",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [6.87, 7.4, 7.93, 8.46, 8.98, 9.51, 10.04, 10.57, 11.1, 11.63],
+          "lvSkill": "s2"
         },
         "critRate": {
           "val": 19.9,
           "target": "role:def",
           "condLabel": "BS・CT40秒・防御型の味方全体・10秒間維持",
           "suppressTargetLabel": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [11.76, 12.66, 13.57, 14.47, 15.38, 16.28, 17.19, 18.09, 19, 19.9],
+          "lvSkill": "bs"
         }
       },
       "condParty": [],
