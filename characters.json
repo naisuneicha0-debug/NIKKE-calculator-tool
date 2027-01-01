@@ -599,7 +599,11 @@
     "cardBgSlot": "https://naisuneicha0-debug.github.io/NIKKE-calculator-tool/images/naga_slot.jpg",
     "buffs": {
       "party": {
-        "shelter": 14.57
+        "shelter": {
+          "val": 14.57,
+          "lv": [8.61, 9.27, 9.93, 10.6, 11.26, 11.92, 12.59, 13.25, 13.91, 14.57],
+          "lvSkill": "s1"
+        }
       },
       "self": {
         "pierce": {
@@ -614,13 +618,17 @@
           "target": null,
           "condLabel": "BS・10秒間維持",
           "caster": true,
-          "noCondTag": true
+          "noCondTag": true,
+          "lv": [9.56, 10.29, 11.03, 11.76, 12.5, 13.24, 13.97, 14.71, 15.44, 16.18],
+          "lvSkill": "bs"
         },
         "coreDmg": {
           "val": 40.07,
           "target": null,
           "condLabel": "S2・攻撃力最高の味方2機・5秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [26.37, 27.89, 29.42, 30.94, 32.46, 33.98, 35.5, 37.02, 38.55, 40.07],
+          "lvSkill": "s2"
         },
         "heal": {
           "val": 9.58,
@@ -628,7 +636,9 @@
           "condLabel": "S2・HP最低の味方2機・最大HPの9.58%",
           "caster": true,
           "hpBased": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [5.58, 6.03, 6.47, 6.92, 7.36, 7.8, 8.25, 8.69, 9.14, 9.58],
+          "lvSkill": "s2"
         }
       },
       "condParty": [
@@ -636,14 +646,18 @@
           "key": "coreDmg",
           "val": 85.17,
           "condition": "hasBarrier",
-          "condLabel": "S1・バリア適用時・10秒間維持"
+          "condLabel": "S1・バリア適用時・10秒間維持",
+          "lv": [50.33, 54.2, 58.07, 61.94, 65.82, 69.69, 73.56, 77.43, 81.3, 85.17],
+          "lvSkill": "s1"
         },
         {
           "key": "atkB",
           "val": 31.02,
           "condition": "hasBarrier",
           "condLabel": "BS・バリア適用時",
-          "caster": true
+          "caster": true,
+          "lv": [17.16, 18.7, 20.24, 21.78, 23.32, 24.86, 26.4, 27.94, 29.48, 31.02],
+          "lvSkill": "bs"
         }
       ],
       "other": []
