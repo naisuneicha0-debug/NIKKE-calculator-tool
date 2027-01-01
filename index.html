@@ -3739,9 +3739,23 @@ function captureBuffUiState() {
   document.querySelectorAll('[id^="body-card-"]').forEach(e => { st.bodies[e.id] = e.style.display; });
   document.querySelectorAll('[id^="arrow-card-"]').forEach(e => { st.arrows[e.id] = e.style.transform; });
   document.querySelectorAll('#buffCards .buff-sources').forEach(e => { if(e.id) st.srcs[e.id] = e.style.display; });
-  document.querySelectorAll('#buffCards .stack-slider').forEach(e => { if(e.id) st.sliders.push({ id: e.id, value: e.value }); });
-  document.querySelectorAll('#buffCards .buff-source-row').forEach(e => { if(e.id) st.rows.push({ id: e.id, active: e.dataset.active }); });
+  const rk = buffRowKeyMap();
+  document.querySelectorAll('#buffCards .stack-slider').forEach(e => { if(e.id) st.sliders.push({ id: e.id, key: rk.keyOf.get(document.getElementById(e.id.replace(/^slider-/, ''))) || null, value: e.value }); });
+  document.querySelectorAll('#buffCards .buff-source-row').forEach(e => { if(e.id) st.rows.push({ id: e.id, key: rk.keyOf.get(e) || null, active: e.dataset.active }); });
   return st;
+}
+// 内訳の行IDの末尾の番号は、編成の並び順で変わる（入れ替えると同じ内訳でも番号が変わる）。そこで、番号を除いたID＋効果をくれるニケ＋同じ組み合わせの中での順番、で「同じ内訳」を見分ける
+function buffRowKeyMap() {
+  const keyOf = new Map(), elOf = new Map(), seen = {};
+  document.querySelectorAll('#buffCards .buff-source-row').forEach(e => {
+    if(!e.id) return;
+    const m = e.id.match(/^(.*)-(\d+)$/);
+    const base = (m ? m[1] : e.id) + '|' + (e.dataset.srcCharId || '');
+    const n = seen[base] = (seen[base] === undefined ? 0 : seen[base] + 1);
+    const key = base + '#' + n;
+    keyOf.set(e, key); elOf.set(key, e);
+  });
+  return { keyOf, elOf };
 }
 function restoreBuffUiState(st) {
   Object.entries(st.bodies).forEach(([id, d]) => { const e = document.getElementById(id); if(e) e.style.display = d; });
@@ -3755,8 +3769,11 @@ function restoreBuffUiState(st) {
     if(entry) toggleBuffEntry(id.replace(/^src-/, ''), entry.dataset.cat);
     else e.style.display = d;
   });
+  const rk = buffRowKeyMap();
+  const rowElOf = r => (r.key && rk.elOf.get(r.key)) || document.getElementById(r.id);
   st.sliders.forEach(sl => {
-    const e = document.getElementById(sl.id);
+    const rowEl = sl.key ? rk.elOf.get(sl.key) : null;
+    const e = (rowEl && document.getElementById('slider-' + rowEl.id)) || document.getElementById(sl.id);
     if(!e || e.value === sl.value) return;
     e.value = sl.value;
     if(e.dataset.silence === '1') onSilenceStackSlider(e); else onStackSlider(e);
@@ -3764,10 +3781,11 @@ function restoreBuffUiState(st) {
   // OFFにした内訳を戻す（ほかの内訳と連動して変わることがあるため、全部そろうまで数回くり返す）
   for(let pass = 0; pass < 3; pass++) {
     let changed = false;
+    const rk2 = buffRowKeyMap();
     st.rows.forEach(r => {
-      const e = document.getElementById(r.id);
+      const e = (r.key && rk2.elOf.get(r.key)) || document.getElementById(r.id);
       if(!e || e.dataset.active === r.active) return;
-      toggleSourceRow(r.id, { stopPropagation() {} });
+      toggleSourceRow(e.id, { stopPropagation() {} });
       if(e.dataset.active !== r.active) return;
       changed = true;
     });
