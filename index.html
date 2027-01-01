@@ -2717,7 +2717,8 @@ function getCautionMessages(char, filledTeam) {
     let triggered = false;
     switch(c.condition) {
       case 'noBarrier': {
-        const hasBarrier = filledTeam.some(m => m && m !== char && Object.keys({...(m.buffs.party||{}),...(m.buffs.self||{}),...(m.buffs.targeted||{})}).some(k => k === 'barrier' || k === 'barrierShared'));
+        // ナガの「バリア適用時」は共用バリアでは発動しない（普通のバリアのみ）ため、ナガの警告だけ共用バリアを数えない
+        const hasBarrier = filledTeam.some(m => m && m !== char && Object.keys({...(m.buffs.party||{}),...(m.buffs.self||{}),...(m.buffs.targeted||{})}).some(k => k === 'barrier' || (k === 'barrierShared' && char.id !== 'naga')));
         triggered = !hasBarrier;
         break;
       }
