@@ -3575,13 +3575,17 @@
           "val": 77.55,
           "condLabel": "BS（ビーストケージ）・10秒間維持",
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [48.47, 51.7, 54.93, 58.16, 61.39, 64.62, 67.85, 71.08, 74.32, 77.55],
+          "lvSkill": "bs"
         },
         "defUp": {
           "val": 50.68,
           "condLabel": "S2・BS（ビーストケージ）発動時・10秒間維持",
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [31.68, 33.79, 35.9, 38.01, 40.12, 42.24, 44.35, 46.46, 48.57, 50.68],
+          "lvSkill": "s2"
         }
       },
       "self": {
@@ -3591,7 +3595,9 @@
           "stack": {
             "max": 10,
             "default": 1
-          }
+          },
+          "lv": [2.28, 2.45, 2.62, 2.79, 2.96, 3.13, 3.3, 3.47, 3.64, 3.81],
+          "lvSkill": "s1"
         },
         "pierce": {
           "val": 1,
@@ -3611,7 +3617,9 @@
         "lifesteal": {
           "val": 23.04,
           "condLabel": "S2・BS（ハウリングエンド）発動時・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [14.4, 15.36, 16.32, 17.28, 18.24, 19.2, 20.16, 21.12, 22.08, 23.04],
+          "lvSkill": "s2"
         },
         "taunt": {
           "val": 10,
@@ -3622,7 +3630,9 @@
         "healRcvUp": {
           "val": 74.88,
           "condLabel": "BS（ハウリングエンド）・10秒間維持",
-          "showCond": true
+          "showCond": true,
+          "lv": [46.8, 49.92, 53.04, 56.16, 59.28, 62.4, 65.52, 68.64, 71.76, 74.88],
+          "lvSkill": "bs"
         },
         "burstCTRH2": {
           "val": 40,
@@ -3634,7 +3644,9 @@
           "val": 71.42,
           "condLabel": "S2・BS（レッドウルフ）発動時・10秒間維持",
           "caster": true,
-          "showCond": true
+          "showCond": true,
+          "lv": [44.64, 47.61, 50.59, 53.56, 56.54, 59.52, 62.49, 65.47, 68.44, 71.42],
+          "lvSkill": "s2"
         },
         "pierceRange": {
           "val": 100,
@@ -3652,11 +3664,13 @@
       "other": [
         {
           "label": "武器スペック（B3・通常攻撃ダメージ）",
-          "val": "最終攻撃力×51.46%",
-          "unit": "",
-          "cond": "BS（レッドウルフ）・使用武器変更",
+          "val": 51.46,
+          "unit": "%",
+          "cond": "BS（レッドウルフ）・使用武器変更・最終攻撃力基準",
           "selfOnly": true,
-          "redHoodB3Only": true
+          "redHoodB3Only": true,
+          "lv": [37.02, 38.63, 40.23, 41.84, 43.44, 45.05, 46.65, 48.26, 49.86, 51.46],
+          "lvSkill": "bs"
         },
         {
           "label": "武器スペック（B3・フルチャージダメージ）",
