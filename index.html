@@ -2717,8 +2717,9 @@ function getCautionMessages(char, filledTeam) {
     let triggered = false;
     switch(c.condition) {
       case 'noBarrier': {
-        // ナガの「バリア適用時」は共用バリアでは発動しない（普通のバリアのみ）ため、ナガの警告だけ共用バリアを数えない
-        const hasBarrier = filledTeam.some(m => m && m !== char && Object.keys({...(m.buffs.party||{}),...(m.buffs.self||{}),...(m.buffs.targeted||{})}).some(k => k === 'barrier' || (k === 'barrierShared' && char.id !== 'naga')));
+        // ナガ・アスカの「バリア適用」は、他のニケの共用バリアでは発動しない（共用バリアは設置基準が自分の場合に限り適用と判断。両者とも共用バリアを持たない）ため、この2体の警告だけ共用バリアを数えない
+        const sharedNotCounted = char.id === 'naga' || char.id === 'asuka';
+        const hasBarrier = filledTeam.some(m => m && m !== char && Object.keys({...(m.buffs.party||{}),...(m.buffs.self||{}),...(m.buffs.targeted||{})}).some(k => k === 'barrier' || (k === 'barrierShared' && !sharedNotCounted)));
         triggered = !hasBarrier;
         break;
       }
@@ -4146,13 +4147,15 @@ function renderBuffCardsRaw() {
   const hasUnfaInTeam = filled.some(m => m && m.id === 'unfa_tu');
   // noBarrier: バリア持ちが編成されていない → 条件付きバフを非表示
   const noBarrierActive = !filled.some(m => m && Object.keys({...(m.buffs.party||{}), ...(m.buffs.self||{}), ...(m.buffs.targeted||{})}).some(k => k === 'barrier' || k === 'barrierShared'));
+  // ナガ・アスカは他のニケの共用バリアでは発動しない（普通のバリアのみ）。この2体の行だけ、共用バリアを数えない判定を使う
+  const noNormalBarrierActive = !filled.some(m => m && Object.keys({...(m.buffs.party||{}), ...(m.buffs.self||{}), ...(m.buffs.targeted||{})}).some(k => k === 'barrier'));
   document.querySelectorAll('.buff-source-row[data-caution-condition]').forEach(row => {
     const cond = row.dataset.cautionCondition;
     const cardEl = row.closest('.char-card');
     if(!cardEl) return;
     let hide = false;
     if(cond === 'noBarrier') {
-      hide = noBarrierActive;
+      hide = (row.dataset.srcCharId === 'asuka' || row.dataset.srcCharId === 'naga') ? noNormalBarrierActive : noBarrierActive;
     }
     if(cond === 'noIegisSquad') {
       hide = noIegisSquadActive;
